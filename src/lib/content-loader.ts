@@ -338,6 +338,8 @@ export interface PlatformStats {
     agents: number;
     tools: number;
   };
+  /** Use cases with a full write-up; platform.usecases also counts planned ones. */
+  writtenUseCaseIds?: string[];
   // Per-vertical source/freshness info — added when stats.json is generated
   // by scripts/build-content-intelligence.mjs (schema "2.0"). Absent on
   // older stats.json payloads (schema "1.0"), so always optional-check.
@@ -579,6 +581,15 @@ export async function loadAllUseCases(): Promise<AnyUseCase[]> {
   return [...intel.featuredUseCases, ...catalog];
 }
 
+/** Ids of use cases that have a full write-up, not just a title in the summary file. */
+export async function loadWrittenUseCaseIds(): Promise<Set<string>> {
+  const [intel, stats] = await Promise.all([
+    loadSourceIntel(),
+    loadPlatformStats().catch(() => null),
+  ]);
+  return new Set([...intel.featuredUseCases.map((u) => u.id), ...(stats?.writtenUseCaseIds ?? [])]);
+}
+
 export async function loadUseCaseById(id: string): Promise<AnyUseCase | null> {
   // Try the individual case file first (has architectureNotes + relatedUseCases) —
   // cached like everything else in this module, so a repeat visit costs no network call.
@@ -727,4 +738,4 @@ export async function loadHolLabById(id: string): Promise<HolLab> {
 
 export async function findHolLabSummaryById(id: string): Promise<HolLabSummary | undefined> {
   return holLabIndexLoader.findById(id);
-}
+}

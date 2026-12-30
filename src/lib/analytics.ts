@@ -18,8 +18,11 @@ export function initGA(): void {
   if (!GA_ID) return;
 
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = function gtag(command, target, params) {
-    window.dataLayer.push(params !== undefined ? [command, target, params] : [command, target]);
+  // gtag.js expects the Arguments object itself on the queue (Google's documented
+  // snippet). A plain array is not the same thing and is not reliably processed.
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
   };
   window.gtag('js', new Date() as unknown as string);
   window.gtag('config', GA_ID, { anonymize_ip: true, storage: 'none', client_storage: 'none' });

@@ -18,13 +18,16 @@
  *   <meta property="twitter:description">
  */
 import { useEffect, useRef } from 'react';
+import { canonicalFor } from './canonical';
 
 export interface MetaOptions {
   title?: string;
   description?: string;
   ogImage?: string;
-  /** Defaults to window.location.href */
+  /** Used for og:url. Defaults to this page's canonical URL (no query or hash). */
   canonicalUrl?: string;
+  /** Keep this page out of search results, e.g. a page whose content isn't written yet. */
+  noindex?: boolean;
 }
 
 const SITE_NAME = 'Aarya — My AI Learning Hub';
@@ -43,7 +46,7 @@ function upsertMeta(selector: string, attr: string, value: string): HTMLMetaElem
   return el;
 }
 
-export function useMeta({ title, description, ogImage, canonicalUrl }: MetaOptions) {
+export function useMeta({ title, description, ogImage, canonicalUrl, noindex }: MetaOptions) {
   const prevTitleRef = useRef<string>(document.title);
 
   useEffect(() => {
@@ -52,7 +55,7 @@ export function useMeta({ title, description, ogImage, canonicalUrl }: MetaOptio
 
     const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
     const pageDesc  = description ?? `Sharpen your AI and platform engineering skills on ${SITE_NAME}.`;
-    const pageUrl   = canonicalUrl ?? window.location.href;
+    const pageUrl   = canonicalUrl ?? canonicalFor(window.location.pathname);
     const pageImage = ogImage ?? DEFAULT_OG_IMAGE;
 
     // ── document.title ──────────────────────────────────────────────────────
@@ -80,4 +83,12 @@ export function useMeta({ title, description, ogImage, canonicalUrl }: MetaOptio
       document.title = prevTitleRef.current;
     };
   }, [title, description, ogImage, canonicalUrl]);
+
+  useEffect(() => {
+    // Shell pages for unwritten content may already carry the tag; keep exactly one, or none.
+    document.head.querySelector('meta[name="robots"]')?.remove();
+    if (!noindex) return;
+    const el = upsertMeta('meta[name="robots"]', 'name="robots"', 'noindex, follow');
+    return () => el.remove();
+  }, [noindex]);
 }
