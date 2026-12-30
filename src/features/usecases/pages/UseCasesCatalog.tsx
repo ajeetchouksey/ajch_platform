@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2 } from 'lucide-react';
-import { loadAllUseCases, loadSourceIntel, type AnyUseCase } from '@/lib/content-loader';
+import { loadAllUseCases, loadWrittenUseCaseIds, type AnyUseCase } from '@/lib/content-loader';
 import { useMeta } from '@/lib/useMeta';
 import { GlassCard, Badge } from '@/components/ui';
 import {
@@ -19,21 +19,21 @@ export default function UseCasesCatalog() {
   useMeta({
     title: 'AI Use Cases · Aarya',
     description:
-      'Browse 100+ enterprise AI agent use cases across 12 verticals — Insurance, Banking, Government, Legal, and more. Filter by agentic pattern to find real-world implementations.',
+      'Worked enterprise AI agent use cases: the problem, the architecture, the workflow and where it fails. Filter by industry or agentic pattern.',
   });
 
   const [useCases, setUseCases] = useState<AnyUseCase[]>([]);
-  const [totalCount, setTotalCount] = useState(0);
+  const [writtenIds, setWrittenIds] = useState<Set<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
 
   const [activeVertical, setActiveVertical] = useState<string | null>(null);
   const [activePattern, setActivePattern] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([loadAllUseCases(), loadSourceIntel()])
-      .then(([cases, intel]) => {
+    Promise.all([loadAllUseCases(), loadWrittenUseCaseIds()])
+      .then(([cases, written]) => {
         setUseCases(cases);
-        setTotalCount(intel.verticals.reduce((s, v) => s + v.useCaseCount, 0));
+        setWrittenIds(written);
       })
       .catch(() => setError('Could not load use cases.'));
   }, []);
@@ -45,6 +45,10 @@ export default function UseCasesCatalog() {
       return true;
     });
   }, [useCases, activeVertical, activePattern]);
+
+  const written = filtered.filter((u) => writtenIds.has(u.id));
+  const planned = filtered.filter((u) => !writtenIds.has(u.id));
+  const writtenTotal = useCases.filter((u) => writtenIds.has(u.id)).length;
 
   function toggle<T>(current: T | null, val: T, set: (v: T | null) => void) {
     set(current === val ? null : val);
@@ -75,16 +79,16 @@ export default function UseCasesCatalog() {
         </h1>
 
         <p className="text-sm text-slate-400 leading-relaxed mb-5 max-w-xl">
-          Real-world agentic AI implementations across 12 industry verticals — sourced from Stack AI's 100+ Use Cases guide.
+          Each one covers the problem, the architecture, the workflow and where it fails. Topics start from Stack AI's use-case guide.
         </p>
 
         {/* Stats row */}
         <div className="flex flex-wrap items-center text-xs">
           {[
-            { value: `${totalCount}+`, label: 'use cases',       color: '#38bdf8' },
-            { value: '12',            label: 'verticals',        color: '#a78bfa' },
-            { value: '6',             label: 'agentic patterns', color: '#34d399' },
-            { value: 'Stack AI',      label: 'source',           color: '#f59e0b' },
+            { value: `${writtenTotal}`, label: 'written',        color: '#38bdf8' },
+            { value: `${useCases.length - writtenTotal}`, label: 'planned', color: '#94a3b8' },
+            { value: `${ALL_VERTICALS.length}`,            label: 'verticals',        color: '#a78bfa' },
+            { value: `${ALL_PATTERNS.length}`,             label: 'agentic patterns', color: '#34d399' },
           ].map(({ value, label, color }, i) => (
             <div key={label} className="flex items-center">
               {i > 0 && <span className="mx-3.5" style={{ color: 'rgba(71,85,105,0.40)' }}>|</span>}
@@ -164,13 +168,13 @@ export default function UseCasesCatalog() {
       {/* Results count */}
       {(activeVertical || activePattern) && (
         <p className="text-xs text-slate-500 mb-4">
-          Showing {filtered.length} of {useCases.length} use cases
+          Showing {written.length} written and {planned.length} planned
         </p>
       )}
 
       {/* Card grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((uc) => {
+        {written.map((uc) => {
           const accent = VERTICAL_ACCENT[uc.vertical] ?? 'slate';
           const problem = 'problem' in uc ? (uc as { problem: string }).problem : '';
           return (
@@ -226,6 +230,22 @@ export default function UseCasesCatalog() {
 
       {filtered.length === 0 && !error && (
         <p className="text-sm text-slate-500 mt-8">No use cases match the selected filters.</p>
+      )}
+
+      {/* Planned — listed honestly as titles, not dressed up as finished pages */}
+      {planned.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-base font-bold text-slate-200 mb-1">Planned</h2>
+          <p className="text-sm text-slate-400 mb-4">Not written yet. These are the topics on the list.</p>
+          <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+            {planned.map((uc) => (
+              <li key={uc.id} className="text-sm text-slate-400">
+                {uc.title}
+                <span className="text-slate-500"> · {VERTICAL_LABEL[uc.vertical] ?? uc.vertical}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {/* Source attribution */}

@@ -1,60 +1,38 @@
 /**
  * generate-og-shells.mjs
  *
- * Runs after `vite build`. For every blog post, skillup exam, role-prep pack,
- * and use case it writes:
- *   dist/blog/{slug}/index.html
- *   dist/skillup/{examId}/index.html
- *   dist/usecases/{id}/index.html
+ * Runs after `vite build`. For every public page (static routes, blog posts,
+ * skillup exams, use cases and HOL labs) it writes a copy of
+ * dist/index.html with that page's own title, description, canonical URL and
+ * Open Graph / Twitter tags, e.g. dist/blog.html and dist/blog/{slug}.html.
  *
- * Each file is a copy of dist/index.html with per-page OG / Twitter meta tags
- * injected. Bots (LinkedIn, Twitter, Slack…) read the meta tags and stop.
- * Real users get the full React SPA because the Vite JS bundle is still linked.
+ * Search engines and link previews read these tags; people get the same page,
+ * which then loads the React app.
  *
- * No Cloudflare, no DNS changes, no extra runtime — works on GitHub Pages.
+ * Files are {page}.html, not {page}/index.html, on purpose: Cloudflare Pages
+ * redirects /page to /page/ for the latter, so every canonical and sitemap
+ * address would point at a redirect.
  */
 
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { loadBlogIndex, loadSkillupCatalog, loadUsecasesSourceIntel } from './lib/content-sources.mjs';
+import { loadBlogIndex, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
+import { SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root      = join(__dirname, '..');
 const distDir   = join(root, 'dist');
 
-const SITE          = 'https://aaryaai.dev';
 const DEFAULT_IMAGE = `${SITE}/og-preview.png`;
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
-function esc(str = '') {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function injectOG(template, { url, title, description, image, type }) {
-  image = image || DEFAULT_IMAGE;
-  return template
-    .replace(/<meta property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url"         content="${url}" />`)
-    .replace(/<meta property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title"       content="${esc(title)}" />`)
-    .replace(/<meta property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${esc(description)}" />`)
-    .replace(/<meta property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image"       content="${image}" />`)
-    .replace(/<meta property="og:type"\s+content="[^"]*"\s*\/>/, `<meta property="og:type"        content="${type || 'article'}" />`)
-    .replace(/<meta name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title"       content="${esc(title)}" />`)
-    .replace(/<meta name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${esc(description)}" />`)
-    .replace(/<meta name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image"       content="${image}" />`)
-    .replace(/<link rel="canonical"\s+href="[^"]*"\s*\/>/, `<link rel="canonical" href="${url}" />`);
-}
-
 // Appends a page-specific JSON-LD <script> before </head>, alongside the
 // site-wide WebSite/Organization block already in the template.
 function injectJsonLd(html, jsonLd) {
-  const script = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`;
-  return html.replace('</head>', script);
+  const script = `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>\n  </head>`;
+  return html.replace('</head>', () => script);
 }
 
 function articleJsonLd({ url, title, description, image, datePublished, dateModified, author }) {
@@ -89,9 +67,9 @@ function learningResourceJsonLd({ url, title, description, level }) {
 }
 
 function writeShell(relPath, html) {
-  const dir = join(distDir, relPath);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), html, 'utf-8');
+  const file = join(distDir, shellFile(relPath));
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html, 'utf-8');
 }
 
 // ── load dist/index.html template ─────────────────────────────────────────────
@@ -106,6 +84,18 @@ try {
 
 let count = 0;
 
+// ── static routes ─────────────────────────────────────────────────────────────
+
+for (const route of STATIC_ROUTES.filter(r => r.title)) {
+  writeShell(route.path.slice(1), renderShell(template, {
+    url: `${SITE}${route.path}`,
+    title: `${route.title} | Aarya`,
+    description: route.description,
+    type: 'website',
+  }));
+  count++;
+}
+
 // ── blog posts ────────────────────────────────────────────────────────────────
 
 const blogIndex = await loadBlogIndex();
@@ -115,7 +105,7 @@ for (const post of posts) {
   const url = `${SITE}/blog/${post.slug}`;
   const title = `${post.title} | Aarya`;
   const description = post.excerpt || `Read "${post.title}" on Aarya — My AI Learning Hub.`;
-  let html = injectOG(template, { url, title, description, type: 'article' });
+  let html = renderShell(template, { url, title, description, type: 'article' });
   html = injectJsonLd(html, articleJsonLd({
     url, title: post.title, description,
     datePublished: post.date,
@@ -136,7 +126,7 @@ if (skillupCatalog) {
     const url = `${SITE}/skillup/${exam.id}`;
     const title = `${exam.title} (${exam.shortTitle}) | Aarya`;
     const description = exam.description || `Practitioner-built certification prep for ${exam.shortTitle} on Aarya.`;
-    let html = injectOG(template, { url, title, description, type: 'website' });
+    let html = renderShell(template, { url, title, description, type: 'website' });
     html = injectJsonLd(html, learningResourceJsonLd({
       url, title: exam.title, description, level: exam.contentLevel,
     }));
@@ -145,26 +135,48 @@ if (skillupCatalog) {
   }
 }
 
-// ── role-prep packs ──────────────────────────────────────────────────────────
-
 // ── use cases ─────────────────────────────────────────────────────────────────
 
 const usecasesIntel = await loadUsecasesSourceIntel();
 if (usecasesIntel) {
-  const featuredIds = new Set((usecasesIntel.featuredUseCases || []).map(u => u.id));
-  const catalogOnly = (usecasesIntel.catalogUseCases || []).filter(u => !featuredIds.has(u.id));
-  const cases = [...(usecasesIntel.featuredUseCases || []), ...catalogOnly];
+  const { written, unwritten } = splitUseCases(usecasesIntel, await listUsecasesCaseFileIds().catch(() => []));
 
-  for (const useCase of cases) {
-    const html = injectOG(template, {
+  for (const useCase of written) {
+    // A few finished cases are only a title in the summary file; their case file has the text.
+    const problem = useCase.problem ?? (await loadUsecaseCaseFile(useCase.id))?.problem;
+    writeShell(`usecases/${useCase.id}`, renderShell(template, {
       url:         `${SITE}/usecases/${useCase.id}`,
       title:       `${useCase.title} | Aarya Use Cases`,
-      description: useCase.problem || `Enterprise AI agent use case: ${useCase.title} on Aarya.`,
+      description: problem || `Enterprise AI agent use case: ${useCase.title} on Aarya.`,
       type:        'article',
-    });
-    writeShell(`usecases/${useCase.id}`, html);
+    }));
     count++;
   }
+
+  // Not written yet: reachable, but kept out of search until there is something to read.
+  for (const useCase of unwritten) {
+    writeShell(`usecases/${useCase.id}`, renderShell(template, {
+      url:         `${SITE}/usecases/${useCase.id}`,
+      title:       `${useCase.title} (planned) | Aarya Use Cases`,
+      description: `${useCase.title} is a planned use case on Aarya. The full write-up is not published yet.`,
+      type:        'website',
+      noindex:     true,
+    }));
+    count++;
+  }
+}
+
+// ── HOL labs ──────────────────────────────────────────────────────────────────
+
+const holLabsIndex = await loadHolLabsIndex();
+for (const summary of holLabsIndex?.labs ?? []) {
+  const url = `${SITE}/hol-labs/${summary.id}`;
+  const description = (await loadHolLabFile(summary.id))?.problemStatement || summary.tagline;
+  const html = renderShell(template, { url, title: `${summary.title} | Aarya HOL Labs`, description, type: 'article' });
+  writeShell(`hol-labs/${summary.id}`, injectJsonLd(html, learningResourceJsonLd({
+    url, title: summary.title, description, level: summary.difficulty,
+  })));
+  count++;
 }
 
 console.log(`✓ generate-og-shells: wrote ${count} OG shell files into dist/`);

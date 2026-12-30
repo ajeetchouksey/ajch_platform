@@ -60,6 +60,7 @@ import {
   listUsecasesCaseFileIds,
   loadUsecaseCaseFile,
 } from './lib/content-sources.mjs';
+import { splitUseCases } from './lib/page-meta.mjs';
 import { buildGlossaryTerms } from './build-glossary.mjs';
 import { loadTaxonomyTopics, buildAliasIndex } from './lib/taxonomy.mjs';
 import { TOOLS } from './lib/tools-registry.mjs';
@@ -345,6 +346,7 @@ async function main() {
 
   const skillupCounts = countSkillupAggregates(skillupCatalog);
   const glossaryTerms = await buildGlossaryTerms(skillupCatalog);
+  const caseFileIds = await listUsecasesCaseFileIds().catch(() => []);
 
   const stats = {
     schema: '2.0',
@@ -362,6 +364,11 @@ async function main() {
       tools: countTools(),
       glossary_terms: glossaryTerms.filter((t) => t.usageCount > 0).length,
     },
+    // Use cases with a full write-up (platform.usecases also counts planned, title-only
+    // ones). Left out when the case-file listing is unavailable, rather than guessed.
+    ...(caseFileIds.length > 0 && sourceIntel
+      ? { writtenUseCaseIds: splitUseCases(sourceIntel, caseFileIds).written.map((u) => u.id).sort() }
+      : {}),
     freshness: {
       blog: freshnessFor(manifest, 'blog', blogIndex?.generated),
       skillup: freshnessFor(manifest, 'skillup', skillupCatalog?.generated),

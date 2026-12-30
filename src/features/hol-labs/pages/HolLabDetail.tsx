@@ -97,7 +97,9 @@ export default function HolLabDetail() {
 
       <div className="flex flex-col xl:flex-row gap-6 xl:gap-8 items-start">
         {/* ── Left: main content ──────────────────────────────────────── */}
-        <div className="flex-1 min-w-0 space-y-6">
+        {/* w-full: with items-start in the stacked phone layout, this column would otherwise
+            grow to fit the widest code line and push the text off the screen. */}
+        <div className="w-full flex-1 min-w-0 space-y-6 [overflow-wrap:anywhere]">
 
           {/* Problem / Approach */}
           <GlassCard accent={accent} border="border-slate-700/40" className="p-6">
