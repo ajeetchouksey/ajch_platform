@@ -43,6 +43,18 @@ export function esc(str = '') {
 }
 
 /**
+ * File for a page, relative to dist/. Slugs and ids come from content fetched over
+ * the network, so anything that isn't a plain path of slugs is refused — a "../"
+ * must never be able to write outside dist/.
+ */
+export function shellFile(route) {
+  if (!/^[a-z0-9][a-z0-9-]*(\/[a-z0-9][a-z0-9-]*)*$/i.test(route)) {
+    throw new Error(`shellFile: refusing unsafe page path ${JSON.stringify(route)}`);
+  }
+  return `${route}.html`;
+}
+
+/**
  * A copy of the built index.html with this page's own metadata.
  * Throws if the template no longer has a tag we need to rewrite — a silent miss
  * would leave the page describing itself as the home page.

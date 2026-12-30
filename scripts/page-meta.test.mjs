@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderShell, splitUseCases, STATIC_ROUTES } from './lib/page-meta.mjs';
+import { renderShell, shellFile, splitUseCases, STATIC_ROUTES } from './lib/page-meta.mjs';
 
 const template = readFileSync(new URL('../index.html', import.meta.url), 'utf-8');
 const page = { url: 'https://aaryaai.dev/hol-labs', title: 'Labs & "more" $&', description: 'Save $1' };
@@ -33,4 +33,9 @@ test('use cases are split by whether a case file exists', () => {
   assert.deepEqual(written.map((u) => u.id), ['a', 'b']);
   assert.deepEqual(unwritten.map((u) => u.id), ['c']);
   assert.equal(splitUseCases(intel, []).unwritten.length, 0);
+});
+
+test('a page path from content cannot escape the output folder', () => {
+  assert.equal(shellFile('hol-labs/my-lab'), 'hol-labs/my-lab.html');
+  for (const bad of ['blog/../../x', '../x', '/etc/x', 'blog/', 'blog/a.b', 'a\\b', '']) assert.throws(() => shellFile(bad), /unsafe/);
 });

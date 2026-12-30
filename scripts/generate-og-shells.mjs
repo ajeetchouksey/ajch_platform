@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { loadBlogIndex, loadSkillupCatalog, loadInterviewsIndex, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
-import { SITE, STATIC_ROUTES, renderShell, splitUseCases } from './lib/page-meta.mjs';
+import { SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root      = join(__dirname, '..');
@@ -67,7 +67,7 @@ function learningResourceJsonLd({ url, title, description, level }) {
 }
 
 function writeShell(relPath, html) {
-  const file = join(distDir, `${relPath}.html`);
+  const file = join(distDir, shellFile(relPath));
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html, 'utf-8');
 }
