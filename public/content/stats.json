@@ -14,6 +14,27 @@
     "tools": 9,
     "glossary_terms": 16
   },
+  "writtenUseCaseIds": [
+    "aml-parallel-hitl",
+    "city-council-summary",
+    "contract-redline-playbook-agent",
+    "employee-onboarding-agent",
+    "inbound-lead-magnet",
+    "incident-postmortem-synthesis",
+    "insurance-claims-triage",
+    "internal-audit-testing",
+    "investment-proposal-drafting",
+    "investor-helpdesk",
+    "invoice-ops-hitl",
+    "loan-application-underwriting",
+    "meeting-prep-agent",
+    "policy-memo-writer",
+    "policy-qa-rag",
+    "safety-ops-chatbot",
+    "scholarship-matching",
+    "soc2-compliance-eval",
+    "vendor-onboarding"
+  ],
   "freshness": {
     "blog": {
       "source": "cdn",

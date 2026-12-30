@@ -4,6 +4,7 @@ import Layout from '@/components/Layout';
 import AppRoutes from '@/app/router';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { trackPageView } from '@/lib/analytics';
+import { setCanonical } from '@/lib/canonical';
 import { mergeAnonymousProgress } from '@/lib/storage';
 import { useProgressSync } from '@/lib/useProgressSync';
 
@@ -12,6 +13,13 @@ function GATracker() {
   useEffect(() => {
     trackPageView(location.pathname + location.search);
   }, [location]);
+  return null;
+}
+
+// Every route gets its own canonical URL, including pages that don't call useMeta.
+function CanonicalTracker() {
+  const { pathname } = useLocation();
+  useEffect(() => { setCanonical(pathname); }, [pathname]);
   return null;
 }
 
@@ -35,6 +43,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <GATracker />
+        <CanonicalTracker />
         <AuthMerger />
         <Layout>
           <Suspense fallback={<div className="flex items-center justify-center py-24 text-slate-400">Loading…</div>}>

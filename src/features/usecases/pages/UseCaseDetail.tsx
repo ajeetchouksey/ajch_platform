@@ -61,6 +61,7 @@ export default function UseCaseDetail() {
       uc && isFeatured(uc)
         ? (uc as FeaturedUseCase).problem
         : 'Enterprise AI use case from Aarya — My AI Learning Hub.',
+    noindex: uc !== null && !isFeatured(uc), // planned, not written yet
   });
 
   if (error) {
@@ -171,7 +172,7 @@ export default function UseCaseDetail() {
       {featured && (
         <div className="flex flex-col xl:flex-row gap-6 xl:gap-8 items-start">
           {/* ── Left: main content ── */}
-          <div className="flex-1 min-w-0 space-y-6">
+          <div className="w-full flex-1 min-w-0 space-y-6">
           {/* Problem / Solution / Who */}
           <GlassCard accent={accent} border="border-slate-700/40" className="p-6">
             <div className="space-y-4">
@@ -475,7 +476,7 @@ export default function UseCaseDetail() {
       {!featured && (
         <GlassCard accent={accent} border="border-slate-700/40" className="p-6">
           <p className="text-sm text-slate-400">
-            Full details for this use case are coming in a future update. Check back soon.
+            This use case is planned. The full write-up isn’t published yet.
           </p>
           <Link
             to="/usecases"
