@@ -3,7 +3,7 @@
  *
  * Runs after `vite build` (alongside generate-og-shells.mjs, which it reuses
  * the content loaders from). Writes dist/sitemap.xml covering every static
- * public route plus every individual blog post, skillup exam, role-prep pack,
+ * public route plus every individual blog post, skillup exam,
  * HOL lab and written use case — the same content-backed pages generate-og-shells.mjs already
  * makes crawlable with per-page metadata. Replaces the old hand-maintained
  * public/sitemap.xml, which only listed 7 top-level routes.
@@ -12,7 +12,7 @@
 import { writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { loadBlogIndex, loadSkillupCatalog, loadInterviewsIndex, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadHolLabsIndex } from './lib/content-sources.mjs';
+import { loadBlogIndex, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadHolLabsIndex } from './lib/content-sources.mjs';
 import { SITE, STATIC_ROUTES, splitUseCases } from './lib/page-meta.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -72,19 +72,6 @@ if (skillupCatalog) {
       lastmod: exam.contentUpdatedAt || skillupCatalog.generated,
       changefreq: 'weekly',
       priority: '0.8',
-    }));
-  }
-}
-
-// ── role-prep packs ──────────────────────────────────────────────────────────
-
-const interviewsIndex = await loadInterviewsIndex();
-if (interviewsIndex) {
-  for (const role of (interviewsIndex.roles || []).filter(r => r.available)) {
-    entries.push(urlEntry(`/roleprep/${role.id}`, {
-      lastmod: interviewsIndex.generated,
-      changefreq: 'monthly',
-      priority: '0.6',
     }));
   }
 }

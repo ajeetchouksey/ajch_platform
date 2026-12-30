@@ -2,7 +2,7 @@
  * generate-og-shells.mjs
  *
  * Runs after `vite build`. For every public page (static routes, blog posts,
- * skillup exams, role-prep packs, use cases and HOL labs) it writes a copy of
+ * skillup exams, use cases and HOL labs) it writes a copy of
  * dist/index.html with that page's own title, description, canonical URL and
  * Open Graph / Twitter tags, e.g. dist/blog.html and dist/blog/{slug}.html.
  *
@@ -17,7 +17,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { loadBlogIndex, loadSkillupCatalog, loadInterviewsIndex, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
+import { loadBlogIndex, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
 import { SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -131,24 +131,6 @@ if (skillupCatalog) {
       url, title: exam.title, description, level: exam.contentLevel,
     }));
     writeShell(`skillup/${exam.id}`, html);
-    count++;
-  }
-}
-
-// ── role-prep packs ──────────────────────────────────────────────────────────
-
-const interviewsIndex = await loadInterviewsIndex();
-if (interviewsIndex) {
-  const roles = (interviewsIndex.roles || []).filter(r => r.available);
-
-  for (const role of roles) {
-    const html = renderShell(template, {
-      url:         `${SITE}/roleprep/${role.id}`,
-      title:       `${role.title} — Interview Prep | Aarya`,
-      description: role.description || `Interview prep pack for ${role.title} on Aarya.`,
-      type:        'article',
-    });
-    writeShell(`roleprep/${role.id}`, html);
     count++;
   }
 }

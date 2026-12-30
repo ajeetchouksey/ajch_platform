@@ -1,5 +1,5 @@
 # ── aarya-og — Cloudflare Worker ─────────────────────────────────────────────
-# Passes every request through to the site. Per-page titles and share previews come
+# Redirects /roleprep to Role Prep's own site and passes everything else through. Per-page titles and share previews come
 # from the pages themselves (scripts/generate-og-shells.mjs), for people and bots alike.
 #
 # ── Prerequisites ─────────────────────────────────────────────────────────────
