@@ -46,9 +46,6 @@ const Docs = lazy(() => import('@/features/docs/pages/Docs'));
 // ── Monitoring ───────────────────────────────────────────────────────────────
 const Monitoring = lazy(() => import('@/features/monitoring/pages/Monitoring'));
 
-// ── MVP Progress ─────────────────────────────────────────────────────────────
-const MvpProgress = lazy(() => import('@/features/mvp/pages/MvpProgress'));
-
 // ── Admin ─────────────────────────────────────────────────────────────────────
 const Admin = lazy(() => import('@/features/admin/pages/Admin'));
 const YoutubeTracker = lazy(() => import('@/features/admin/pages/YoutubeTracker'));
@@ -140,16 +137,12 @@ export default function AppRoutes() {
 
       {/* Admin — owner-only section */}
       <Route path="/admin" element={<Admin />} />
-      <Route path="/admin/mvp" element={<MvpProgress />} />
       <Route path="/admin/monitoring" element={<Monitoring />} />
       <Route path="/admin/youtube" element={<YoutubeTracker />} />
       <Route path="/admin/issues" element={<IssueBoard />} />
       <Route path="/admin/learners" element={<SkillUpLearners />} />
       <Route path="/admin/reactions" element={<Reactions />} />
       <Route path="/admin/comments" element={<CommentModeration />} />
-
-      {/* Legacy redirects */}
-      <Route path="/mvp-progress" element={<Navigate to="/admin/mvp" replace />} />
 
       {/* Analytics / Maintainer */}
       <Route path="/analytics" element={<Navigate to="/monitoring" replace />} />

@@ -26,10 +26,10 @@ import { applyHighlighting, KeywordHighlightToggle } from '@/components/KeywordH
 
 const MermaidDiagram = lazy(() => import('@/components/MermaidDiagram'));
 
-// Known portal authors → internal profile route; used only when authorGitHub is absent
+// Authors with their own page on this site; everyone else links to their GitHub profile.
 const AUTHOR_PORTAL: Record<string, string> = {
-  'Ajeet Chouksey': '/profile',
-  'Ajeet Kumar Chouksey': '/profile',
+  'Ajeet Chouksey': '/maintainer',
+  'Ajeet Kumar Chouksey': '/maintainer',
 };
 
 // ── Utilities ────────────────────────────────────────────────────────────────
@@ -165,8 +165,8 @@ function TocSidebar({
                   className="w-5 h-5 rounded-full shrink-0"
                   loading="lazy"
                 />
-                <a href={`https://github.com/${meta.authorGitHub}`}
-                  target="_blank" rel="noopener noreferrer"
+                <a href={AUTHOR_PORTAL[meta.author] ?? `https://github.com/${meta.authorGitHub}`}
+                  rel="author"
                   className="text-[11px] transition-colors"
                   style={{ color: '#94a3b8' }}
                   onMouseEnter={e => (e.currentTarget.style.color = '#a78bfa')}
@@ -530,8 +530,8 @@ export default function BlogPost() {
                 style={{ borderBottom: '1px solid rgba(71,85,105,0.20)' }}>
                 {meta.authorGitHub ? (
                   <a
-                    href={`https://github.com/${meta.authorGitHub}`}
-                    target="_blank" rel="noopener noreferrer"
+                    href={AUTHOR_PORTAL[meta.author] ?? `https://github.com/${meta.authorGitHub}`}
+                    rel="author"
                     className="flex items-center gap-1.5 hover:text-violet-400 transition-colors">
                     <img
                       src={`https://github.com/${meta.authorGitHub}.png?size=32`}

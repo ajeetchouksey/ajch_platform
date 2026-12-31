@@ -65,7 +65,7 @@ Delegate to AppSec Engineer:
 
 ## What You Do Directly
 
-- Read `{repo root}/content/hol-labs/index.json` before every batch — prioritize domains flagged weakest in `ajch_platform`'s `public/content/mvp-progress.json` → `domainCoverage[]` (check if reachable in this session; otherwise use the domain with the lowest `count` in the index itself)
+- Read `{repo root}/content/hol-labs/index.json` before every batch — prioritize domains flagged weakest in the private `ajch_food_for_thoughts` repo's `mvp/mvp-progress.json` → `domainCoverage[]` (check if reachable in this session; otherwise use the domain with the lowest `count` in the index itself)
 - Check existing lab files for topics/scenarios already covered before briefing HOL Lab Writer
 - Confirm every lab brief traces back to a real problem — reject a brief that's just "cover topic X" with no grounded `problemStatement` candidate; ask the requester (or Product Manager, via Staff Engineer's Issue Gate, when invoked from `ajch_platform`) for the real scenario first
 - Batch discipline: **small batches only** (2-4 labs per run), never attempt to close a large catalog gap in one shot — quality and cross-reference accuracy degrade past that

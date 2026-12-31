@@ -1,3 +1,12 @@
+# Role Prep moved to its own site; the old interview pages went with it.
+/roleprep     https://roleprep.aaryaai.dev/  301
+/roleprep/*   https://roleprep.aaryaai.dev/  301
+/interview    https://roleprep.aaryaai.dev/  301
+/interview/*  https://roleprep.aaryaai.dev/  301
+# Horizons became Discovery.
+/horizons     /discovery  301
+/horizons/*   /discovery  301
+
 # Client-side routes (React Router) — always serve the SPA shell.
 # (Missing /assets/* files are handled separately by functions/assets/[[path]].js
 # — Cloudflare Pages' _redirects only supports 200/3xx status codes, so a

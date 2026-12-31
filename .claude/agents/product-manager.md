@@ -684,7 +684,7 @@ what's happening.
 1. Read `public/content/monitoring-snapshot.json`. If missing or `generatedAt` is more than 10
    days old, say so and stop — do not draft stories from stale or absent data.
 
-2. Read `public/content/mvp-progress.json`, find the quarter where `status === "active"`, note
+2. Read `../ajch_food_for_thoughts/mvp/mvp-progress.json`, find the quarter where `status === "active"`, note
    its `trafficTargets` for context in story bodies.
 
 3. For each entry in `alerts[]` (already severity-tagged `critical`/`warning` by the sync script
@@ -692,7 +692,7 @@ what's happening.
    - **Title**: derived from the alert's `area` + `message`, e.g. "Sessions pacing 22% behind Q2
      target — needs an acquisition push"
    - **Context**: the alert message, plus the relevant snapshot numbers (`traffic.dailyAvg28d`,
-     `traffic.vsQuarterTarget`, or the specific `cloudflareWorkers[]` entry)
+     or the specific `cloudflareWorkers[]` entry)
    - **Acceptance criteria**: at least 3, concrete (e.g. "Worker error rate back under 1% for 7
      consecutive days", not "traffic improves")
    - **RICE**: Reach 8 (platform-wide), Impact from severity (`critical`→3, `warning`→2),

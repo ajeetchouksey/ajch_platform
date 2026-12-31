@@ -2,9 +2,8 @@
 /**
  * build-monitoring-snapshot.mjs
  * Pulls a rollup of GA4 traffic + Cloudflare Worker/D1 health from the
- * already-deployed aarya-ga4-proxy / aarya-cf-monitor Workers, compares
- * traffic against the active quarter's targets in mvp-progress.json, and
- * writes public/content/monitoring-snapshot.json.
+ * already-deployed aarya-ga4-proxy / aarya-cf-monitor Workers and writes
+ * public/content/monitoring-snapshot.json.
  *
  * This is the only place an agent (mvp-strategist) needs to look to get
  * monitoring data — agents can't hold the dashboard's GitHub-OAuth owner
@@ -47,14 +46,13 @@
  * gap for CI, not just for GA4 itself.
  */
 
-import { readFileSync, writeFileSync } from 'fs';
+import { writeFileSync } from 'fs';
 import { resolve, join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { execFileSync } from 'child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const MVP_PROGRESS_PATH = join(ROOT, 'public', 'content', 'mvp-progress.json');
 const SNAPSHOT_PATH = join(ROOT, 'public', 'content', 'monitoring-snapshot.json');
 
 const GA4_PROXY_URL = process.env.GA4_PROXY_URL;
@@ -68,8 +66,6 @@ if (!GA4_PROXY_URL || !CF_MONITOR_URL || !SYNC_KEY) {
 
 const WORKER_ERROR_RATE_WARNING = 0.01; // same cutoff Monitoring.tsx uses to turn a worker row red
 const WORKER_ERROR_RATE_CRITICAL = 0.05;
-const TRAFFIC_PACE_WARNING = 0.9; // actual daily avg / baseline daily avg
-const TRAFFIC_PACE_CRITICAL = 0.7;
 
 function toDateStr(d) {
   return d.toISOString().slice(0, 10);
@@ -89,10 +85,6 @@ function sum(rows, key) {
 
 function round1(n) {
   return Math.round(n * 10) / 10;
-}
-
-function findActiveQuarter(mvpProgress) {
-  return (mvpProgress.quarters ?? []).find(q => q.status === 'active') ?? null;
 }
 
 // ── GA4 credential health ────────────────────────────────────────────────────
@@ -231,10 +223,6 @@ async function main() {
     users: round1(sum(rows, 'users') / daysIn28),
   };
 
-  const mvpProgress = JSON.parse(readFileSync(MVP_PROGRESS_PATH, 'utf8'));
-  const activeQuarter = findActiveQuarter(mvpProgress);
-  const baseline = activeQuarter?.trafficBaseline?.baselineDailyAvg ?? null;
-
   const alerts = [];
 
   if (!ga4Health.ok) {
@@ -248,33 +236,6 @@ async function main() {
   const repoSlug = process.env.GITHUB_REPOSITORY ?? 'ajeetchouksey/ajch_platform';
   alerts.push(...checkWorkflowHealth(repoSlug));
   alerts.push(...checkStuckAutomatedPRs(repoSlug));
-
-  let vsQuarterTarget = null;
-  if (baseline) {
-    const paceRatio = {
-      sessions: baseline.sessions > 0 ? round1(dailyAvg28d.sessions / baseline.sessions * 100) / 100 : null,
-      pageviews: baseline.pageviews > 0 ? round1(dailyAvg28d.pageviews / baseline.pageviews * 100) / 100 : null,
-      users: baseline.users > 0 ? round1(dailyAvg28d.users / baseline.users * 100) / 100 : null,
-    };
-    vsQuarterTarget = { quarterId: activeQuarter.id, paceRatio };
-
-    for (const [metric, ratio] of Object.entries(paceRatio)) {
-      if (ratio === null) continue;
-      if (ratio < TRAFFIC_PACE_CRITICAL) {
-        alerts.push({
-          severity: 'critical',
-          area: 'traffic',
-          message: `${metric} pacing at ${Math.round(ratio * 100)}% of ${activeQuarter.id} baseline daily average — well off the pace needed to hit the quarter's traffic target.`,
-        });
-      } else if (ratio < TRAFFIC_PACE_WARNING) {
-        alerts.push({
-          severity: 'warning',
-          area: 'traffic',
-          message: `${metric} pacing at ${Math.round(ratio * 100)}% of ${activeQuarter.id} baseline daily average — behind pace for the quarter's traffic target.`,
-        });
-      }
-    }
-  }
 
   // Error-rate alerting uses the 7-day window, not 28d: a 28d average keeps a
   // resolved incident (e.g. the scriptThrewException spike fixed in PR #450)
@@ -324,7 +285,6 @@ async function main() {
     traffic: {
       last7d,
       dailyAvg28d,
-      vsQuarterTarget,
     },
     cloudflareWorkers,
     d1Usage,

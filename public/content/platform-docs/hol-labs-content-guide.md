@@ -117,7 +117,6 @@ node scripts/sync-vertical-repo.mjs hol-labs ajeetchouksey/ajch_hol_labs <merged
 
 That updates both `content-manifest.json` and `public/content-manifest.json` to the new SHA. Commit and push that as its own small PR (`chore(hol-labs): promote <lab title>`) — this is a separate, lighter-weight PR from the content PR itself, and it's the actual "go live" switch.
 
-**Optional but recommended**: bump `public/content/mvp-progress.json`'s `current.holLabs` to match the new total lab count, so the MVP dashboard stays accurate.
 
 ## 7. Verify it's actually live
 

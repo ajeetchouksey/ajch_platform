@@ -214,7 +214,7 @@ User Request
 1. → **Product Manager**: Issue Gate — find or create issue
 2. → **Security Gate**: validate planned file paths in `ajch_hol_labs`
 3. → **HOL Lab Lead**: delegate write → HOL Lab Writer → Security Gate → HOL Lab Publisher (writes into `ajch_hol_labs`)
-4. → **Content Sync** (if any `public/content/` writes occurred, e.g. `mvp-progress.json`): `node scripts/build-content-intelligence.mjs`
+4. → **Content Sync** (if any `public/content/` writes occurred): `node scripts/build-content-intelligence.mjs`
 5. → **Promote to live**: once the `ajch_hol_labs` PR merges, `gh workflow run promote-content.yml -f vertical=hol-labs -f repo=ajeetchouksey/ajch_hol_labs -f sha=<merge commit>` — opens a second PR in this repo that also needs review/merge before the lab is visible on the site (see `vertical-pipeline` skill)
 6. → **Product Manager**: mark Done — only after the promotion PR is merged too, not just the lab's own PR
 
@@ -230,7 +230,7 @@ User Request
 ### MVP Weekly Analysis
 Triggered by: *"run MVP analysis"*, *"update MVP progress"*, *"what are my MVP gaps"*, *"MVP strategy brief"*, *"refresh dashboard"*, *"what should I focus on this week"*
 
-Full procedure lives in the `mvp-weekly-analysis` Skill (loaded on demand, not embedded here — see the Context Budget Rule in `platform-vocabulary/SKILL.md`). Short version: → MVP Strategist, which fans out to Content Gap Analyst, Community Tracker, and Evidence Curator, then writes `public/content/mvp-progress.json`.
+Full procedure lives in the `mvp-weekly-analysis` Skill (loaded on demand, not embedded here — see the Context Budget Rule in `platform-vocabulary/SKILL.md`). Short version: → MVP Strategist, which fans out to Content Gap Analyst, Community Tracker, and Evidence Curator, then writes `../ajch_food_for_thoughts/mvp/mvp-progress.json`.
 
 ### Tooling Radar → Backlog Intelligence Pipeline
 Triggered by: *"run tooling radar"*, *"what AI tools should we build?"*, *"find platform tooling opportunities"*, *"feed the backlog with research"*

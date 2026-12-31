@@ -5,7 +5,7 @@ name: Monitoring Snapshot Sync
 # neither agent can hold the dashboard's GitHub-OAuth owner auth.
 #
 # Weekly, not daily: mvp-strategist itself only runs about once a week
-# (see agentLastRun/agentNextRun in mvp-progress.json), so refreshing this
+# so refreshing this
 # more often than it's consumed would just be noise.
 #
 # Requires GitHub secret: MONITORING_SYNC_KEY (same value must also be set

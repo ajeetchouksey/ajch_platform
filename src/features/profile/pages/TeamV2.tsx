@@ -567,13 +567,13 @@ export default function TeamV2() {
     },
     {
       id: 'mvp-strategy',
-      name: 'MVP Strategist',
+      name: 'Growth Strategist',
       role: 'Growth Lead',
       tagline: 'Gaps. Targets. Priority actions. Every week.',
-      description: 'Owns the MVP & Growth strategy layer. Runs weekly analysis across content, community, and evidence metrics. Delegates to Content Gap Analyst, Community Tracker, and Evidence Curator.',
+      description: 'Owns the growth strategy layer. Runs weekly analysis across content, community, and evidence metrics. Delegates to Content Gap Analyst, Community Tracker, and Evidence Curator.',
       capabilities: ['Gap Analysis', 'Strategy Brief', 'Recommendations', 'Evidence Package'],
       status: 'active' as const,
-      activeTask: 'Weekly MVP analysis — last run Aug 10 2026',
+      activeTask: 'Weekly growth analysis',
       model: 'Claude Sonnet', tools: 6,
       icon: Trophy, isNew: true, isLarge: false,
       profileFile: 'mvp-strategist.md',
@@ -769,7 +769,7 @@ export default function TeamV2() {
     },
     {
       parentId: 'mvp-strategy',
-      parentName: 'MVP Strategist',
+      parentName: 'Growth Strategist',
       parentColor: '#8b5cf6',
       agents: [
         {
@@ -787,8 +787,8 @@ export default function TeamV2() {
           profileFile: 'community-tracker.md',
         },
         {
-          id: 'evidence-curator', name: 'Evidence Curator', role: 'Nomination Evidence',
-          tagline: 'Packages closed issues into MVP nomination-ready evidence.',
+          id: 'evidence-curator', name: 'Evidence Curator', role: 'Evidence',
+          tagline: 'Packages closed issues into a clear record of what was delivered.',
           capabilities: ['Evidence Pack', 'Issue Curation', 'Impact Summary', 'Portfolio Format'],
           status: 'standby' as const, icon: FileCheck,
           profileFile: 'evidence-curator.md',
