@@ -248,73 +248,6 @@ function RealtimePanel() {
   );
 }
 
-// ── Current vs Target (traffic) ─────────────────────────────────────────────
-// Reads quarters[].trafficTargets from mvp-progress.json — the same
-// current/target/quarters schema the MVP dashboard already uses for content
-// metrics (see src/features/mvp/pages/MvpProgress.tsx), extended with a
-// traffic block. Targets are grounded in a real backfilled baseline (see
-// trafficBaseline in that file), not guessed round numbers.
-
-interface MvpQuarter {
-  id: string;
-  label: string;
-  start: string;
-  end: string;
-  trafficTargets?: { sessions: number; pageviews: number; users: number };
-}
-
-function useActiveQuarter() {
-  const [quarter, setQuarter] = useState<MvpQuarter | null>(null);
-  useEffect(() => {
-    fetch('/content/mvp-progress.json')
-      .then(r => r.json())
-      .then((data: { quarters?: MvpQuarter[] }) => {
-        const today = new Date().toISOString().slice(0, 10);
-        const active = data.quarters?.find(q => q.start <= today && today <= q.end && q.trafficTargets);
-        setQuarter(active ?? null);
-      })
-      .catch(() => setQuarter(null));
-  }, []);
-  return quarter;
-}
-
-function TargetBar({ label, actual, target, color }: { label: string; actual: number; target: number; color: string }) {
-  const pct = target > 0 ? Math.min(100, Math.round((actual / target) * 100)) : 0;
-  return (
-    <div>
-      <div className="flex justify-between text-xs text-slate-400 mb-1">
-        <span>{label}</span>
-        <span>{fmtNum(actual)} / {fmtNum(target)} <span className="text-slate-600">({pct}%)</span></span>
-      </div>
-      <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
-        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
-      </div>
-    </div>
-  );
-}
-
-function CurrentVsTargetPanel({ historyRows }: { historyRows: { date: string; sessions: number; pageviews: number; users: number }[] }) {
-  const quarter = useActiveQuarter();
-  if (!quarter?.trafficTargets) return null;
-
-  const today = new Date().toISOString().slice(0, 10);
-  const qtdRows = historyRows.filter(r => r.date >= quarter.start && r.date <= today);
-  const actualSessions = qtdRows.reduce((a, r) => a + r.sessions, 0);
-  const actualPageviews = qtdRows.reduce((a, r) => a + r.pageviews, 0);
-  const actualUsers = qtdRows.reduce((a, r) => a + r.users, 0);
-
-  return (
-    <SectionCard title={`Current vs Target — ${quarter.label} (${quarter.start} → ${quarter.end})`}>
-      <div className="space-y-3">
-        <TargetBar label="Sessions" actual={actualSessions} target={quarter.trafficTargets.sessions} color="#a78bfa" />
-        <TargetBar label="Pageviews" actual={actualPageviews} target={quarter.trafficTargets.pageviews} color="#67e8f9" />
-        <TargetBar label="Users" actual={actualUsers} target={quarter.trafficTargets.users} color="#4ade80" />
-      </div>
-      <p className="text-[10px] text-slate-600 mt-3">Target = baseline run-rate × 1.25 stretch, grounded in real backfilled data — see trafficBaseline in mvp-progress.json.</p>
-    </SectionCard>
-  );
-}
-
 // ── Overview tab ──────────────────────────────────────────────────────────────
 
 function OverviewTab({ dateRange }: { dateRange: DateRange }) {
@@ -408,20 +341,12 @@ function OverviewTab({ dateRange }: { dateRange: DateRange }) {
     [sessionsChartData]
   );
 
-  const quarter = useActiveQuarter();
   const summarySentence = useMemo(() => {
     if (sessionForecast.growthRateWoW === null) return null;
     const wow = sessionForecast.growthRateWoW;
     const direction = wow >= 0 ? 'up' : 'down';
-    let sentence = `Sessions are ${direction} ${Math.abs(wow * 100).toFixed(0)}% week-over-week.`;
-    if (quarter?.trafficTargets && historyQ.rows) {
-      const today = new Date().toISOString().slice(0, 10);
-      const qtdSessions = historyQ.rows.filter(r => r.date >= quarter.start && r.date <= today).reduce((a, r) => a + r.sessions, 0);
-      const pctOfTarget = Math.round((qtdSessions / quarter.trafficTargets.sessions) * 100);
-      sentence += ` On pace for ${pctOfTarget}% of your ${quarter.label} sessions target.`;
-    }
-    return sentence;
-  }, [sessionForecast.growthRateWoW, quarter, historyQ.rows]);
+    return `Sessions are ${direction} ${Math.abs(wow * 100).toFixed(0)}% week-over-week.`;
+  }, [sessionForecast.growthRateWoW]);
 
   return (
     <div className="space-y-4">
@@ -481,7 +406,6 @@ function OverviewTab({ dateRange }: { dateRange: DateRange }) {
         </SectionCard>
       )}
 
-      {usingHistory && historyQ.rows && <CurrentVsTargetPanel historyRows={historyQ.rows} />}
     </div>
   );
 }

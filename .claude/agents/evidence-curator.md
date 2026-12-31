@@ -48,7 +48,7 @@ Map collected evidence to the official contribution types listed on the MVP site
    → count published posts (draft: false)
    → extract featured posts as highlight evidence
 
-2. Read public/content/mvp-progress.json
+2. Read ../ajch_food_for_thoughts/mvp/mvp-progress.json
    → load current quarter closed issue counts
 
 3. Run: gh issue list --label "MSMVPAI" --state closed --json number,title

@@ -105,7 +105,6 @@ function Breadcrumbs() {
     youtube:     'YouTube Tracker',
     issues:      'Issue Board',
     reactions:   'Content Reactions',
-    mvp:         'MVP Dashboard',
     profile:    'Profile',
     dashboard:  'Dashboard',
     contribute: 'Contribute',

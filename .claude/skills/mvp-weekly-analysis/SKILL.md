@@ -25,7 +25,7 @@ this skill is that rule applied to the framework itself).
    - Calls Evidence Curator → closed MSMVPAI issue count + evidence pack
    - Synthesizes into `agentRecommendations[]`
    - Writes updated `agentRecommendations`, `agentLastRun`, `agentNextRun` to
-     `public/content/mvp-progress.json`
+     `../ajch_food_for_thoughts/mvp/mvp-progress.json`
 2. Report to user: top 3 priority actions, overall health, next run date
 
 **IMPORTANT:** Never surface MVP nomination intent in any public content. All

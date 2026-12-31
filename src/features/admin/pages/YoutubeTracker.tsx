@@ -22,7 +22,7 @@ interface ContentItem {
   id: string;
   title: string;
   issueTitle: string;
-  mvpDomain?: string;
+  topic?: string;
 }
 
 interface GhIssue {
@@ -60,7 +60,7 @@ function buildItems(
         id: `${exam.id}-d${domain.id}`,
         title: `${exam.shortTitle} D${domain.id} — ${domain.title}`,
         issueTitle: `[YouTube] ${exam.shortTitle} D${domain.id} — ${domain.title}`,
-        mvpDomain: exam.shortTitle,
+        topic: exam.shortTitle,
       });
     }
   }
@@ -71,7 +71,7 @@ function buildItems(
       id: `blog-${post.slug}`,
       title: post.title,
       issueTitle: `[YouTube] Blog — ${post.title}`,
-      mvpDomain: 'Field Notes',
+      topic: 'Field Notes',
     });
   }
   for (const uc of usecases) {
@@ -80,7 +80,7 @@ function buildItems(
       id: `uc-${uc.id}`,
       title: uc.title,
       issueTitle: `[YouTube] Use Case — ${uc.title}`,
-      mvpDomain: 'Use Cases',
+      topic: 'Use Cases',
     });
   }
   for (const tool of toolLabels) {
@@ -89,7 +89,7 @@ function buildItems(
       id: `tool-${tool.toLowerCase().replace(/\s+/g, '-')}`,
       title: tool,
       issueTitle: `[YouTube] Tool — ${tool}`,
-      mvpDomain: 'Tools',
+      topic: 'Tools',
     });
   }
   return items;
@@ -123,10 +123,10 @@ async function createGhIssue(item: ContentItem, token: string): Promise<GhIssue 
     `**Title**: ${item.title}`,
     ``,
     `### Purpose`,
-    `Create a YouTube video covering this content to fill the platform video gap and align with MVP reach objectives.`,
+    `Create a YouTube video covering this content to fill the platform video gap.`,
     ``,
-    `### MVP Alignment`,
-    item.mvpDomain ? `Domain: ${item.mvpDomain}` : `General platform content`,
+    `### Topic`,
+    item.topic ? `Domain: ${item.topic}` : `General platform content`,
     ``,
     `### Checklist`,
     `- [ ] Script drafted`,

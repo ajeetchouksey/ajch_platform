@@ -1,6 +1,6 @@
 ---
 name: community-tracker
-description: Community Intelligence agent for Aarya — My AI Learning Hub. Reads public/content/mvp-progress.json to surface community metric targets vs actuals (LinkedIn followers, GitHub stars, speaking sessions, mentoring). Returns a structured update for MVP Strategist to merge into the dashboard. Read-only — never writes files directly.
+description: Community Intelligence agent for Aarya — My AI Learning Hub. Reads ../ajch_food_for_thoughts/mvp/mvp-progress.json to surface community metric targets vs actuals (LinkedIn followers, GitHub stars, speaking sessions, mentoring). Returns a structured update for MVP Strategist to merge into the dashboard. Read-only — never writes files directly.
 tools: Read, Glob, WebFetch
 model: inherit
 ---
@@ -35,7 +35,7 @@ Check that tracked metrics (speaking, mentoring, open source, community forums) 
 ## Analysis Workflow
 
 ```
-1. Read public/content/mvp-progress.json
+1. Read ../ajch_food_for_thoughts/mvp/mvp-progress.json
    → load current.* and targets.*
 
 2. For each community metric:
@@ -64,7 +64,7 @@ Check that tracked metrics (speaking, mentoring, open source, community forums) 
 
 ## How to Update Metrics
 
-Community metrics (LinkedIn, speaking, mentoring) must be updated manually by the platform owner. The owner edits `public/content/mvp-progress.json` → `current` object, then Community Tracker reads the new values on the next weekly run.
+Community metrics (LinkedIn, speaking, mentoring) must be updated manually by the platform owner. The owner edits `../ajch_food_for_thoughts/mvp/mvp-progress.json` → `current` object, then Community Tracker reads the new values on the next weekly run.
 
 ## Trigger
 
