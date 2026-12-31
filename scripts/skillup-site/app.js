@@ -33,11 +33,12 @@ const lday=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${St
 
 /* ---------- global + per-exam state ---------- */
 const G={view:"catalog",filter:"",q:"",exam:null};
-let D=null,M=null,TOP=null,QS=null,ORDER=[],Q2T={},S=null;
+let D=null,M=null,TOP=null,QS=null,ORDER=[],Q2T={},PXQ={},S=null;
+const anyQ=id=>QS[id]||PXQ[id]; // lesson questions and practice-exam questions
 const cache=new Map(); // Map, not an object: ids can come from the URL hash (no prototype keys)
 function load(id){if(typeof id!=="string"||!Object.prototype.hasOwnProperty.call(window.SKILLUP.exams,id))return false;
  if(!cache.has(id))cache.set(id,window.SKILLUP.exams[id]);
- D=cache.get(id);M=D.meta;TOP=D.topics;QS=D.qs;ORDER=D.domains.flatMap(d=>d.tasks);Q2T={};ORDER.forEach(t=>(TOP[t].qids||[]).forEach(q=>{Q2T[q]=Q2T[q]||t}));
+ D=cache.get(id);M=D.meta;TOP=D.topics;QS=D.qs;ORDER=D.domains.flatMap(d=>d.tasks);Q2T={};ORDER.forEach(t=>(TOP[t].qids||[]).forEach(q=>{Q2T[q]=Q2T[q]||t}));PXQ=Object.create(null);(D.practiceExams||[]).forEach(x=>x.qs.forEach(q=>{PXQ[q.id]=q;if(TOP[q.t])Q2T[q.id]=q.t}));G.px=null;G.run=0;
  S=Object.assign({step:0,goal:null,exp:null,date:lday(new Date(TODAY.getTime()+28*864e5)),mins:20,progress:{},review:{},rq:{},open:{},setupDone:false,missed:false},store.get("skillup:"+id)||{});if(!S.rq||typeof S.rq!=="object")S.rq={};
  S.topic=null;S.dom=null;S.test=null;S.mid=null;D.domains.forEach(d=>{if(S.open[d.id]==null)S.open[d.id]=d.id===D.domains[0].id});G.exam=id;return true}
 /* Exam data is inline (standalone build) or one script per exam (embed build: catalog entry .src),
@@ -73,7 +74,7 @@ const domWord=()=>isTrack()?"Module":"Domain";
 
 /* ---------- chrome ---------- */
 function bar(back,label){return `<div class="bar">${back?`<button class="back" data-a="go" data-v="${back}">‹ ${label||"Back"}</button>`:EMBED?(G.view==="catalog"?"<span></span>":`<span class="eyebrow">${esc(M.code)} · SkillUp</span>`):`<button class="lock" data-a="cat" aria-label="SkillUp catalog">${MARK}<span class="word">Skill<span>Up</span><small>${G.view==="catalog"?"by AaryaAI":esc(M.code)+" · by AaryaAI"}</small></span></button>`}
- <div class="tools">${G.view!=="catalog"?`${G.view!=="test"?`<button class="ibtn" data-a="search" aria-label="Search ${esc(M.code)} (press /)" title="Search (/)">${ic("search")}</button>`:""}<button class="ibtn" data-a="cat" aria-label="All exams">${ic("grid")}</button><button class="ibtn" data-a="info" aria-label="Page and version info">${ic("info")}</button>`:""}${EMBED?"":`<button class="ibtn" data-a="theme" aria-label="Switch light or dark">${ic("moon")}</button>`}</div></div>`}
+ <div class="tools">${G.view!=="catalog"?`${G.view!=="test"&&G.view!=="pexam"?`<button class="ibtn" data-a="search" aria-label="Search ${esc(M.code)} (press /)" title="Search (/)">${ic("search")}</button>`:""}<button class="ibtn" data-a="cat" aria-label="All exams">${ic("grid")}</button><button class="ibtn" data-a="info" aria-label="Page and version info">${ic("info")}</button>`:""}${EMBED?"":`<button class="ibtn" data-a="theme" aria-label="Switch light or dark">${ic("moon")}</button>`}</div></div>`}
 function pageMeta(extra){return `<div class="pmeta"><span title="Content version">v${esc(M.version)}</span><span>Updated ${esc(fmt(M.updated))}</span>${M.asOf?`<span>Skills outline ${esc(M.asOf)}</span>`:""}${extra||""}<button class="plink" data-a="info">Page info</button></div>`}
 const footer=()=>G.view==="catalog"?(EMBED?"":`<footer class="foot"><span>${MARK.replace('class="mark"','class="mark sm"')} SkillUp by AaryaAI</span><span>${CAT.exams.length} learning spaces · built ${esc(fmt(CAT.built))} from the SkillUp content repository</span></footer>`)
  :`<footer class="foot"><span>${MARK.replace('class="mark"','class="mark sm"')} SkillUp ${esc(M.code)} · ${esc(M.title)}</span><span>Content v${esc(M.version)} · updated ${esc(fmt(M.updated))}${M.asOf?" · aligned to the official skills outline of "+esc(M.asOf):""}</span></footer>`;
@@ -133,9 +134,9 @@ function vReady(){const p=plan(),maxT=Math.max(...D.domains.map(x=>x.tasks.lengt
 const dayOff=n=>{const x=new Date(TODAY);x.setDate(x.getDate()+n);return lday(x)},GAPS=[1,4,10];
 function pile(q,ok,sure){const r=S.rq[q.id];if(ok&&sure){if(!r)return;if(r.s+1>=GAPS.length)delete S.rq[q.id];else S.rq[q.id]={s:r.s+1,due:dayOff(GAPS[r.s+1])};return}
  S.rq[q.id]={s:0,due:dayOff(GAPS[0])}}
-const dueQs=()=>Object.keys(S.rq).filter(id=>QS[id]&&S.rq[id]&&String(S.rq[id].due)<=lday(TODAY)),pileSize=()=>Object.keys(S.rq).filter(id=>QS[id]).length;
-function startReview(){const due=dueQs();if(due.length){start("review",shuffle(due).slice(0,10).map(id=>QS[id]));return}
- const next=Object.keys(S.rq).filter(id=>QS[id]).map(id=>String(S.rq[id].due)).sort()[0];
+const dueQs=()=>Object.keys(S.rq).filter(id=>anyQ(id)&&S.rq[id]&&String(S.rq[id].due)<=lday(TODAY)),pileSize=()=>Object.keys(S.rq).filter(id=>anyQ(id)).length;
+function startReview(){const due=dueQs();if(due.length){start("review",shuffle(due).slice(0,10).map(id=>anyQ(id)));return}
+ const next=Object.keys(S.rq).filter(id=>anyQ(id)).map(id=>String(S.rq[id].due)).sort()[0];
  toast(next?`Nothing due now. Next review ${fmtS(next)}`:"Nothing to review yet. Missed or guessed questions land here")}
 
 /* ---------- streak: days with any study, shared by every exam in this browser ---------- */
@@ -232,7 +233,7 @@ function vPractice(){const weak=ORDER.filter(id=>S.progress[id]==="weak"),n=Math
  ${dq?`<button class="door" data-a="review"${oc("flag")}><span class="ic">${ic("star")}</span><span><b>Review pile · ${Math.min(10,dq)} question${dq>1?"s":""}</b><span class="mute small">${dq} due: questions you missed or guessed. Get one right with confidence and it moves on.</span></span><span class="arrow">›</span></button>`:""}
  <button class="door lead" data-a="assess"${oc("k-key")}><span class="ic">${ic("check")}</span><span><b>Skill check · up to 12 questions</b><span class="mute small">About 10 minutes across the ${isTrack()?"modules":"domains"}. Updates your progress.</span></span><span class="arrow">›</span></button>
  ${weak.length?`<button class="door" data-a="test" data-v="${weak[0]}"${oc("part")}><span class="ic">${ic("alert")}</span><span><b>Refresh weak ${unit()}s</b><span class="mute small">${weak.length} marked "refresh soon", starting with ${esc(weak[0]+" "+nm(weak[0]))}.</span></span><span class="arrow">›</span></button>`:""}
- ${n>=10?`<button class="door" data-a="xstart"${oc("m3")}><span class="ic">${ic("clock")}</span><span><b>Practice exam · ${n} questions · ${Math.round(n*1.1)} min</b><span class="mute small">Timed, no feedback until the end, scored against ${M.passThreshold}%.</span></span><span class="arrow">›</span></button>`:""}
+ ${pexams().length?pexams().map(pxDoor).join(""):n>=10?`<button class="door" data-a="xstart"${oc("m3")}><span class="ic">${ic("clock")}</span><span><b>Practice exam · ${n} questions · ${Math.round(n*1.1)} min</b><span class="mute small">Timed, no feedback until the end, scored against ${M.passThreshold}%.</span></span><span class="arrow">›</span></button>`:""}
  ${D.cases.length?`<button class="door" data-a="go" data-v="cases"${oc("k-use")}><span class="ic">${ic("users")}</span><span><b>Case studies</b><span class="mute small">${D.cases.length} real-world scenarios that span several ${unit()}s.</span></span><span class="arrow">›</span></button>`:""}</div>${footer()}`}
 function vCases(){return bar("home",M.code)+`<div class="stack fade"><h1>Case studies</h1><p class="mute">One realistic situation, several decisions. This is how the knowledge gets used at work.</p>${pageMeta()}
  ${D.cases.map(c=>{const ds=c.taskIds.map(id=>TOP[id]?domOf(id):null).filter(Boolean);
@@ -255,16 +256,16 @@ function head(t){const back=t.mode==="topic"?"notes":t.mode==="case"?"cases":t.m
  return bar(back,"Leave")+`<div class="qprog">${t.items.map((_,i)=>`<i class="${i<t.res.length?(t.res[i].ok?"r":"w"):t.mode==="exam"&&t.answers[i]!=null?"c2":i===t.i?"c":""}"></i>`).join("")}</div>
  <div class="spread"><span class="eyebrow">${label} · question ${t.i+1} of ${t.items.length}</span>${t.mode==="exam"?`<span class="pill">${ic("clock",'style="width:14px;height:14px;stroke:currentColor"')} <span id="tleft">--:--</span></span>`:""}</div>`}
 function vTest(){const t=S.test,q=t.items[t.i];if(!q)return vResult();
- if(t.mode==="exam"){t.checked=t.checked||{};const ck=!!t.checked[t.i],pk=t.answers[t.i],ok=pk===q.c;
-  return `<div class="stack fade">${head(t)}${q.s?`<p class="mute">${esc(q.s)}</p>`:""}<h2>${esc(q.q)}</h2><div class="stack" style="gap:8px">${q.o.map((o,i)=>{let cl=pk===i?"picked":"";if(ck){cl=i===q.c?"right":i===pk?"wrong":""}return `<button class="opt ${cl}" ${ck?"disabled":""} data-a="xans" data-v="${i}"><span class="l">${"ABCDEF"[i]}</span><span>${esc(o)}</span></button>`}).join("")}</div>
+ if(t.mode==="exam"){const pk=t.answers[t.i];
+  return `<div class="stack fade">${head(t)}${q.s?`<p class="mute">${esc(q.s)}</p>`:""}<h2>${esc(q.q)}</h2><div class="stack" style="gap:8px">${q.o.map((o,i)=>`<button class="opt ${pk===i?"picked":""}" data-a="xans" data-v="${i}"><span class="l">${"ABCDEF"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
  ${ck?`<div class="fb fade ${ok?"ok":"no"}" role="status"><b><span class="si" aria-hidden="true">${ok?"✓":"✕"}</span>${pk==null?"You didn't pick an answer. The right one is "+"ABCDEF"[q.c]+".":ok?"Correct.":"Not quite. The right answer is "+"ABCDEF"[q.c]+"."}</b><p class="why">${esc(q.e)}</p></div>`:""}
- <div class="row"><button class="btn" data-a="xprev" ${t.i?"":"disabled"}>‹ Previous</button>${ck?"":`<button class="btn" data-a="xcheck" ${pk==null?"disabled":""}>Check answer</button>`}<button class="btn go" style="flex:1" data-a="xnext">${t.i+1<t.items.length?"Next ›":"Finish and score"}</button></div></div>`}
+ <div class="row"><button class="btn" data-a="xprev" ${t.i?"":"disabled"}>‹ Previous</button><button class="btn go" style="flex:1" data-a="xnext">${t.i+1<t.items.length?"Next ›":"Finish and score"}</button></div></div>`}
  const answered=t.sure!=null,c=t.mode==="case"?D.cases.find(x=>x.id===t.caseId):null;
  let h=`<div class="stack fade">${head(t)}${c?caseBox(c,t.i===0):""}${q.s?`<p class="mute">${esc(q.s)}</p>`:""}<h2>${esc(q.q)}</h2>
  <div class="stack" style="gap:8px">${q.o.map((o,i)=>{let cl="";if(answered){if(i===q.c)cl="right";else if(i===t.pick)cl="wrong"}else if(i===t.pick)cl="picked";return `<button class="opt ${cl}" ${answered?"disabled":""} data-a="ans" data-v="${i}"><span class="l">${"ABCDEF"[i]}</span><span>${esc(o)}</span></button>`}).join("")}</div>`;
  if(t.pick!=null&&!answered)h+=`<div class="stack fade" style="gap:8px"><b>How sure are you?</b><div class="sure"><button class="btn" data-a="sure" data-v="1">I know it</button><button class="btn" data-a="sure" data-v="0">I'm guessing</button></div><p class="tiny mute">Rating your confidence shows us what to bring back for review.</p></div>`;
  if(answered){const ok=t.pick===q.c,msg=ok&&t.sure?"Correct, and you knew it.":ok?"Correct, but you were guessing. We'll bring this back to lock it in.":t.sure?"Not quite, and you felt sure. That's the most useful kind of mistake to catch now.":"Not quite. Good call flagging it as a guess.";
-  const tid=Q2T[q.id];const st=ok&&t.sure?"ok":ok?"part":"no";h+=`<div class="fb fade ${st}" role="status"><b><span class="si" aria-hidden="true">${{ok:"✓",part:"◐",no:"✕"}[st]}</span>${msg}</b><p class="why">${esc(q.e)}</p>${!ok&&tid&&t.mode!=="topic"&&M.mode!=="classic"?`<button class="plink" data-a="open" data-v="${tid}">Read ${esc(tid+" "+nm(tid))} ›</button>`:""}</div><button class="btn go full" data-a="next">${t.i+1<t.items.length?"Next question":"See my result"}</button>`}
+  const tid=Q2T[q.id];const st=ok&&t.sure?"ok":ok?"part":"no";h+=`<div class="fb fade ${st}" role="status"><b><span class="si" aria-hidden="true">${{ok:"✓",part:"◐",no:"✕"}[st]}</span>${msg}</b>${q.on&&q.on[t.pick]?`<p class="why">${esc(q.on[t.pick])}${ok?"":" "+esc(q.on[q.c]||"")}</p>`:""}<p class="why">${esc(q.e)}</p>${!ok&&tid&&t.mode!=="topic"&&M.mode!=="classic"?`<button class="plink" data-a="open" data-v="${tid}">Read ${esc(tid+" "+nm(tid))} ›</button>`:""}</div><button class="btn go full" data-a="next">${t.i+1<t.items.length?"Next question":"See my result"}</button>`}
  return h+`</div>`}
 function finish(){const t=S.test;if(t.mode==="exam"){t.res=t.items.map((q,i)=>({ok:t.answers[i]===q.c,sure:true}));t.items.forEach((q,i)=>pile(q,t.res[i].ok,true))}
  if(t.mode==="review")did("review","pile");
@@ -284,7 +285,61 @@ function vResult(){const t=S.test;if(!t.done)finish();const{r,n,shaky}=t.done,pc
  return bar(back,"Done")+`<div class="result fade"><div class="eyebrow">${{topic:(isTrack()?"Lesson ":"Topic ")+t.topic,check:"Skill check",case:"Case study",review:"Review pile",one:"Question"}[t.mode]} complete</div><div class="ring big" data-t="${tier(pc)}" style="--p:0" data-v="0/${n}" data-from="0" data-to="${pc}" data-n="${r}" data-suf="/${n}"></div><h1>${headline}</h1><p class="mute">${blurb}</p>
  <div class="sched"><div><b>Tomorrow</b><span>${again?`${qw(again)} back in your review pile`:"Nothing from this comes back"}</span></div><div><b>Then</b><span>${again?"Again after 4 and 10 days, until you answer with confidence":"Answered with confidence, so they move on"}</span></div><div><b>${isTrack()?"Final week":"Exam week"}</b><span>Included in your final review</span></div></div>
  <div class="row" style="width:100%">${t.mode==="topic"&&!pass&&M.mode!=="classic"?`<button class="btn go" style="flex:1" data-a="open" data-v="${t.topic}">Re-read ${esc(t.topic)}</button>`:""}<button class="btn ${t.mode==="topic"&&!pass&&M.mode!=="classic"?"":"go"}" style="flex:1" data-a="go" data-v="${t.mode==="check"?"home":back}">${t.mode==="check"?"See my plan":"Continue"}</button></div></div>${footer()}`}
-const TIMER=setInterval(()=>{const el=$("#tleft");if(!el||!S||!S.test||!S.test.ends)return;const s=Math.max(0,Math.round((S.test.ends-Date.now())/1000));el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;if(!s){S.test.i=S.test.items.length;render()}},1000);
+/* ---------- fixed practice exams (index.json practiceExams): own questions, a clock that can be paused,
+   a question grid, and no answers until the end. An attempt is saved, so a reload resumes it, paused. ---------- */
+const REPO="https://github.com/ajeetchouksey/ajch_skillup/issues/new";
+const pexams=()=>D.practiceExams||[],pxDef=()=>pexams().find(x=>x.id===G.px)||pexams()[0];
+function pxState(id){if(!S.px||typeof S.px!=="object"||Array.isArray(S.px))S.px={};return S.px[id]=S.px[id]||{}}
+const clock=s=>{s=Math.max(0,Math.round(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
+const nOf=(o,n)=>{let k=0;for(let i=0;i<n;i++)if(o[i]!=null)k++;return k};
+const askUrl=()=>`${REPO}?template=suggest-question.yml&title=${encodeURIComponent(M.code+": question suggestion")}`;
+const reportUrl=q=>`${REPO}?template=report-question.yml&title=${encodeURIComponent("Problem with "+q.id)}&question=${encodeURIComponent(q.id)}`;
+const out=(u,label)=>/^https:\/\//.test(u||"")?`<a class="xlink" href="${esc(u)}" target="_blank" rel="noopener">${label} ↗</a>`:"";
+function pxDoor(x){const st=pxState(x.id),c=st.cur,l=st.last,n=x.qs.length;
+ return `<button class="door lead" data-a="pxopen" data-v="${esc(x.id)}"${oc("m3")}><span class="ic">${ic("clock")}</span><span><b>${esc(x.title)} · ${n} questions · ${x.minutes} min</b><span class="mute small">${c?`In progress: ${nOf(c.a,n)} of ${n} answered, ${clock(c.left)} left.`:l?`Last result: ${l.r} of ${n}, ${esc(fmt(l.at))}.`:"New questions that aren't in the lessons. Answers come at the end."}</span></span><span class="arrow">›</span></button>`}
+function vPx(){const x=pxDef(),st=pxState(x.id),n=x.qs.length,c=st.cur,ck=x.qs.filter(q=>q.by).length;
+ return bar("practice","Practice")+`<div class="stack fade pxs"><div class="eyebrow">${esc(M.code)}</div><h1>${esc(x.title)}</h1><p class="mute">${n} questions in ${x.minutes} minutes, spread over the ${isTrack()?"modules":"domains"} like the real exam. None of them appear in the lessons.</p>
+ <ul class="pxl"><li>You see the answers only after you finish.</li><li>You can pause the clock, skip a question, or mark it and come back.</li><li>Your answers are kept in this browser, so you can leave and carry on later.</li><li>Afterwards, every option is explained, with a link to the source.</li></ul>
+ <div class="row">${c?`<button class="btn go" data-a="pxgo">Continue · ${nOf(c.a,n)} of ${n} answered</button><button class="btn" data-a="pxnew">Start again</button>`:`<button class="btn go" data-a="pxnew">${st.last?"Take it again":"Start the exam"}</button>`}${st.last&&!c?`<button class="btn" data-a="pxres">See my last result</button>`:""}</div>
+ <div class="pxnote"><b>${ck===n?"Checked by people":ck?`${ck} of ${n} questions checked by a person`:"Not yet checked by a person"}</b><p class="small">These are original questions, written from public documentation. They aren't real exam questions. Each one links to its source. If something looks wrong, please report it from the results page.</p><p class="small">${out(askUrl(),"Suggest a question of your own")} You'll be credited by name when it's used.</p></div></div>${footer()}`}
+function vPxRun(){const x=pxDef(),st=pxState(x.id),c=st.cur;if(!c)return st.last?vPxResult():vPx();
+ const n=x.qs.length,q=x.qs[c.i],pk=c.a[c.i],open=n-nOf(c.a,n);
+ const top=`<div class="pxbar"><span class="eyebrow">Question ${c.i+1} of ${n}</span><span class="pxclock"><span id="pxt" role="timer" aria-label="Time left">${clock(c.left)}</span><button class="btn sm" data-a="pxpause">${G.run?"Pause":"Resume"}</button></span></div>`;
+ if(!G.run)return bar("px","Leave")+`<div class="stack fade">${top}<div class="pxpaused"><h1>Paused</h1><p class="mute">${clock(c.left)} left. ${n-open} of ${n} answered. The question is hidden while the clock is stopped.</p><button class="btn go" data-a="pxpause">Carry on</button></div></div>`;
+ const turned=G.pq!==c.i;G.pq=c.i; // fade in a new question, not every tap on an answer
+ return bar("px","Leave")+`<div class="pxrun"><div class="stack${turned?" fade":""}">${top}${q.s?`<p class="pxs-s">${esc(q.s)}</p>`:""}<h2>${esc(q.q)}</h2>
+ <div class="stack" role="group" aria-label="Answers" style="gap:8px">${q.o.map((o,i)=>`<button class="opt ${pk===i?"picked":""}" aria-pressed="${pk===i}" data-a="pxans" data-v="${i}"><span class="l">${"ABCDEF"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+ <div class="row pxnav"><button class="btn" data-a="pxat" data-v="${c.i-1}" ${c.i?"":"disabled"}>‹ Previous</button><button class="btn" aria-pressed="${!!c.m[c.i]}" data-a="pxmark">${c.m[c.i]?"★ Marked":"☆ Mark"}</button>${c.i+1<n?`<button class="btn go" data-a="pxat" data-v="${c.i+1}">Next ›</button>`:`<button class="btn go" data-a="pxend">Finish</button>`}</div></div>
+ <aside class="pxside" aria-label="All questions"><div class="sl">All questions</div><div class="pxgrid">${x.qs.map((_,i)=>{const a=c.a[i]!=null,m=!!c.m[i];return `<button class="${a?"a":""}${m?" m":""}${i===c.i?" cur":""}" ${i===c.i?'aria-current="true"':""} data-a="pxat" data-v="${i}" aria-label="Question ${i+1}, ${a?"answered":"not answered"}${m?", marked":""}">${i+1}</button>`}).join("")}</div>
+ <p class="tiny mute">${n-open} answered · ${open} open · ${nOf(c.m,n)} marked ★</p><button class="btn full" data-a="pxend">Finish the exam</button></aside></div>`}
+function pxEnd(){const x=pxDef(),c=pxState(x.id).cur;if(!c)return;const n=x.qs.length,open=n-nOf(c.a,n),m=nOf(c.m,n);
+ sheet(`<h2 style="font-size:26px">Finish the exam?</h2><p>${open?`<b>${open} question${open===1?" has":"s have"} no answer</b> and will count as wrong.`:"You've answered every question."}${m?` You marked ${m} to look at again.`:""}</p><p class="mute small">After this you'll see your score and all the answers.</p><button class="btn go full" data-a="pxdone">Finish and see my result</button><button class="btn full" data-a="undrawer">Keep going</button>`)}
+function pxFinish(){const x=pxDef(),st=pxState(x.id),c=st.cur;if(!c)return;const n=x.qs.length;let r=0;
+ x.qs.forEach((q,i)=>{const ok=c.a[i]===q.c;if(ok)r++;pile(q,ok,true)});
+ st.last={a:c.a,m:c.m,r,used:x.minutes*60-c.left,at:lday(TODAY)};delete st.cur;G.run=0;G.pf=r<n?"wrong":"all";G.fresh=1;$d("#su-drawer").hidden=true;mark();go("pexam")}
+function vPxResult(){const x=pxDef(),l=pxState(x.id).last,n=x.qs.length,pc=Math.round(100*l.r/n),f=G.pf||"wrong",ok=i=>l.a[i]===x.qs[i].c,by={},fresh=G.fresh;G.fresh=0;
+ x.qs.forEach((q,i)=>{const b=by[q.dom]=by[q.dom]||{r:0,n:0};b.n++;if(ok(i))b.r++});
+ const sets={wrong:x.qs.map((_,i)=>i).filter(i=>!ok(i)),marked:x.qs.map((_,i)=>i).filter(i=>l.m[i]),all:x.qs.map((_,i)=>i)},list=sets[f]||sets.all;
+ const weakest=D.domains.filter(d=>by[d.id]).sort((a,b)=>by[a.id].r/by[a.id].n-by[b.id].r/by[b.id].n)[0];
+ const item=i=>{const q=x.qs[i],pk=l.a[i],good=ok(i),t=TOP[q.t]?q.t:null;
+  return `<details class="pxq ${good?"ok":"no"}"${list[0]===i&&f!=="all"?" open":""}><summary><span class="si" aria-hidden="true">${good?"✓":"✕"}</span><span><span class="tiny mute">Question ${i+1} · ${good?"correct":pk==null?"no answer":"wrong"}${l.m[i]?" · ★ marked":""}</span>${q.s?`<span class="pxsit">${esc(q.s)}</span>`:""}<b>${esc(q.q)}</b></span></summary><div class="pxb">
+  <ul class="pxo">${q.o.map((o,k)=>`<li class="${k===q.c?"right":k===pk?"wrong":""}"><b>${"ABCDEF"[k]}. ${esc(o)}</b>${k===q.c?`<span class="tag">${pk===k?"Your answer · correct":"Correct answer"}</span>`:k===pk?'<span class="tag">Your answer</span>':""}<p>${esc(q.on[k]||"")}</p></li>`).join("")}</ul>
+  <p>${esc(q.e)}</p>
+  <div class="pxlinks">${t&&M.mode==="lessons"?`<button class="plink" data-a="open" data-v="${esc(t)}">Read lesson ${esc(t+" "+nm(t))} ›</button>`:""}${q.src?out(q.src.u,"Source: "+esc(q.src.t)):""}${out(reportUrl(q),"Report a problem")}</div>
+  <p class="tiny mute">${q.src&&q.src.on?`Source read on ${esc(fmt(q.src.on))}. `:""}${q.by?`Checked by ${esc(q.by)}.`:"Not yet checked by a person."}${q.from?` Suggested by ${esc(q.from)}.`:""}</p></div></details>`};
+ return bar("practice","Practice")+`<div class="result fade pxr"><div class="eyebrow">${esc(x.title)} · ${esc(fmt(l.at))}</div><div class="pxhead"><div class="ring big" data-t="${tier(pc)}" style="--p:${fresh?0:pc}" data-v="${fresh?0:l.r}/${n}" data-from="${fresh?0:pc}" data-to="${pc}" data-n="${l.r}" data-suf="/${n}"></div><div class="stack" style="gap:6px"><h1>You got ${l.r} of ${n} right.</h1><p class="mute">That's ${pc}%, in ${Math.max(1,Math.round(l.used/60))} min. ${l.r<n&&weakest?`${domWord()} ${weakest.id} is the best place to study next.`:""}</p></div></div>
+ ${M.pass?`<p class="small mute">The real exam is passed with ${esc(String(M.pass).split("/")[0])} on a scale up to 1,000. That scale isn't a percentage, so use this result to find gaps, not to predict a pass.</p>`:""}
+ <div class="pxdom">${D.domains.map(d=>{const b=by[d.id];return b?`<div${dc(d)}><span class="spread"><b>${domWord()} ${d.id}</b><span>${b.r} of ${b.n}</span></span><span class="small mute">${esc(d.title)}</span><span class="mbar"><i style="width:${Math.round(100*b.r/b.n)}%"></i></span></div>`:""}).join("")}</div>
+ <div class="row"><button class="btn go" data-a="go" data-v="${M.mode==="lessons"?"notes":"practice"}">${M.mode==="lessons"?"Go to the lessons":"More practice"}</button><button class="btn" data-a="pxopen" data-v="${esc(x.id)}">Take it again</button></div>
+ ${sets.wrong.length?`<p class="small mute">The questions you missed are in your review pile and come back tomorrow.</p>`:""}
+ <h2>Look at the answers</h2><div class="chips">${[["wrong","Wrong"],["marked","Marked"],["all","All"]].map(([k,w])=>`<button aria-pressed="${f===k}" data-a="pxf" data-v="${k}">${w} · ${sets[k].length}</button>`).join("")}</div>
+ <div class="stack" style="width:100%;gap:10px">${list.map(item).join("")||`<p class="mute">${f==="wrong"?"Nothing here. You got them all right.":"You didn't mark any questions."}</p>`}</div></div>${footer()}`}
+/* the clock runs only while the exam is on screen; leaving the page pauses it */
+let pxSaved=0;
+function pxTick(){if(!G.run)return;const x=D&&pxDef(),c=x&&S.px&&S.px[x.id]&&S.px[x.id].cur;if(!c||G.view!=="pexam"){G.run=0;return}
+ const now=Date.now();c.left=Math.max(0,c.left-(now-G.run)/1000);G.run=now;const el=$("#pxt");if(el){el.textContent=clock(c.left);el.classList.toggle("low",c.left<300)}
+ if(!c.left){toast("Time's up");pxFinish();return}if(now-pxSaved>4000){pxSaved=now;save()}}
+const TIMER=setInterval(()=>{pxTick();const el=$("#tleft");if(!el||!S||!S.test||!S.test.ends)return;const s=Math.max(0,Math.round((S.test.ends-Date.now())/1000));el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;if(!s){S.test.i=S.test.items.length;render()}},1000);
 
 /* ---------- search: topics, lesson text, domain notes and questions in the open exam ---------- */
 const plain=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
@@ -329,8 +384,8 @@ function vLoading(){const e=CAT.exams.find(x=>x.id===G.wait)||{},sk=h=>`<div cla
 /* ---------- router ---------- */
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function go(v){const run=()=>{G.view=v;G.wait=null;if(OPTS.onRoute)OPTS.onRoute(v==="catalog"?null:G.exam);if(S)S.mid=null;$d("#su-drawer").hidden=true;render();toTop(0)};if(document.startViewTransition&&!calm)document.startViewTransition(run);else run()}
-function render(){const tabs=tabbar();app.className="wrap"+(G.view==="lesson"||(G.view==="dpage"&&M&&M.mode==="classic")?" wide":G.view==="setup"?" setupw":G.view==="catalog"?" wide":"")+(tabs?" tabs":"");
- app.innerHTML=({catalog:vCatalog,loading:vLoading,setup:vSetup,ready:vReady,home:vHome,notes:vNotes,dpage:vDomain,lesson:vLesson,practice:vPractice,cases:vCases,test:vTest})[G.view]();
+function render(){const tabs=tabbar();app.className="wrap"+(G.view==="pexam"&&G.run?" pxw":"")+(G.view==="lesson"||(G.view==="dpage"&&M&&M.mode==="classic")?" wide":G.view==="setup"?" setupw":G.view==="catalog"?" wide":"")+(tabs?" tabs":"");
+ app.innerHTML=({catalog:vCatalog,loading:vLoading,setup:vSetup,ready:vReady,home:vHome,notes:vNotes,dpage:vDomain,lesson:vLesson,practice:vPractice,px:vPx,pexam:vPxRun,cases:vCases,test:vTest})[G.view]();
  $d("#su-tabs").innerHTML=tabs;DOCK.classList.toggle("has-tabs",!!tabs);
  if(G.view==="catalog"){const s=$("#cq");if(s)s.value=G.q}
  if(G.view==="dpage"||G.view==="lesson")anchorHeadings();track();save();rings();tourCheck()}
@@ -435,6 +490,11 @@ const ACT={
  pick:(v,el)=>{S[el.dataset.k]=v;render();setTimeout(()=>{S.step++;render()},240)},
  mins:v=>{S.mins=+v;render()},build:()=>{S.setupDone=true;go("ready")},replan:()=>{S.step=2;S.missed=false;go("setup")},
  assess:()=>startAssess(),xstart:()=>startExam(),case:v=>startCase(v),review:()=>startReview(),
+ pxopen:v=>{G.px=v;go("px")},pxgo:()=>{G.run=Date.now();go("pexam")},pxres:()=>{G.pf="wrong";go("pexam")},
+ pxnew:()=>{const x=pxDef();pxState(x.id).cur={i:0,a:{},m:{},left:x.minutes*60};G.run=Date.now();go("pexam")},
+ pxpause:()=>{pxTick();G.pq=null;G.run=G.run?0:Date.now();render()},
+ pxans:v=>{const c=pxState(pxDef().id).cur;if(!c)return;c.a[c.i]=+v;mark();render()},pxmark:()=>{const c=pxState(pxDef().id).cur;if(!c)return;if(c.m[c.i])delete c.m[c.i];else c.m[c.i]=1;render()},
+ pxat:v=>{const x=pxDef(),c=pxState(x.id).cur;if(!c||!x.qs[+v])return;c.i=+v;render();toTop(0)},pxend:()=>pxEnd(),pxdone:()=>pxFinish(),pxf:v=>{G.pf=v;const y=sTop();render();toTop(y)},
  search:()=>openSearch(),qone:v=>start("one",[QS[v]]),
  open:v=>{S.topic=v;S.progress[v]=S.progress[v]||"read";mark();did("read",v);go("lesson")},dpage:v=>{S.dom=+v;go("dpage")},
  test:v=>startTopic(v),fold:v=>{S.open[v]=!S.open[v];render()},
@@ -443,11 +503,11 @@ const ACT={
  ans:v=>{S.test.pick=+v;render()},
  sure:v=>{const t=S.test,q=t.items[t.i];t.sure=v==="1";const ok=t.pick===q.c;t.res.push({ok,sure:t.sure});pile(q,ok,t.sure);mark();render()},
  next:()=>{const t=S.test;t.i++;t.pick=null;t.sure=null;render();toTop(0)},
- xans:v=>{if((S.test.checked||{})[S.test.i])return;S.test.answers[S.test.i]=+v;mark();render()},xcheck:()=>{const t=S.test;if(t.answers[t.i]==null)return;(t.checked=t.checked||{})[t.i]=1;render()},xprev:()=>{S.test.i--;render()},xnext:()=>{S.test.i++;render();toTop(0)},
+ xans:v=>{S.test.answers[S.test.i]=+v;mark();render()},xprev:()=>{S.test.i--;render()},xnext:()=>{S.test.i++;render();toTop(0)},
  miss:()=>{S.missed=true;render()},unmiss:()=>{S.missed=false;S.back=lday(TODAY);toast("Today: a light 15 minutes");render()},
  reset:()=>{store.del("skillup:"+G.exam);load(G.exam);go("setup")}};
 const OK={goal:["exam","skill","both"],exp:["new","some","hands"]};
-function clean(a,v,el){if(v==null||v==="")return v;if(a==="pick")return (OK[el.dataset.k]||[]).includes(v)?v:null;if(a==="open"||a==="test")return TOP&&TOP[v]?v:null;if(a==="exam")return CAT.exams.some(x=>x.id===v)?v:null;if(a==="qone")return QS&&Object.prototype.hasOwnProperty.call(QS,v)?v:null;if(a==="case")return D&&D.cases.some(x=>x.id===v)?v:null;if(a==="dpage"||a==="fold")return D&&D.domains.some(d=>String(d.id)===v)?v:null;if(a==="go")return ["_back","_cat","catalog","setup","ready","home","notes","practice","cases"].includes(v)?v:null;if(a==="filter")return v==="track"||CAT.exams.some(x=>x.provider===v)?v:null;return /^[\w.-]{0,40}$/.test(v)?v:null}
+function clean(a,v,el){if(v==null||v==="")return v;if(a==="pick")return (OK[el.dataset.k]||[]).includes(v)?v:null;if(a==="open"||a==="test")return TOP&&TOP[v]?v:null;if(a==="exam")return CAT.exams.some(x=>x.id===v)?v:null;if(a==="qone")return QS&&Object.prototype.hasOwnProperty.call(QS,v)?v:null;if(a==="pxopen")return D&&pexams().some(x=>x.id===v)?v:null;if(a==="case")return D&&D.cases.some(x=>x.id===v)?v:null;if(a==="dpage"||a==="fold")return D&&D.domains.some(d=>String(d.id)===v)?v:null;if(a==="go")return ["_back","_cat","catalog","setup","ready","home","notes","practice","cases","px"].includes(v)?v:null;if(a==="filter")return v==="track"||CAT.exams.some(x=>x.provider===v)?v:null;return /^[\w.-]{0,40}$/.test(v)?v:null}
 const onClick=e=>{const el=e.target.closest("[data-a]");if(!el)return;const f=ACT[el.dataset.a];if(!f)return;if(el.tagName==="A"&&el.dataset.a!=="nav")e.preventDefault();const v=clean(el.dataset.a,el.dataset.v,el);if(v===null)return;f(v,el)};
 HOST.addEventListener("click",onClick);if(DOCK!==HOST)DOCK.addEventListener("click",onClick);
 $d("#su-drawer").addEventListener("click",e=>{if(e.target.id==="su-drawer")e.target.hidden=true});
@@ -458,7 +518,7 @@ HOST.addEventListener("change",e=>{if(e.target.dataset.c==="date"){const v=Strin
 let sqT;DOCK.addEventListener("input",e=>{if(e.target.dataset.c!=="sq")return;G.sq=String(e.target.value||"").slice(0,60);clearTimeout(sqT);sqT=setTimeout(()=>{const r=$d("#sres");if(r)r.innerHTML=sresults(G.sq)},120)});
 // "/" opens search inside an exam (not while typing); Escape closes the side sheet.
 const onKey=e=>{if(!HOST.isConnected)return;const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||"")||(e.target&&e.target.isContentEditable);
- if(e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&D&&G.view!=="catalog"&&G.view!=="loading"&&G.view!=="test"){e.preventDefault();openSearch()}
+ if(e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&D&&G.view!=="catalog"&&G.view!=="loading"&&G.view!=="test"&&G.view!=="pexam"){e.preventDefault();openSearch()}
  else if(e.key==="Escape"&&!$d("#su-drawer").hidden)$d("#su-drawer").hidden=true};
 document.addEventListener("keydown",onKey);
 HOST.addEventListener("input",e=>{if(e.target.dataset.c==="q"){G.q=String(e.target.value||"").slice(0,80);const tmp=document.createElement("div");tmp.innerHTML=vCatalog();const fresh=tmp.querySelector("#cres"),cur=$("#cres");if(fresh&&cur)cur.replaceChildren(...fresh.childNodes)}});
