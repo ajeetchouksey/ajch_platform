@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  AgentRun, Chooser, Closing, Family, Faq, FlowLinks, Hero, Page, PriceList, Quiz, QuoteTile, Section, Strip, Tile, Tiles,
+  AgentRun, Chooser, Closing, Family, Faq, FlowLinks, Hero, Page, PriceList, Quiz, QuoteTile, Rows, Section, Strip, Tile, Tiles,
   type ChooserOption,
 } from '@aaryaai/brand/ui';
 import { trackEvent } from '@/lib/analytics';
@@ -13,8 +13,8 @@ import { LandingFooter, LandingHeader } from './shell';
 const NEEDS: ChooserOption[] = [
   { id: 'usecases', vertical: 'usecases', label: 'See a design I can copy', kicker: 'Use case, 10 steps', title: 'An insurance claims agent, step by step', text: 'It gathers the evidence and stops where a person has to decide.', flow: FLOWS.claims, action: { label: 'Open the design', href: '/usecases/insurance-claims-triage' } },
   { id: 'articles', vertical: 'articles', label: 'Set up Foundry right first time', kicker: 'Article, 8 minutes', title: 'Microsoft Foundry has two boundaries. Most teams only use one.', text: 'What each boundary protects, and when to split them.', art: 'microsoft-foundry-two-boundary-model', action: { label: 'Read it now', href: '/blog/microsoft-foundry-two-boundary-model' } },
-  { id: 'labs', vertical: 'labs', label: 'Get my pilot approved', kicker: 'Lab, 1 h 25 min, free', title: 'Build the approval gate for an AI pilot', text: 'Write the people list, the checklist and the rules for going live.', art: 'labs', action: { label: 'Start the lab', href: LABS[0].href } },
-  { id: 'exams', vertical: 'exams', label: 'Pass an AI exam', kicker: 'Free, with a sign-in', title: 'Practise for exams from Microsoft, GitHub and Anthropic', text: 'Short lessons, practice questions and a plan for your week.', art: 'exams', action: { label: 'Choose your exam', href: '/start/exams' } },
+  { id: 'labs', vertical: 'labs', label: 'Get my pilot approved', kicker: 'Lab, 1 h 25 min', title: 'Build the approval gate for an AI pilot', text: 'Write the people list, the checklist and the rules for going live.', art: 'labs', action: { label: 'Start the lab', href: LABS[0].href } },
+  { id: 'exams', vertical: 'exams', label: 'Pass an AI exam', kicker: 'Practice, with a sign-in', title: 'Practise for exams from Microsoft, GitHub and Anthropic', text: 'Short lessons, practice questions and a plan for your week.', art: 'exams', action: { label: 'Choose your exam', href: '/start/exams' } },
   { id: 'roleprep', vertical: 'roleprep', label: 'Prepare for an AI interview', kicker: 'Role Prep', title: 'One question, answered at three levels', text: 'See what a strong answer sounds like for Tech, Tech Lead and Leadership.', art: 'articles', action: { label: 'Try a question', href: 'https://roleprep.aaryaai.dev' } },
 ];
 
@@ -40,9 +40,9 @@ export function HomeLanding() {
     <Page>
       <LandingHeader />
       <main id="main" tabIndex={-1}>
-        <Hero title="Get your AI agent past the demo" lead="Real designs, guided labs and practice exams for engineers building AI on Azure."
+        <Hero title="Get your AI agent past the demo" lead="Designs, labs and practice questions from real Azure AI work, shared in the open so we can learn and improve them together."
           actions={[{ label: 'Choose where to start', href: '#start' }, { label: 'Look inside first', href: '#inside' }]}
-          note="Free. Articles, designs and labs need no account.">
+          note="Articles, designs and labs open without an account. Corrections are welcome.">
           <AgentRun title="Claims agent" label="Simulated, made-up claim"
             steps={['Read the accident report', 'Checked the policy covers it', 'Looked for signs of fraud', 'Prepared a recommendation']}
             decision={{
@@ -71,7 +71,7 @@ export function HomeLanding() {
                 { title: 'Incident write-ups', flow: FLOWS.postmortem, href: '/usecases/incident-postmortem-synthesis' },
               ]} />
             </Tile>
-            <Tile span={5} vertical="labs" title="Labs show the price first"><PriceList items={LABS} /></Tile>
+            <Tile span={5} vertical="labs" title="Labs show the Azure cost first"><PriceList items={LABS} /></Tile>
             <Tile span={7} vertical="exams">
               <Quiz title="Try a practice question" {...SAMPLE_QUESTION} onAnswer={(right) => trackEvent('landing_quiz', { right: right ? 1 : 0 })} />
             </Tile>
@@ -80,10 +80,19 @@ export function HomeLanding() {
         <MostVisited />
         <Section title="Fair questions">
           <Faq items={[
-            { q: 'Is it really free?', a: 'Yes. Three labs use your own Azure account. The price is on each one, and none costs more than 50 cents if you clean up.' },
+            { q: 'Why share this?', a: 'These are working notes from building AI on Azure, shared so nobody has to start from a blank page. Corrections and additions make them better.' },
+            { q: 'Do the labs cost anything?', a: 'Three run in your own Azure account, and Azure bills you for what you use: under 50 cents each if you delete the resources afterwards. The fourth needs no Azure.' },
             { q: 'Do I need an account?', a: 'Only for the practice exams, so your progress is kept. Everything else opens straight away.' },
             { q: 'Who writes this?', a: 'Ajeet Chouksey, a cloud and DevOps architect in Frankfurt.' },
             { q: 'What if something is out of date?', a: 'Articles show the date they were written. Three labs use Microsoft services that retire in spring 2027, and each one says so above.' },
+          ]} />
+        </Section>
+        <Section id="take-part" title="Take part">
+          <Rows columns={2} items={[
+            { title: 'Submit a practice question', text: 'It is reviewed before it is added, and you are credited by name.', href: '/contribute' },
+            { title: 'Propose an article', text: 'Agree the idea first, then write it.', href: '/contribute' },
+            { title: 'Suggest a tool', text: 'Something small that would save you time.', href: '/contribute' },
+            { title: 'Ask, or point out a mistake', text: 'Discussions on GitHub.', href: 'https://github.com/ajeetchouksey/ajch_platform/discussions' },
           ]} />
         </Section>
         <Section title="Not an engineer?">
