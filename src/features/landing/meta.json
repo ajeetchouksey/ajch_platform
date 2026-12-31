@@ -1,7 +1,7 @@
 {
   "/": {
     "title": "AaryaAI: get your AI agent past the demo",
-    "description": "Real agent designs, guided labs and practice exams for engineers building AI on Azure. Free to use."
+    "description": "Agent designs, guided labs and practice questions from real Azure AI work, shared in the open. Read them, build them, and help improve them."
   },
   "/start/articles": {
     "title": "Articles on AI agents in production | AaryaAI",
@@ -12,7 +12,7 @@
     "description": "Complete agent designs for banking, insurance, legal and operations, with the steps a person has to approve."
   },
   "/start/labs": {
-    "title": "Guided AI labs with the price up front | AaryaAI",
+    "title": "Guided AI labs with time and Azure cost up front | AaryaAI",
     "description": "Build an agent, a safety check or an approval gate in an evening. See the time and cost before you start."
   },
   "/start/exams": {

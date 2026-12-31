@@ -11,8 +11,8 @@ export const FLOWS = {
 };
 
 export const LABS = [
-  { href: '/hol-labs/build-the-ai-council-governance-gate', title: 'Build the approval gate for an AI pilot', time: '1 h 25 min', price: 'Free' },
-  { href: '/hol-labs/build-first-agent-foundry-agent-service', title: 'Build your first agent in Foundry', time: '1 h 5 min', price: 'Under $0.50', note: 'Uses threads and runs, which Microsoft retires on 31 March 2027.' },
+  { href: '/hol-labs/build-the-ai-council-governance-gate', title: 'Build the approval gate for an AI pilot', time: '1 h 25 min', price: 'No Azure cost' },
+  { href: '/hol-labs/build-first-agent-foundry-agent-service', title: 'Build your first agent in Foundry', time: '1 h 5 min', price: 'Under $0.50 in Azure', note: 'Uses threads and runs, which Microsoft retires on 31 March 2027.' },
   { href: '/hol-labs/wire-content-safety-foundry-endpoint', title: 'Add Content Safety to an endpoint', time: '50 min', price: 'A few cents', note: 'Uses prompt flow, which Microsoft retires on 20 April 2027.' },
   { href: '/hol-labs/deploy-first-prompt-flow-azure-ai-foundry', title: 'Deploy your first prompt flow', time: '40 min', price: 'A few cents', note: 'Prompt flow retires on 20 April 2027.' },
 ];
@@ -60,6 +60,7 @@ export const PAGES: Record<Exclude<LandingPath, '/'>, LandingContent & { section
     questions: [
       { q: 'How current is it?', a: 'Every article shows the date it was written. The ones linked here are all from 2026.' },
       { q: 'Is it only for Azure?', a: 'No. Some articles are about Microsoft Foundry. Most apply to any model.' },
+      { q: 'Can I write one?', a: 'Yes. Propose it on the Contribute page first. Once the idea is agreed you write it, and it is reviewed before it goes live.' },
     ],
     closing: { title: 'Pick one problem. Give it ten minutes.', action: { label: 'See all articles', href: '/blog' } },
   },
@@ -87,6 +88,7 @@ export const PAGES: Record<Exclude<LandingPath, '/'>, LandingContent & { section
     questions: [
       { q: 'Can I use these at work?', a: 'Yes. Use them as a starting point, then change the steps to fit your own rules and risks.' },
       { q: 'Do they need Azure?', a: 'No. The steps and the decisions carry over to other platforms, even where a design names a product.' },
+      { q: 'I see a mistake, or have a design to add.', a: 'Open an issue on the use cases repository on GitHub, ajeetchouksey/ajch_ai_usecases.' },
     ],
     closing: { title: 'Bring a drawing, not a blank page', action: { label: 'Browse all designs', href: '/usecases' } },
   },
@@ -94,19 +96,20 @@ export const PAGES: Record<Exclude<LandingPath, '/'>, LandingContent & { section
     section: 'Labs',
     vertical: 'labs',
     hero: {
-      title: 'Build it tonight, for under 50 cents',
-      lead: 'Four guided labs. You see the time and the price before you start.',
-      actions: [{ label: 'Start the free one', href: LABS[0].href }, { label: 'See all labs', href: '/hol-labs' }],
+      title: 'Build it tonight, step by step',
+      lead: 'Four guided labs. You see the time and the Azure cost before you start.',
+      actions: [{ label: 'Start with the approval gate', href: LABS[0].href }, { label: 'See all labs', href: '/hol-labs' }],
     },
     visual: <Feature code={['[ ] Draft the AI Council roster', '[ ] Write the governance checklist', '[ ] Score value against feasibility', '[ ] Decide who signs off what']}
-      kicker="1 h 25 min, free" title="Take a pilot to production" text="You finish with the people list, checklist and approval rules a real AI council needs." />,
+      kicker="1 h 25 min, no Azure needed" title="Take a pilot to production" text="You finish with the people list, checklist and approval rules a real AI council needs." />,
     detail: {
-      title: 'Time and price, before you start',
+      title: 'Time and Azure cost, before you start',
       body: <Rows items={LABS.map((l) => ({ title: l.title, text: `${l.time}. ${l.price}.`, note: l.note, href: l.href }))} />,
     },
     questions: [
-      { q: 'Do I need an Azure account?', a: 'For three of the four. The free one needs nothing installed.' },
-      { q: 'What does the price cover?', a: 'The Azure services you use during the lab, if you delete them at the end. Prices can change, so check yours in Azure.' },
+      { q: 'Do I need an Azure account?', a: 'For three of the four. The approval gate lab needs nothing installed.' },
+      { q: 'What does the Azure cost cover?', a: 'The Azure services you use during the lab, if you delete them at the end. Prices can change, so check yours in Azure.' },
+      { q: 'A step no longer works. What now?', a: 'Open an issue on the labs repository on GitHub, ajeetchouksey/ajch_hol_labs.' },
     ],
     closing: { title: 'One evening, one working thing', action: { label: 'See all labs', href: '/hol-labs' } },
   },
@@ -117,7 +120,7 @@ export const PAGES: Record<Exclude<LandingPath, '/'>, LandingContent & { section
       title: 'Know why every answer is right',
       lead: 'Practice for AI exams from Microsoft, GitHub and Anthropic, with the reason behind each answer.',
       actions: [{ label: 'Choose your exam', href: '#exams' }],
-      note: 'Free. You sign in with GitHub or Google so your progress is kept.',
+      note: 'You sign in with GitHub or Google so your progress is kept.',
     },
     visual: <Quiz title="Try one from AB-731" {...SAMPLE_QUESTION} />,
     detail: {
@@ -138,6 +141,7 @@ export const PAGES: Record<Exclude<LandingPath, '/'>, LandingContent & { section
     questions: [
       { q: 'Are these the real exam questions?', a: 'No. They are practice questions written from each exam’s published skills list.' },
       { q: 'Can anyone take the Claude exams?', a: 'No. Only people who work at a company in the Claude Partner Network can register, with their company email.' },
+      { q: 'Can I add a question?', a: 'Yes. Submit one on the Contribute page. It is reviewed before it is added, and you are credited by name.' },
     ],
     closing: { title: 'Ten minutes today beats a weekend later', action: { label: 'Choose your exam', href: '/skillup' } },
   },

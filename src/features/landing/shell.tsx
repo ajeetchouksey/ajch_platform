@@ -22,7 +22,7 @@ export function LandingHeader({ section, current }: { section?: string; current?
 }
 
 export function LandingFooter() {
-  return <Footer links={FOOTER_LINKS}>Written by Ajeet Chouksey. Free to read and use.</Footer>;
+  return <Footer links={FOOTER_LINKS}>Written by Ajeet Chouksey and shared in the open. Corrections are welcome.</Footer>;
 }
 
 /** In-site links on landing pages go through React Router. */
