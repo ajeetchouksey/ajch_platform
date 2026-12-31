@@ -2,7 +2,7 @@
  * site-health.mjs — is the live site working, readable and up to date?
  *
  * Run by .github/workflows/site-health.yml every day and after each deploy.
- *   node scripts/site-health.mjs [--report file.md]
+ *   node scripts/site-health.mjs
  * Exit 0: nothing to do. Exit 1: something needs attention (the report says what).
  * Exit 2: the check itself broke.
  *
@@ -10,7 +10,7 @@
  * the app's files, what a search engine is told, links between pages, the services
  * around the site, and whether approved content is live.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const SITE = 'https://aaryaai.dev';
@@ -148,8 +148,6 @@ async function run() {
     ...(broken.length + toDo.length ? [] : ['Everything checked is working and up to date.', '']),
   ].join('\n');
   console.log(report);
-  const at = process.argv.indexOf('--report');
-  if (at > 0) writeFileSync(process.argv[at + 1], report);
   return broken.length + toDo.length ? 1 : 0;
 }
 

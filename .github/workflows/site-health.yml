@@ -58,7 +58,7 @@ jobs:
           DEPLOY_NAME: ${{ github.event.workflow_run.name }}
         run: |
           set +e
-          node scripts/site-health.mjs --report site-health.md
+          node scripts/site-health.mjs > site-health.md
           code=$?
           set -e
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
