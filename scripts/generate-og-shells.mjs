@@ -6,8 +6,9 @@
  * dist/index.html with that page's own title, description, canonical URL and
  * Open Graph / Twitter tags, e.g. dist/blog.html and dist/blog/{slug}.html.
  *
- * Search engines and link previews read these tags; people get the same page,
- * which then loads the React app.
+ * Articles, use cases, labs and their list pages also get their text (lib/page-body.mjs).
+ * Search engines, AI assistants and link previews read these files; people get the
+ * same page, which then loads the React app.
  *
  * Files are {page}.html, not {page}/index.html, on purpose: Cloudflare Pages
  * redirects /page to /page/ for the latter, so every canonical and sitemap
@@ -17,8 +18,10 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { loadBlogIndex, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
-import { SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
+import { loadBlogIndex, loadBlogPostText, blogAssetUrl, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
+import { AUTHOR, SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
+import maintainer from '../src/data/maintainer.json' with { type: 'json' };
+import { addPageBody, articleBody, authorBody, labBody, listBody, useCaseBody } from './lib/page-body.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root      = join(__dirname, '..');
@@ -44,7 +47,7 @@ function articleJsonLd({ url, title, description, image, datePublished, dateModi
     image: image || DEFAULT_IMAGE,
     datePublished,
     dateModified: dateModified || datePublished,
-    author: { '@type': 'Person', name: author || 'Aarya' },
+    author: !author || author === AUTHOR.name ? AUTHOR : { '@type': 'Person', name: author },
     publisher: {
       '@type': 'Organization',
       name: 'Aarya — My AI Learning Hub',
@@ -84,6 +87,17 @@ try {
 
 let count = 0;
 
+/** Adds the text to a page the static-routes loop below has written. */
+function fillPage(path, body) {
+  const file = join(distDir, shellFile(path.slice(1)));
+  writeFileSync(file, addPageBody(readFileSync(file, 'utf-8'), body), 'utf-8');
+}
+
+function fillListPage(path, items) {
+  const { title, description } = STATIC_ROUTES.find((r) => r.path === path);
+  fillPage(path, listBody(title, description, items));
+}
+
 // ── static routes ─────────────────────────────────────────────────────────────
 
 for (const route of STATIC_ROUTES.filter(r => r.title)) {
@@ -96,16 +110,23 @@ for (const route of STATIC_ROUTES.filter(r => r.title)) {
   count++;
 }
 
+fillPage('/maintainer', authorBody(maintainer));
+
 // ── blog posts ────────────────────────────────────────────────────────────────
 
 const blogIndex = await loadBlogIndex();
 const posts = blogIndex.posts.filter(p => !p.draft);
+const texts = new Map();
+for (let i = 0; i < posts.length; i += 10) {
+  await Promise.all(posts.slice(i, i + 10).map(async (p) => texts.set(p.slug, await loadBlogPostText(p.slug))));
+}
+fillListPage('/blog', posts.map((p) => ({ href: `/blog/${p.slug}`, title: p.title, text: p.excerpt })));
 
 for (const post of posts) {
   const url = `${SITE}/blog/${post.slug}`;
   const title = `${post.title} | Aarya`;
   const description = post.excerpt || `Read "${post.title}" on Aarya — My AI Learning Hub.`;
-  let html = renderShell(template, { url, title, description, type: 'article' });
+  let html = addPageBody(renderShell(template, { url, title, description, type: 'article' }), articleBody(post, texts.get(post.slug), blogAssetUrl));
   html = injectJsonLd(html, articleJsonLd({
     url, title: post.title, description,
     datePublished: post.date,
@@ -141,17 +162,22 @@ const usecasesIntel = await loadUsecasesSourceIntel();
 if (usecasesIntel) {
   const { written, unwritten } = splitUseCases(usecasesIntel, await listUsecasesCaseFileIds().catch(() => []));
 
+  const items = [];
   for (const useCase of written) {
-    // A few finished cases are only a title in the summary file; their case file has the text.
-    const problem = useCase.problem ?? (await loadUsecaseCaseFile(useCase.id))?.problem;
-    writeShell(`usecases/${useCase.id}`, renderShell(template, {
+    // The case file is what the app shows; the summary file is the fallback, as in the app.
+    const full = (await loadUsecaseCaseFile(useCase.id)) ?? useCase;
+    const problem = useCase.problem ?? full.problem;
+    items.push({ href: `/usecases/${useCase.id}`, title: useCase.title, text: problem });
+    const html = renderShell(template, {
       url:         `${SITE}/usecases/${useCase.id}`,
       title:       `${useCase.title} | Aarya Use Cases`,
       description: problem || `Enterprise AI agent use case: ${useCase.title} on Aarya.`,
       type:        'article',
-    }));
+    });
+    writeShell(`usecases/${useCase.id}`, problem ? addPageBody(html, useCaseBody(full)) : html);
     count++;
   }
+  fillListPage('/usecases', items);
 
   // Not written yet: reachable, but kept out of search until there is something to read.
   for (const useCase of unwritten) {
@@ -171,12 +197,15 @@ if (usecasesIntel) {
 const holLabsIndex = await loadHolLabsIndex();
 for (const summary of holLabsIndex?.labs ?? []) {
   const url = `${SITE}/hol-labs/${summary.id}`;
-  const description = (await loadHolLabFile(summary.id))?.problemStatement || summary.tagline;
+  const lab = await loadHolLabFile(summary.id);
+  const description = lab?.problemStatement || summary.tagline;
   const html = renderShell(template, { url, title: `${summary.title} | Aarya HOL Labs`, description, type: 'article' });
-  writeShell(`hol-labs/${summary.id}`, injectJsonLd(html, learningResourceJsonLd({
+  writeShell(`hol-labs/${summary.id}`, injectJsonLd(lab ? addPageBody(html, labBody(lab)) : html, learningResourceJsonLd({
     url, title: summary.title, description, level: summary.difficulty,
   })));
   count++;
 }
+
+fillListPage('/hol-labs', (holLabsIndex?.labs ?? []).map((l) => ({ href: `/hol-labs/${l.id}`, title: l.title, text: l.tagline })));
 
 console.log(`✓ generate-og-shells: wrote ${count} OG shell files into dist/`);

@@ -31,7 +31,7 @@ export interface MetaOptions {
 }
 
 const SITE_NAME = 'Aarya — My AI Learning Hub';
-const DEFAULT_OG_IMAGE = 'https://aaryaai.dev/og-default.png';
+const DEFAULT_OG_IMAGE = 'https://aaryaai.dev/og-preview.png';
 
 /** Upsert a <meta> tag in <head>. Returns the element so callers can restore it. */
 function upsertMeta(selector: string, attr: string, value: string): HTMLMetaElement {
