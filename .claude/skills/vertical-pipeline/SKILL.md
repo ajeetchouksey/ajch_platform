@@ -98,7 +98,7 @@ gh workflow run promote-content.yml \
   -f sha=<merge commit SHA>
 ```
 
-This `workflow_dispatch` job (`.github/workflows/promote-content.yml`) validates the SHA exists and the fetched content's `schemaVersion` is supported, bumps both `content-manifest.json` copies, regenerates `public/content/stats.json`/`relationships.json`/`glossary.json`, and **opens a PR** (`chore/promote-<vertical>-<sha>`) — it never auto-merges. That promotion PR still needs its own review and merge before the content is actually live (the platform redeploys on push to `main`).
+This `workflow_dispatch` job (`.github/workflows/promote-content.yml`) validates the SHA exists and the fetched content's `schemaVersion` is supported, bumps both `content-manifest.json` copies, regenerates `public/content/stats.json`/`relationships.json`, and **opens a PR** (`chore/promote-<vertical>-<sha>`) — it never auto-merges. That promotion PR still needs its own review and merge before the content is actually live (the platform redeploys on push to `main`).
 
 **A Lead's "synthesize result back to user" step is not complete until this is surfaced.** Reporting "PR opened, needs commit/push/PR" and stopping there — without saying a *second*, separate promotion PR is also required — leaves the user believing the work is live when it isn't. This is exactly the bug class that motivated writing this section: a new HOL lab's PR merged clean, but the lab stayed invisible on the live site because nothing in the pipeline said promotion was a distinct remaining step.
 
