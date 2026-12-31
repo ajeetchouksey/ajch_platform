@@ -528,13 +528,5 @@ html:has(.aa-page) body {
 .notes-table tbody tr:first-child td { border-top: 0; }
 .notes-table tbody tr:nth-child(even) td { background: rgba(15, 23, 42, 0.35); }
 
-/* Glossary terms render as <code> for the tooltip — read as a word, not code */
-.prose code.glossary-term {
-  background: none !important;
-  border: 0 !important;
-  padding: 0 !important;
-  font: inherit !important;
-  color: inherit !important;
-}
 /* A trap box directly under an "Exam trap" heading doesn't need its own label */
 .notes-body h3.kicker-rose + .note-trap::before { display: none; }

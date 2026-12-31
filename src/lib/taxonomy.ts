@@ -1,5 +1,5 @@
 // ── Taxonomy (frontend types) ────────────────────────────────────────────
-// Pure TypeScript — no DOM, matching relationships.ts/glossary.ts/search.ts's
+// Pure TypeScript — no DOM, matching relationships.ts/search.ts's
 // charter. Types for public/content/taxonomy.json, generated/maintained by
 // scripts/seed-taxonomy.mjs and scripts/lib/taxonomy.mjs (the build-time
 // alias/mention-resolution machinery) — this file only covers the shape the

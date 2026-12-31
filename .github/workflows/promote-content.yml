@@ -39,8 +39,7 @@ jobs:
 
     steps:
       # Mints a short-lived installation token for aarya-platform-bot -- same
-      # App, same pattern as content-intelligence-sync.yml /
-      # monitoring-snapshot-sync.yml. Without this, the "Open promotion PR"
+      # App, same pattern as content-intelligence-sync.yml. Without this, the "Open promotion PR"
       # step below (.github/actions/commit-and-merge) authenticates as the
       # default GITHUB_TOKEN, which does NOT trigger other
       # pull_request-triggered workflows (GitHub's anti-recursion safeguard)
@@ -163,7 +162,7 @@ jobs:
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           branch-name: chore/promote-${{ inputs.vertical }}-${{ github.run_id }}
-          files: content-manifest.json public/content-manifest.json public/content/stats.json public/content/relationships.json public/content/glossary.json
+          files: content-manifest.json public/content-manifest.json public/content/stats.json public/content/relationships.json
           commit-message: "chore(content): promote ${{ inputs.vertical }} to ${{ inputs.sha }}"
           pr-title: "chore(content): promote ${{ inputs.vertical }} to ${{ inputs.sha }}"
           pr-body: "Promotes ${{ inputs.vertical }} to commit ${{ inputs.sha }} via the content promotion workflow."

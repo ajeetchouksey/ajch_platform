@@ -1,5 +1,5 @@
 import { ContentFeedback } from '@/components/ContentFeedback';
-import { LightComments } from '@/components/LightComments';
+import GiscusComments from '@/components/GiscusComments';
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
@@ -469,8 +469,8 @@ export default function UseCaseDetail() {
         </div>
       )}
 
-      {/* IDEA-0009 Phase 2 — non-GitHub comment layer, closes the zero-discussion-channel gap */}
-      <LightComments contentId={`usecase-${id ?? ''}`} />
+      {/* Comments live in GitHub Discussions, one thread per page address. */}
+      {id && <GiscusComments slug={id} context="general" />}
 
       {/* Catalog-only fallback */}
       {!featured && (

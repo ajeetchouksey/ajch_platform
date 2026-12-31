@@ -5,7 +5,6 @@ import {
   Calculator, Layers, FileJson, BookMarked, ArrowRight, Zap,
 } from 'lucide-react';
 import GiscusComments from '@/components/GiscusComments';
-import { LightComments } from '@/components/LightComments';
 import { ContentFeedback } from '@/components/ContentFeedback';
 import ComputedRelatedList from '@/components/ComputedRelatedList';
 import { useRelationshipsForIds } from '@/lib/useRelationships';
@@ -291,7 +290,6 @@ export default function Tools() {
           slug="tools-index"
           context="tools"
         />
-        <LightComments contentId="tools" />
       </div>
     </div>
   );

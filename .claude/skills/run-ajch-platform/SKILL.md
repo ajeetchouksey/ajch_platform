@@ -5,7 +5,7 @@ description: Build, run, and drive ajch_platform (the Aarya — My AI Learning H
 
 ajch_platform is a Vite + React 19 SPA (frontend) plus a Cloudflare
 Worker at `workers/subscribe.ts` (backend: newsletter subscribe,
-`/mentor/*` AI endpoints, GitHub OAuth proxy). Drive the frontend via
+GitHub and Google OAuth, helpful votes, profile sync). Drive the frontend via
 the Playwright REPL at `.claude/skills/run-ajch-platform/driver.mjs`;
 smoke-test the Worker via `wrangler dev` + `curl`. All paths below are
 relative to the repo root.
@@ -118,11 +118,6 @@ it comes up fine a few seconds later; 60s gives it margin.
 curl -si http://localhost:8787/subscribe -X OPTIONS \
   -H "Origin: http://localhost:5173" -H "Access-Control-Request-Method: POST"
 
-# /mentor/plan without ANTHROPIC_API_KEY set → clean 503, not a crash
-curl -si http://localhost:8787/mentor/plan -X POST \
-  -H "Origin: http://localhost:5173" -H "Content-Type: application/json" \
-  -d '{"examId":"ab100","examTitle":"AB-100","targetDate":"2026-12-01","domainScores":{"D1":50},"domainWeights":{"D1":28},"request":"help me study"}'
-
 # /subscribe input validation
 curl -si http://localhost:8787/subscribe -X POST \
   -H "Origin: http://localhost:5173" -H "Content-Type: application/json" \
@@ -138,11 +133,6 @@ Stop it the same way (netstat + taskkill, port 8787 this time):
 PID=$(netstat -ano | grep ":8787" | grep LISTENING | awk '{print $NF}' | head -1)
 [ -n "$PID" ] && taskkill //F //PID "$PID"
 ```
-
-To exercise the full `/mentor/*` path (including the response-caching
-logic in `handleMentorPlan`) you need a real key:
-`wrangler secret put ANTHROPIC_API_KEY` or a local `.dev.vars` file —
-not something to provision in an agent container by default.
 
 ## Run (human path)
 
@@ -208,8 +198,7 @@ right now.
   only place `GIST_TOKEN` is still used (updating the public aggregate-stats
   gist) is a non-fatal step *after* the D1 write, so its absence just logs
   `stats-update-failed` without affecting the `201 subscribed` response.
-  `/mentor/*` still needs `ANTHROPIC_API_KEY` and returns a clean `503`
-  without it. The `RATE_LIMITER` KV binding works out of the box under
+  The `RATE_LIMITER` KV binding works out of the box under
   `wrangler dev` (local simulated storage) — hitting `/subscribe` 5 times
   rapidly correctly returns `429` on the 6th.
 

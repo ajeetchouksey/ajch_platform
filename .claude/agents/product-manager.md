@@ -675,30 +675,23 @@ After any of the above analyses:
 
 #### 8f. Observability Intelligence
 
-Turn monitoring/observability findings into concrete, prioritized action — not just numbers on
-a dashboard. Reads the same weekly rollup MVP Strategist reads, so the two never disagree about
-what's happening.
+Turn live-site problems into concrete, prioritized action.
 
 **Steps**:
 
-1. Read `public/content/monitoring-snapshot.json`. If missing or `generatedAt` is more than 10
-   days old, say so and stop — do not draft stories from stale or absent data.
+1. Read the latest run of the `Site Health` GitHub Actions workflow and its open issue, if any
+   (see `scripts/site-health.mjs`). If the latest run is more than 2 days old, say so and stop.
 
 2. Read `../ajch_food_for_thoughts/mvp/mvp-progress.json`, find the quarter where `status === "active"`, note
    its `trafficTargets` for context in story bodies.
 
-3. For each entry in `alerts[]` (already severity-tagged `critical`/`warning` by the sync script
-   — see `scripts/build-monitoring-snapshot.mjs`), draft a story using Story Engine (Module 2):
-   - **Title**: derived from the alert's `area` + `message`, e.g. "Sessions pacing 22% behind Q2
-     target — needs an acquisition push"
-   - **Context**: the alert message, plus the relevant snapshot numbers (`traffic.dailyAvg28d`,
-     or the specific `cloudflareWorkers[]` entry)
-   - **Acceptance criteria**: at least 3, concrete (e.g. "Worker error rate back under 1% for 7
-     consecutive days", not "traffic improves")
-   - **RICE**: Reach 8 (platform-wide), Impact from severity (`critical`→3, `warning`→2),
+3. For each problem it reports, draft a story using Story Engine (Module 2):
+   - **Title**: derived from the problem, e.g. "Use case pages have no text without JavaScript"
+   - **Context**: the reported problem and the pages or services it affects
+   - **Acceptance criteria**: at least 3, concrete (e.g. "Site Health passes for 7 consecutive days", not "the site improves")
+   - **RICE**: Reach 8 (platform-wide), Impact 3 when a page or service is down, otherwise 2,
      Confidence 80% (metric-derived, not speculative), Effort estimated from the fix's likely size
-   - **Label**: `domain:observability` + severity-mapped priority (`critical`→`P0-critical`,
-     `warning`→`P1-high`)
+   - **Label**: `domain:observability` + `P0-critical` when a page or service is down, otherwise `P1-high`
 
 4. Cap at the top 3 by RICE score, same as every other research module here.
 
@@ -706,12 +699,10 @@ what's happening.
    confirmation, including for `critical` severity (no auto-create path in this module, unlike
    Tooling Radar's pre-filtered top-3 flow in Module 3b).
 
-6. On confirmation, create via the Issue Gate pattern (Module 0), routing per alert `area`:
-   `infra` alerts (Worker error rate) → note for SRE in the issue body; `traffic` alerts → no
-   code implied, the issue is a growth/content action for the user, not a build task — say so
-   explicitly rather than implying Platform Architect needs to route it anywhere.
+6. On confirmation, create via the Issue Gate pattern (Module 0), noting SRE as
+   the owner for service or deploy problems and the content owner for page problems.
 
-**Output**: Up to 3 RICE-scored draft stories from monitoring alerts, confirmation prompt, then
+**Output**: Up to 3 RICE-scored draft stories from live-site problems, confirmation prompt, then
 GitHub Issue URLs on confirm.
 
 ---

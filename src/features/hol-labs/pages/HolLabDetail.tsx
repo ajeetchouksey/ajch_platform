@@ -22,7 +22,7 @@ import { useRelationships } from '@/lib/useRelationships';
 import { GlassCard, Badge, SectionHeader } from '@/components/ui';
 import ComputedRelatedList from '@/components/ComputedRelatedList';
 import { ContentFeedback } from '@/components/ContentFeedback';
-import { LightComments } from '@/components/LightComments';
+import GiscusComments from '@/components/GiscusComments';
 import { DOMAIN_LABELS, DOMAIN_ACCENT, COST_TIER_VARIANT, COST_TIER_LABEL, RELATION_LABEL } from '../hol-labs-constants';
 
 export default function HolLabDetail() {
@@ -352,12 +352,11 @@ export default function HolLabDetail() {
         )}
       </div>
 
-      {/* IDEA-0009 — closes the zero-discussion-channel gap, same as Use Cases originally.
-          Guarded on `id` — an empty fallback would collapse every lab into one shared thread. */}
+      {/* Comments live in GitHub Discussions, one thread per page address. */}
       {id && (
         <>
           <ContentFeedback contentId={`hol-lab-${id}`} compact />
-          <LightComments contentId={`hol-lab-${id}`} />
+          <GiscusComments slug={id} context="general" />
         </>
       )}
     </div>

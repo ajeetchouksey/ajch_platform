@@ -11,8 +11,7 @@
     "usecases": 49,
     "hol_labs": 4,
     "agents": 44,
-    "tools": 9,
-    "glossary_terms": 16
+    "tools": 9
   },
   "writtenUseCaseIds": [
     "aml-parallel-hitl",

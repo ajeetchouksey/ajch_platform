@@ -7,7 +7,7 @@ import { loadBlogManifest, loadExamRegistry } from '@/lib/content-loader';
 import type { ExamConfig } from '@/types/content';
 import {
   User, Shield, BookOpen, Brain, BarChart2, Clock, Trophy,
-  Target, TrendingUp, Calendar, ExternalLink, LogOut, ArrowRight,
+  Target, TrendingUp, Calendar, ExternalLink, LogOut,
   CloudUpload, CheckCircle2, AlertCircle, Loader2
 } from 'lucide-react';
 
@@ -280,13 +280,6 @@ export default function Profile() {
               })}
             </div>
           )}
-          <Link
-            to="/dashboard"
-            className="inline-flex items-center gap-1.5 mt-4 text-xs text-violet-400 hover:text-violet-300 transition-colors group"
-          >
-            View full history
-            <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
-          </Link>
         </div>
 
         {/* Platform Overview */}
