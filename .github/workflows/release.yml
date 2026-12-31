@@ -21,7 +21,6 @@ on:
 
 permissions:
   contents: write   # create GitHub Releases
-  actions:  write   # trigger deploy.yml workflow dispatch
 
 jobs:
   release:
@@ -156,8 +155,6 @@ jobs:
       # automatically on every push to main via deploy-cloudflare-pages.yml.
       # A release tag always points at a commit already on main, so that
       # deploy has already happened by the time this workflow runs.
-      # deploy.yml (GitHub Pages) is retired to workflow_dispatch-only and is
-      # deliberately NOT triggered here — see deploy.yml's own header.
 
       # ── 10. Write job summary ───────────────────────────────────────────
       - name: Write job summary

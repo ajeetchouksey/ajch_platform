@@ -1,7 +1,6 @@
 name: Deploy to Cloudflare Pages
 # Production deployment target (aaryaai.dev — DNS points here). Runs on every
-# push to main. deploy.yml (GitHub Pages) is kept as a workflow_dispatch-only
-# manual rollback path but no longer auto-deploys — see its own header.
+# push to main.
 #
 # One-time setup required before this workflow can run:
 #   1. Create a Cloudflare API token: https://dash.cloudflare.com/profile/api-tokens
@@ -79,15 +78,6 @@ jobs:
 
       - name: Build SkillUp experience
         run: node scripts/skillup-site/build.mjs --content .skillup-content --out dist/skillup-assets --embed --asset-base /skillup-assets/
-
-      # Cloudflare Pages only enables its native SPA fallback (any unmatched path →
-      # index.html, 200) when there's no top-level 404.html in the deployment. This
-      # repo ships one for GitHub Pages' own redirect-based SPA routing hack
-      # (public/404.html) — harmless there, but it would make Cloudflare serve that
-      # file as a literal 404 for every client-side route instead. Strip it for this
-      # deploy only; public/404.html and the GitHub Pages workflow are untouched.
-      - name: Remove GitHub-Pages-only 404 redirect shim
-        run: rm -f dist/404.html
 
       - name: Deploy to Cloudflare Pages
         env:
