@@ -1,0 +1,145 @@
+name: Site Health
+# Checks the live site with scripts/site-health.mjs. Runs daily, after each
+# production deploy on main, on demand, and on PRs that touch the checker.
+#
+# Exit codes from the checker:
+#   0 = clean        -> the one open "site-health" issue (if any) is closed
+#   1 = needs action -> that issue is created, or its body is updated in place
+#   2 = checker crash -> this job fails
+# Exit 1 keeps the job green: the issue is the signal. PRs are report-only.
+
+on:
+  schedule:
+    - cron: '23 5 * * *'   # daily at 05:23 UTC
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Deploy to Cloudflare Pages', 'Deploy aarya-og Worker']
+    types: [completed]
+    branches: [main]
+  pull_request:
+    paths:
+      - 'scripts/site-health.mjs'
+      - 'scripts/site-health.test.mjs'
+      - '.github/workflows/site-health.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Run site health checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      exit_code: ${{ steps.run.outputs.exit_code }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Run site health checker
+        id: run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPLOY_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          DEPLOY_NAME: ${{ github.event.workflow_run.name }}
+        run: |
+          set +e
+          node scripts/site-health.mjs --report site-health.md
+          code=$?
+          set -e
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+
+          if [ -s site-health.md ]; then
+            cat site-health.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Site health: no report was written (checker exit code $code)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [ "$code" -ne 0 ] && [ "$code" -ne 1 ]; then
+            echo "::error::Site health checker crashed or returned an unexpected code ($code)."
+            exit 2
+          fi
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-health-report
+          path: site-health.md
+          retention-days: 14
+          if-no-files-found: ignore   # a crash may leave no report; the check job already fails then
+
+  issue:
+    name: Open, update or close the site-health issue
+    # Never runs on pull_requests, so PR runs cannot touch issues.
+    # Runs only if the check job succeeded (exit 0 or 1).
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      EXIT_CODE: ${{ needs.check.outputs.exit_code }}
+      ISSUE_TITLE: 'Site health: the live site needs attention'
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Download report
+        # Only needed when the issue body must be written (exit 1).
+        if: needs.check.outputs.exit_code == '1'
+        uses: actions/download-artifact@v7
+        with:
+          name: site-health-report
+          path: .
+
+      - name: Ensure label exists
+        run: gh label create site-health --color B60205 --description "Automated live-site health signal" --force
+
+      - name: Sync the single site-health issue
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t open_issues < <(gh issue list --label site-health --state open --limit 100 --json number --jq '.[].number' | sort -n)
+          keeper="${open_issues[0]:-}"
+
+          # Keep exactly one open issue: close any extras.
+          for extra in "${open_issues[@]:1}"; do
+            gh issue close "$extra" --reason "not planned" --comment "Superseded by a newer site-health issue."
+          done
+
+          case "$EXIT_CODE" in
+            0)
+              if [ -n "$keeper" ]; then
+                gh issue close "$keeper" --reason completed --comment "Site health checks are clean again as of $RUN_URL."
+              fi
+              ;;
+            1)
+              printf '\n---\nLast checked: %s\n' "$RUN_URL" >> site-health.md
+              if [ -n "$keeper" ]; then
+                gh issue edit "$keeper" --title "$ISSUE_TITLE" --body-file site-health.md
+              else
+                gh issue create --title "$ISSUE_TITLE" --label site-health --body-file site-health.md
+              fi
+              ;;
+            *)
+              echo "::error::Unexpected checker exit code: $EXIT_CODE"
+              exit 1
+              ;;
+          esac
