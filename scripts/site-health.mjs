@@ -131,6 +131,17 @@ async function run() {
     if (res.status !== 200) broken.push(`${s.name} answers with ${res.status ? `HTTP ${res.status}` : res.error} (${s.url}).`);
   }
 
+  // TEMPORARY: count comments per page (numbers only, no text). Removed before merge.
+  {
+    const ids = ['tools', ...["ccaf-domain-1", "ccaf-domain-2", "ccaf-domain-3", "ccaf-domain-4", "ccaf-domain-5", "ccaf-domain-6", "ccaf-domain-7", "ccaf-domain-8", "azure-ai-foundry-domain-1", "azure-ai-foundry-domain-2", "azure-ai-foundry-domain-3", "azure-ai-foundry-domain-4", "azure-ai-foundry-domain-5", "azure-ai-foundry-domain-6", "azure-ai-foundry-domain-7", "azure-ai-foundry-domain-8", "ccap-domain-1", "ccap-domain-2", "ccap-domain-3", "ccap-domain-4", "ccap-domain-5", "ccap-domain-6", "ccap-domain-7", "ccap-domain-8", "ccao-domain-1", "ccao-domain-2", "ccao-domain-3", "ccao-domain-4", "ccao-domain-5", "ccao-domain-6", "ccao-domain-7", "ccao-domain-8", "ccdv-domain-1", "ccdv-domain-2", "ccdv-domain-3", "ccdv-domain-4", "ccdv-domain-5", "ccdv-domain-6", "ccdv-domain-7", "ccdv-domain-8", "ghbp-domain-1", "ghbp-domain-2", "ghbp-domain-3", "ghbp-domain-4", "ghbp-domain-5", "ghbp-domain-6", "ghbp-domain-7", "ghbp-domain-8", "ab100-domain-1", "ab100-domain-2", "ab100-domain-3", "ab100-domain-4", "ab100-domain-5", "ab100-domain-6", "ab100-domain-7", "ab100-domain-8", "gh600-domain-1", "gh600-domain-2", "gh600-domain-3", "gh600-domain-4", "gh600-domain-5", "gh600-domain-6", "gh600-domain-7", "gh600-domain-8", "ab731-domain-1", "ab731-domain-2", "ab731-domain-3", "ab731-domain-4", "ab731-domain-5", "ab731-domain-6", "ab731-domain-7", "ab731-domain-8", "ghc-domain-1", "ghc-domain-2", "ghc-domain-3", "ghc-domain-4", "ghc-domain-5", "ghc-domain-6", "ghc-domain-7", "ghc-domain-8", "ai901-domain-1", "ai901-domain-2", "ai901-domain-3", "ai901-domain-4", "ai901-domain-5", "ai901-domain-6", "ai901-domain-7", "ai901-domain-8", "gh300-domain-1", "gh300-domain-2", "gh300-domain-3", "gh300-domain-4", "gh300-domain-5", "gh300-domain-6", "gh300-domain-7", "gh300-domain-8"], ...paths.flatMap((p) => { const m = p.match(/^\/(blog|usecases|hol-labs)\/([^/]+)$/); return m ? [`${{ blog: 'blog', usecases: 'usecase', 'hol-labs': 'hol-lab' }[m[1]]}-${m[2]}`] : []; })];
+    const seen = {}; let total = 0;
+    for (let i = 0; i < ids.length; i += 8) await Promise.all(ids.slice(i, i + 8).map(async (id) => {
+      const r = await get(`https://api.aaryaai.dev/api/comment?contentId=${encodeURIComponent(id)}&limit=100`, { headers: { Origin: SITE } });
+      seen[r.status] = (seen[r.status] ?? 0) + 1;
+      if (r.status === 200) { const n = JSON.parse(r.body).comments.length; total += n; if (n) console.log(`comments ${id}: ${n}`); }
+    }));
+    console.log(`comment check: ${ids.length} pages, answers ${JSON.stringify(seen)}, total ${total}`);
+  }
   // Approved content that isn't live
   const manifest = JSON.parse(readFileSync(new URL('../content-manifest.json', import.meta.url), 'utf-8'));
   for (const [vertical, { repo, sha }] of Object.entries(manifest)) {
