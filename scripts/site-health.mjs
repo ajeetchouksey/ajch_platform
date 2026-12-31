@@ -112,7 +112,7 @@ async function run() {
   for (const path of sample) {
     const res = await get(SITE + path, { headers: { 'User-Agent': SEARCH_BOT } });
     if (res.status !== 200) toDo.push(`A visitor that calls itself Googlebot gets HTTP ${res.status} on ${path}. Cloudflare may be blocking the imitation; check with Search Console's URL inspection.`);
-    else if (readPage(res.body).noindex) broken.push(`Search engines are told not to list ${path}, while people get the normal page. The aarya-og Worker in front of the site is out of date.`);
+    else if (readPage(res.body).noindex) broken.push(`Search engines are told not to list ${path}, while people get the normal page. The old aarya-og Worker is still in front of the site; delete it in Cloudflare.`);
   }
 
   // Links between pages

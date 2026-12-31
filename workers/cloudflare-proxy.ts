@@ -36,7 +36,7 @@ const CF_GRAPHQL = 'https://api.cloudflare.com/client/v4/graphql';
 // the monitor didn't monitor itself before, and the exception-hardening
 // investigation on aarya-ga4-proxy found a real worker throwing at
 // production volume, so self-monitoring coverage matters here.
-const DEFAULT_WORKER_SCRIPTS = ['aarya-subscribe', 'aarya-ga4-proxy', 'aarya-og', 'aarya-cf-monitor'];
+const DEFAULT_WORKER_SCRIPTS = ['aarya-subscribe', 'aarya-ga4-proxy', 'aarya-cf-monitor'];
 
 export interface Env {
   CF_API_TOKEN?: string;

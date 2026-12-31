@@ -13,7 +13,7 @@ on:
     - cron: '23 5 * * *'   # daily at 05:23 UTC
   workflow_dispatch:
   workflow_run:
-    workflows: ['Deploy to Cloudflare Pages', 'Deploy aarya-og Worker']
+    workflows: ['Deploy to Cloudflare Pages']
     types: [completed]
     branches: [main]
   pull_request:

@@ -30,9 +30,9 @@ id      = "752d741695d841a9b3e55f36a5fef9c2"
 #       is omitted but per-Worker stats still work.
 #
 # Optional: override which Worker scripts are reported on (defaults to
-# aarya-subscribe, aarya-ga4-proxy, aarya-og — see workers/cloudflare-proxy.ts):
+# aarya-subscribe, aarya-ga4-proxy — see workers/cloudflare-proxy.ts):
 #   [vars]
-#   CF_WORKER_SCRIPT_NAMES = "aarya-subscribe,aarya-ga4-proxy,aarya-og,aarya-cf-monitor"
+#   CF_WORKER_SCRIPT_NAMES = "aarya-subscribe,aarya-ga4-proxy,aarya-cf-monitor"
 #
 # ── Routes ────────────────────────────────────────────────────────────────────
 # After deploy, set in Vite:
