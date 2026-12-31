@@ -3,11 +3,11 @@ description: >
   Commits the given files (if changed), opens a PR against main, and merges
   it once required checks pass. Shared by every scheduled/dispatch job that
   writes generated content back to this repo (content-intelligence-sync.yml,
-  monitoring-snapshot-sync.yml, promote-content.yml).
+  promote-content.yml).
 
   Extracted after the same fix was applied by hand to 3 separate workflows
   in one day, each as its own copy-pasted bash block -- and one of those
-  copies (monitoring-snapshot-sync.yml) silently reverted to its old, broken
+  copies silently reverted to its old, broken
   form because the fix lived only in a workflow file's own history, not in
   one place a future edit could accidentally touch without noticing it was
   load-bearing. One implementation, one place to fix it next time.

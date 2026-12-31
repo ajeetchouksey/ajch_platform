@@ -6,12 +6,6 @@ const HomeV2 = lazy(() => import('@/features/home/pages/HomeV2'));
 // ── Skill Up (Exams) ──────────────────────────────────────────────────────────
 // SkillUp runs inside the site layout; its experience is built by scripts/skillup-site.
 const SkillUpHost = lazy(() => import('@/features/skillup/SkillUpHost'));
-const Notes = lazy(() => import('@/features/exams/pages/Notes'));
-
-// ── Pathways ──────────────────────────────────────────────────────────────────
-const Pathways = lazy(() => import('@/features/pathways/pages/Pathways'));
-const PathwayTrack = lazy(() => import('@/features/pathways/pages/PathwayTrack'));
-const PathwayArticle = lazy(() => import('@/features/pathways/pages/PathwayArticle'));
 
 // ── Field Notes (Blog) ────────────────────────────────────────────────────────
 const Blog = lazy(()=> import('@/features/blog/pages/Blog'));
@@ -43,17 +37,6 @@ const HolLabDetail = lazy(() => import('@/features/hol-labs/pages/HolLabDetail')
 // ── Docs ──────────────────────────────────────────────────────────────────────
 const Docs = lazy(() => import('@/features/docs/pages/Docs'));
 
-// ── Monitoring ───────────────────────────────────────────────────────────────
-const Monitoring = lazy(() => import('@/features/monitoring/pages/Monitoring'));
-
-// ── Admin ─────────────────────────────────────────────────────────────────────
-const Admin = lazy(() => import('@/features/admin/pages/Admin'));
-const YoutubeTracker = lazy(() => import('@/features/admin/pages/YoutubeTracker'));
-const IssueBoard = lazy(() => import('@/features/admin/pages/IssueBoard'));
-const Reactions = lazy(() => import('@/features/admin/pages/Reactions'));
-const CommentModeration = lazy(() => import('@/features/admin/pages/CommentModeration'));
-const SkillUpLearners = lazy(() => import('@/features/admin/pages/SkillUpLearners'));
-
 // ── Maintainer ─────────────────────────────────────────────────────────────────
 const Maintainer = lazy(() => import('@/features/analytics/pages/Maintainer'));
 const MaintainerDashboard = lazy(() => import('@/features/analytics/pages/MaintainerDashboard'));
@@ -61,7 +44,6 @@ const MaintainerDashboard = lazy(() => import('@/features/analytics/pages/Mainta
 // ── Profile / Team ────────────────────────────────────────────────────────────
 const Profile = lazy(() => import('@/features/profile/pages/Profile'));
 const TeamV2 = lazy(() => import('@/features/profile/pages/TeamV2'));
-const Dashboard = lazy(() => import('@/features/profile/pages/Dashboard'));
 const Contribute = lazy(() => import('@/features/community/pages/Contribute'));
 const Subscribe = lazy(() => import('@/pages/Subscribe'));
 const AuthCallback = lazy(() => import('@/pages/AuthCallback'));
@@ -83,11 +65,9 @@ export default function AppRoutes() {
       {/* "/" and /start/* are landing pages, rendered outside the site layout (src/App.tsx) */}
       <Route path="/home" element={<HomeV2 />} />
       <Route path="/start/*" element={<Navigate to="/" replace />} />
-      <Route path="/learn" element={<Navigate to="/discovery" replace />} />
 
       {/* Skill Up — primary routes */}
       <Route path="/skillup/*" element={<SkillUpHost />} />
-      <Route path="/notes" element={<Notes />} />
 
       {/* /exams → /skillup backward-compat redirects */}
       <Route path="/exams" element={<Navigate to="/skillup" replace />} />
@@ -96,11 +76,6 @@ export default function AppRoutes() {
       <Route path="/exams/:examId/notes" element={<ExamSubRedirect sub="notes" />} />
       <Route path="/exams/:examId/scenarios" element={<ExamSubRedirect sub="scenarios" />} />
       <Route path="/exams/:examId/progress" element={<ExamSubRedirect sub="progress" />} />
-
-      {/* Discovery */}
-      <Route path="/discovery" element={<Pathways />} />
-      <Route path="/discovery/:track" element={<PathwayTrack />} />
-      <Route path="/discovery/:track/:slug" element={<PathwayArticle />} />
 
       {/* Field Notes */}
       <Route path="/blog" element={<Blog />} />
@@ -132,28 +107,14 @@ export default function AppRoutes() {
       {/* Docs */}
       <Route path="/docs" element={<Docs />} />
 
-      {/* Monitoring */}
-      <Route path="/monitoring" element={<Monitoring />} />
-
-      {/* Admin — owner-only section */}
-      <Route path="/admin" element={<Admin />} />
-      <Route path="/admin/monitoring" element={<Monitoring />} />
-      <Route path="/admin/youtube" element={<YoutubeTracker />} />
-      <Route path="/admin/issues" element={<IssueBoard />} />
-      <Route path="/admin/learners" element={<SkillUpLearners />} />
-      <Route path="/admin/reactions" element={<Reactions />} />
-      <Route path="/admin/comments" element={<CommentModeration />} />
-
       {/* Analytics / Maintainer */}
-      <Route path="/analytics" element={<Navigate to="/monitoring" replace />} />
       <Route path="/maintainer" element={<Maintainer />} />
       <Route path="/maintainer/dashboard" element={<MaintainerDashboard />} />
       <Route path="/maintainer/team" element={<TeamV2 />} />
 
-      {/* Profile / Team / Dashboard */}
+      {/* Profile / Team */}
       <Route path="/profile" element={<Profile />} />
       <Route path="/team" element={<TeamV2 />} />
-      <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/contribute" element={<Contribute />} />
       <Route path="/subscribe" element={<Subscribe />} />
       <Route path="/auth/callback" element={<AuthCallback />} />

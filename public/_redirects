@@ -3,9 +3,19 @@
 /roleprep/*   https://roleprep.aaryaai.dev/  301
 /interview    https://roleprep.aaryaai.dev/  301
 /interview/*  https://roleprep.aaryaai.dev/  301
-# Horizons became Discovery.
-/horizons     /discovery  301
-/horizons/*   /discovery  301
+# Discovery (once Horizons) became Compass, with the same track and article addresses.
+/discovery    https://compass.aaryaai.dev/  301
+/discovery/*  https://compass.aaryaai.dev/tracks/:splat  301
+/horizons     https://compass.aaryaai.dev/  301
+/horizons/*   https://compass.aaryaai.dev/  301
+/learn        /skillup  301
+# Retired pages.
+/notes        /skillup  301
+/dashboard    /profile  301
+/monitoring   /  301
+/analytics    /  301
+/admin        /  301
+/admin/*      /  301
 
 # Client-side routes (React Router) — always serve the SPA shell.
 # (Missing /assets/* files are handled separately by functions/assets/[[path]].js

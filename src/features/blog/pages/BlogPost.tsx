@@ -13,7 +13,6 @@ import { resolveContentUrl } from '@/lib/content-manifest';
 import { sharePost } from '@/lib/share';
 import { trackEvent } from '@/lib/analytics';
 import GiscusComments from '@/components/GiscusComments';
-import { LightComments } from '@/components/LightComments';
 import ComputedRelatedList from '@/components/ComputedRelatedList';
 import { useRelationships } from '@/lib/useRelationships';
 import type { RelationshipEdge } from '@/lib/relationships';
@@ -676,8 +675,6 @@ export default function BlogPost() {
 
           {/* ── Comments ──────────────────────────────────────────────────── */}
           <GiscusComments slug={slug ?? ''} context="field-notes" />
-          {/* IDEA-0009 Phase 5 — login-gated supplement for non-GitHub (Google) readers */}
-          {meta && <LightComments contentId={`blog-${meta.slug}`} />}
 
           {/* Related content, mobile/tablet copy — TocSidebar (below) is
               `hidden lg:flex`, so below lg nothing rendered

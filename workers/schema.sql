@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS user_profiles (
 );
 
 -- IDEA-0009 Phase 1 — anonymous, non-GitHub comment/feedback layer (backend
--- foundation; ships with COMMENTS_ENABLED=false, no UI wired yet).
+-- foundation; the comment feature was removed on 2026-12-31; the tables stay because they hold stored data).
 -- parent_comment_id enables one-level-deep replies (Phase 3). `locked`/
 -- `locked_reason` (Phase 4, FR-12 thread scope) apply only to top-level rows
 -- (parent_comment_id IS NULL) — a reply row's own locked flag is unused.
@@ -80,6 +80,7 @@ CREATE TABLE IF NOT EXISTS moderation_log (
 
 CREATE INDEX IF NOT EXISTS idx_moderation_log_target_content_id ON moderation_log(target_content_id);
 
+-- Learner counts were removed on 2026-12-31; the table stays because it holds stored data.
 -- SkillUp learners: one row per signed-in learner per exam, written the first time they open
 -- the exam (last_seen moves on later opens). `learner` is an HMAC of "provider:stable id"
 -- (Google `sub`, GitHub numeric user id), so no email, name or username is stored and the

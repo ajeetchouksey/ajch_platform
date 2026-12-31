@@ -1,6 +1,6 @@
 import { NavLink, useLocation, Link } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { BookOpen, Brain, Layers, BarChart2, Home, Menu, X, GraduationCap, Newspaper, Wrench, Users, Search, GitPullRequest, CalendarDays, ChevronDown, User, Briefcase, Building2, FlaskConical, Activity, Compass, Lock } from 'lucide-react';
+import { BookOpen, Brain, Layers, BarChart2, Home, Menu, X, GraduationCap, Newspaper, Wrench, Users, Search, GitPullRequest, CalendarDays, ChevronDown, User, Briefcase, Building2, FlaskConical } from 'lucide-react';
 import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { LoginWidget } from './LoginWidget';
 import { StarRepo } from './StarRepo';
@@ -10,7 +10,6 @@ import { loadExamRegistry } from '@/lib/content-loader';
 import type { ExamConfig } from '@/types/content';
 import { SubscribeForm } from './SubscribeForm';
 import { GrowthPrompt } from './GrowthPrompt';
-import { useIsOwner } from '@/lib/auth';
 
 // Exam sub-nav: four goal-based tabs; Learn and Progress & Plan each hold two
 // pages, shown as a second set of pills when that tab is active. Every route
@@ -41,7 +40,6 @@ const platformLinks = [
   { to: '/blog', label: 'Field Notes', icon: Newspaper },
   { to: '/skillup', label: 'Skill Up', icon: GraduationCap, group: 'learn' as NavGroupKey },
   { to: '/roleprep', label: 'Role Prep', icon: Briefcase, group: 'learn' as NavGroupKey },
-  { to: '/discovery', label: 'Discovery', icon: Compass, group: 'learn' as NavGroupKey },
   { to: '/usecases', label: 'Use Cases', icon: Building2, group: 'build' as NavGroupKey },
   { to: '/hol-labs', label: 'HOL Labs', icon: FlaskConical, group: 'build' as NavGroupKey },
   { to: '/tools', label: 'Tools', icon: Wrench, group: 'build' as NavGroupKey },
@@ -49,9 +47,6 @@ const platformLinks = [
   { to: '/contribute', label: 'Contribute', icon: GitPullRequest, group: 'community' as NavGroupKey },
   { to: '/docs', label: 'Docs', icon: BookOpen, topNavHidden: true },
   { to: '/profile', label: 'Profile', icon: User, sidebarOnly: true },
-  { to: '/dashboard', label: 'Dashboard', icon: BarChart2, sidebarOnly: true },
-  { to: '/monitoring', label: 'Monitoring', icon: Activity, sidebarOnly: true },
-  { to: '/admin', label: 'Admin', icon: Lock, sidebarOnly: true },
 ];
 
 const NAV_GROUP_ORDER: NavGroupKey[] = ['learn', 'build', 'community'];
@@ -63,7 +58,7 @@ const NAV_GROUP_META: Record<NavGroupKey, { label: string; icon: typeof Graduati
 
 const footerLinks = [
   { href: '/subscribe', label: 'Subscribe', external: false },
-  { href: '/dashboard', label: 'Dashboard', external: false },
+  { href: 'https://compass.aaryaai.dev', label: 'Compass', external: true },
   { href: '/docs', label: 'Docs', external: false },
   { href: '/contribute', label: 'Contribute', external: false },
   { href: '/team', label: 'Team', external: false },
@@ -92,21 +87,14 @@ function Breadcrumbs() {
     exams:      'Skill Up',
     skillup:    'Skill Up',
     blog:       'Field Notes',
-    discovery:  'Learn',
     roleprep:   'Role Prep',
     usecases:   'Use Cases',
     'hol-labs': 'HOL Labs',
     tools:      'Tools',
     docs:       'Docs',
     team:       'Team',
-    monitoring:  'Monitoring',
     maintainer:  'Maintainer',
-    admin:       'Admin',
-    youtube:     'YouTube Tracker',
-    issues:      'Issue Board',
-    reactions:   'Content Reactions',
     profile:    'Profile',
-    dashboard:  'Dashboard',
     contribute: 'Contribute',
     progress:   'Progress',
     // Exam IDs
@@ -147,32 +135,6 @@ function Breadcrumbs() {
   return <Breadcrumb items={items} />;
 }
 
-/** Renders an Admin nav link only for the platform owner. */
-function AdminNavItem() {
-  const isOwner = useIsOwner();
-  if (!isOwner) return null;
-  return (
-    <NavLink
-      to="/admin"
-      className={({ isActive }) =>
-        `relative flex items-center gap-1 px-2 py-1.5 xl:px-3 xl:py-2 rounded-lg text-xs xl:text-sm font-medium transition-all duration-200 ${
-          isActive ? 'text-white' : 'text-slate-500 hover:text-white hover:bg-slate-800/50'
-        }`
-      }
-    >
-      {({ isActive }) => (
-        <>
-          <Lock size={13} className={isActive ? 'text-violet-400' : 'text-slate-600'} />
-          <span>Admin</span>
-          {isActive && (
-            <span className="absolute bottom-0 left-2 right-2 xl:left-3 xl:right-3 h-0.5 bg-gradient-to-r from-violet-400 to-fuchsia-400 rounded-full" />
-          )}
-        </>
-      )}
-    </NavLink>
-  );
-}
-
 export default function Layout({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(() => {
@@ -183,7 +145,6 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [navDropdownPos, setNavDropdownPos] = useState<{ top: number; left: number } | null>(null);
   const navGroupsRef = useRef<HTMLDivElement>(null);
   const navGroupButtonRefs = useRef<Partial<Record<NavGroupKey, HTMLButtonElement>>>({});
-  const isOwner = useIsOwner();
   const location = useLocation();
   const pageKey = location.pathname + location.search;
   const [currentExam, setCurrentExam] = useState<ExamConfig | null>(null);
@@ -418,8 +379,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                   )}
                 </div>
               );
-            })}
-            <AdminNavItem />
+            })}
           </nav>
 
           <div className="ml-auto flex items-center gap-2 shrink-0">
@@ -505,25 +465,6 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </div>
               );
             })}
-            {/* Admin link — owner only */}
-            {isOwner && (
-              <>
-                <div className="border-t border-slate-800/60 my-3 -mx-1" />
-                <NavLink
-                  to="/admin"
-                  className={({ isActive }) =>
-                    `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-all duration-200 ${
-                      isActive
-                        ? 'bg-violet-500/15 text-violet-200 border-l-2 border-violet-400 ml-0 pl-2.5'
-                        : 'text-slate-500 hover:text-white hover:bg-slate-800/70'
-                    }`
-                  }
-                >
-                  <Lock size={15} />
-                  <span>Admin</span>
-                </NavLink>
-              </>
-            )}
             <div className="border-t border-slate-800/60 my-3 -mx-1" />
             <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-2">
               Resources

@@ -70,7 +70,7 @@ const features = [
     cta: 'Open Tools',
   },
   {
-    to: '/notes',
+    to: '/skillup',
     icon: BookOpen,
     color: '#e879f9',
     bg: 'rgba(232,121,249,0.10)',
@@ -144,7 +144,7 @@ const journeySteps = [
     output: '"Prompt a document AI pipeline"',
     color: '#38bdf8', bg: 'rgba(56,189,248,0.08)', border: 'rgba(56,189,248,0.20)',
     topics: ['Prompt Engineering', 'GenAI Concepts', 'Responsible AI'],
-    icon: BookOpen, href: '/notes', cta: 'Start Here',
+    icon: BookOpen, href: '/skillup', cta: 'Start Here',
     audience: 'Beginners & students',
   },
   {
@@ -375,7 +375,7 @@ export default function HomeV2() {
             {/* Intent fork */}
             <div className="flex flex-col lg:flex-row gap-2 mb-6">
               {([
-                { icon: BookOpen,      color: '#38bdf8', hoverBorder: 'rgba(56,189,248,0.45)',   label: 'AI Curious',             desc: 'Go from zero to your first shipped AI system.',   href: '/learn' },
+                { icon: BookOpen,      color: '#38bdf8', hoverBorder: 'rgba(56,189,248,0.45)',   label: 'AI Curious',             desc: 'Go from zero to your first shipped AI system.',   href: '/skillup' },
                 { icon: Terminal,      color: '#10b981', hoverBorder: 'rgba(16,185,129,0.45)',   label: 'Already an Engineer',    desc: 'Add AI depth to systems you already build.',     href: '/tools' },
                 { icon: GitPullRequest,color: '#fb923c', hoverBorder: 'rgba(251,146,60,0.45)',   label: 'Open Source Builder',    desc: 'Contribute real work, build a visible reputation.', href: 'https://github.com/ajeetchouksey/ajch_platform' },
               ] as const).map(({ icon: ForkIcon, color, hoverBorder, label, desc, href }) => (
@@ -401,7 +401,7 @@ export default function HomeV2() {
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <Link to="/learn"
+              <Link to="/skillup"
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-black rounded-2xl text-white transition-all duration-200 hover:shadow-xl hover:shadow-violet-500/30 hover:-translate-y-0.5 active:scale-95"
                 style={{ background: 'linear-gradient(135deg, #7c3aed, #6d28d9)', border: '1px solid rgba(139,92,246,0.6)' }}>
                 <Zap size={15} /> Start Building <ArrowRight size={15} />
@@ -990,7 +990,7 @@ export default function HomeV2() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link to="/learn"
+              <Link to="/skillup"
                 className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-black rounded-2xl text-white transition-all duration-200 hover:shadow-2xl hover:shadow-violet-500/30 hover:-translate-y-0.5 active:scale-95"
                 style={{ background: 'linear-gradient(135deg, #7c3aed, #6d28d9)', border: '1px solid rgba(139,92,246,0.6)' }}>
                 <Zap size={16} /> Start Building <ArrowRight size={16} />

@@ -2,16 +2,15 @@
    All data is build output from PR-reviewed ajch_skillup content; notes HTML is rendered Markdown by design. */
 (function(){
 "use strict";
-/* SkillUpApp.start(host, {embedded, scroller, exam, onRoute, canOpen, tour}) renders SkillUp into `host`.
+/* SkillUpApp.start(host, {embedded, scroller, exam, onRoute, tour}) renders SkillUp into `host`.
    Embedded (inside the AaryaAI site layout): no own brand bar/theme switch, scrolls `scroller`,
-   reports exam changes through onRoute so the site URL can follow. canOpen(examId), when given, is asked
-   before any exam opens; returning false keeps the catalog and leaves the next step to the host (sign-in).
-   tour, when given, is {seen(), done()} for the first-run tour, so the host can keep it with the account. */
+   reports exam changes through onRoute so the site URL can follow.
+   tour, when given, is {seen(), done()} for the first-run tour, so the host can keep it. */
 function start(HOST,OPTS){OPTS=OPTS||{};
 const EMBED=!!OPTS.embedded,SC=OPTS.scroller||window;
 /* Screen-fixed UI (tab bar, side sheet, toast) lives in a dock on <body> when embedded: the site's page
    wrapper keeps a transform after its fade-in, which would pin fixed children to the wrapper instead of
-   the screen (same reason ConfirmDialog.tsx portals to body). Standalone, the dock is the host itself. */
+   the screen. Standalone, the dock is the host itself. */
 HOST.innerHTML='<div class="wrap" id="app"></div>';
 const DOCK=EMBED?document.body.appendChild(Object.assign(document.createElement("div"),{className:"skillup-host su-dock"})):HOST;
 DOCK.insertAdjacentHTML("beforeend",'<div id="su-tabs"></div><div class="drawer" id="su-drawer" hidden></div><div class="toast" id="su-toast" role="status" aria-live="polite"></div>');
@@ -33,10 +32,7 @@ const TODAY=new Date();TODAY.setHours(0,0,0,0);
 const lday=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 
 /* ---------- global + per-exam state ---------- */
-const G={view:"catalog",filter:"",q:"",exam:null,learners:{}};
-/* Learner counts on catalog cards appear once an exam has a few learners, so a new exam never reads "1 learner"
-   (the Worker applies the same minimum, PUBLIC_MIN_LEARNERS in workers/subscribe.ts). */
-const LEARNERS_SHOWN_FROM=5;
+const G={view:"catalog",filter:"",q:"",exam:null};
 let D=null,M=null,TOP=null,QS=null,ORDER=[],Q2T={},S=null;
 const cache=new Map(); // Map, not an object: ids can come from the URL hash (no prototype keys)
 function load(id){if(typeof id!=="string"||!Object.prototype.hasOwnProperty.call(window.SKILLUP.exams,id))return false;
@@ -52,7 +48,7 @@ function fetchExam(id){if(has(id))return Promise.resolve(true);const e=CAT.exams
  if(!fetching.has(id))fetching.set(id,new Promise(res=>{const s=document.createElement("script");s.src=e.src;s.async=true;
   s.onload=()=>res(has(id));s.onerror=()=>{fetching.delete(id);s.remove();res(false)};document.head.appendChild(s)}));
  return fetching.get(id)}
-function enter(id,route){if(!CAT.exams.some(x=>x.id===id))return false;if(OPTS.canOpen&&!OPTS.canOpen(id))return false;if(load(id)){route();return}
+function enter(id,route){if(!CAT.exams.some(x=>x.id===id))return false;if(load(id)){route();return}
  G.wait=id;G.view="loading";render();
  fetchExam(id).then(ok=>{if(G.wait!==id)return;G.wait=null;if(ok&&load(id)){route();return}
   G.view="catalog";render();toast("That exam didn't load. Check your connection and try again.")})}
@@ -97,7 +93,7 @@ function vCatalog(){const ex=CAT.exams,provs=[...new Set(ex.map(e=>e.provider).f
  const card=e=>{const p=progressOf(e.id),pc=p?Math.round(100*p.done/Math.max(1,e.topics)):0;
   return `<button class="ccard" data-a="exam" data-v="${e.id}"${pv(e.provider)}><div class="spread"><span class="eyebrow">${esc(e.provider)}${e.level?" · L"+esc(e.level):""}</span><span class="badges">${p&&p.started?'<span class="pill">In progress</span>':""}${e.kind==="skill-track"?'<span class="pill">Skill track</span>':""}${e.mode==="lessons"?'<span class="pill green">New lessons</span>':""}</span></div>
   <span class="code">${esc(e.code)}</span><span class="ct">${esc(e.title)}</span><span class="cd">${esc(e.description)}</span>
-  <span class="stats"><span><b>${e.topics}</b> ${e.kind==="skill-track"?"lessons":"topics"}</span><span><b>${e.questions}</b> questions</span>${e.cases?`<span><b>${e.cases}</b> cases</span>`:""}${e.diagrams?`<span><b>${e.diagrams}</b> diagrams</span>`:""}${(G.learners[e.id]||0)>=LEARNERS_SHOWN_FROM?`<span class="lrn"><b>${G.learners[e.id]}</b> learners</span>`:""}</span>
+  <span class="stats"><span><b>${e.topics}</b> ${e.kind==="skill-track"?"lessons":"topics"}</span><span><b>${e.questions}</b> questions</span>${e.cases?`<span><b>${e.cases}</b> cases</span>`:""}${e.diagrams?`<span><b>${e.diagrams}</b> diagrams</span>`:""}</span>
   <span class="cm">${p&&p.started?`<span class="spread tiny"><span>${p.done} of ${e.topics} passed</span><span>${pc}%</span></span><span class="prog" style="margin-top:6px"><i style="width:${pc}%"></i></span>`:`<span class="pmeta" style="font-size:12px"><span>v${esc(e.version)}</span><span>Updated ${esc(fmt(e.updated))}</span></span>`}</span></button>`};
  let h=bar()+`<div class="stack fade"><div class="cat-hero"><div class="eyebrow">AaryaAI SkillUp</div><h1>Learn it. Use it. <span>Pass it.</span></h1><p class="mute" style="max-width:60ch">Certification prep that also builds the skill: short lessons with diagrams, real use cases, practice that adapts to what you know, and a plan that fits your week.</p></div>
  <div class="feature"${pv(feat.provider)}><div class="stack" style="gap:10px"><span class="badges"><span class="pill feat-pv">${esc(feat.provider)}</span><span class="pill green">New lesson format</span><span class="pill brand">Featured</span></span><h2 style="font-size:34px">${esc(feat.code)} · ${esc(feat.title)}</h2><p class="mute">${esc(feat.description)}</p>${pageMetaCat(feat)}<div class="row"><button class="btn go" data-a="exam" data-v="${feat.id}">${fp&&fp.started?"Continue":"Start "+esc(feat.code)}</button></div></div>
@@ -471,8 +467,7 @@ const deep=OPTS.exam||(location.hash||"").slice(1);
 const arrive=()=>{G.view=S.setupDone?"home":"setup";render()};
 if(enter(deep,arrive)===false)render();
 return{destroy(){clearInterval(TIMER);tourClose();document.removeEventListener("click",tourClick,true);document.removeEventListener("keydown",tourKey,true);SC.removeEventListener("scroll",track);document.removeEventListener("keydown",onKey);HOST.innerHTML="";if(DOCK!==HOST)DOCK.remove()},
- openExam(id){if(id&&id!==G.exam&&id!==G.wait)enter(id,arrive);else if(!id&&G.view!=="catalog"){G.wait=null;G.view="catalog";render()}},
- setLearners(m){G.learners=m&&typeof m==="object"?m:{};if(G.view==="catalog")render()}};
+ openExam(id){if(id&&id!==G.exam&&id!==G.wait)enter(id,arrive);else if(!id&&G.view!=="catalog"){G.wait=null;G.view="catalog";render()}}};
 }
 window.SkillUpApp={start};
 const standalone=document.getElementById("skillup-standalone");

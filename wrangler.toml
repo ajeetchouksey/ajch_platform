@@ -26,16 +26,6 @@ custom_domain = true
 binding = "RATE_LIMITER"
 id      = "11f07ef9b0c5432bb9a232390d3ec672"
 
-# ── KV namespace — comment moderation admin allowlist (IDEA-0009 Phase 4.1) ──
-# One key per admin, format `${provider}:${id}` (e.g. "github:ajeetchouksey"),
-# value unused (presence = grant). Add/remove an admin with a single
-# `wrangler kv key put|delete --binding=ADMINS "<key>" ...` — no redeploy, no
-# shared-secret rotation, affects only that one person. See resolveAdmin() in
-# workers/subscribe.ts. ADMIN_API_SECRET (below) remains as a legacy fallback.
-[[kv_namespaces]]
-binding = "ADMINS"
-id      = "71f0e6b95533405598ec16729851fc5d"
-
 # ── D1 database — subscriber list (replaces the Gist read-modify-write) ──────
 # Created via: wrangler d1 create aarya-subscribers
 # Schema applied via: wrangler d1 execute aarya-subscribers --file=workers/schema.sql (--local for dev, --remote for prod)
@@ -43,24 +33,6 @@ id      = "71f0e6b95533405598ec16729851fc5d"
 binding     = "DB"
 database_name = "aarya-subscribers"
 database_id = "2f397d9b-4d45-4c1d-aa1e-3c474f58dd32"
-
-# ── Workers AI — powers /mentor/* (open-weight Llama models, no API key) ─────
-# No id/create step — unlike KV/D1, this binding just needs to exist. Usage
-# draws from the account's free daily neuron allowance, shared account-wide
-# with germ_skill's own Workers AI feature — see workers/subscribe.ts's header
-# comment and its mentorGlobal rate-limit policy.
-[ai]
-binding = "AI"
-
-# ── Plaintext vars (non-secret feature flags) ────────────────────────────────
-# IDEA-0009 Phase 2 — NFR-4 (privacy disclosure) resolved via the inline copy
-# in LightComments.tsx (no separate /legal/privacy page yet). Flipped on for
-# the Use Cases rollout (FR-9) now that LightComments.tsx is wired in.
-# Still fails closed at runtime (503) until `wrangler secret put
-# COMMENT_IP_SALT` is run against the deployed Worker — see the secrets list
-# below — so this flag alone does not make comment intake live in production.
-[vars]
-COMMENTS_ENABLED = "true"
 
 # ── Secrets — set via CLI, never commit values ────────────────────────────────
 # Run each of the following (you will be prompted to paste the value):
@@ -90,9 +62,7 @@ COMMENTS_ENABLED = "true"
 #
 #   wrangler secret put GOOGLE_CLIENT_ID
 #     → paste your Google OAuth Client ID (Google Cloud Console → APIs & Services →
-#       Credentials → OAuth client ID → Web application). NOT the same secret as
-#       ga4-proxy.ts's GOOGLE_CLIENT_ID — that's a separate Worker/wrangler config
-#       for owner-only GA4 API access. Create a distinct client here, scoped to
+#       Credentials → OAuth client ID → Web application). Scope it to
 #       `openid email profile` only, with redirect URI:
 #       https://api.aaryaai.dev/oauth/google/callback
 #
@@ -102,20 +72,6 @@ COMMENTS_ENABLED = "true"
 #   wrangler secret put SESSION_SIGNING_KEY
 #     → random 32+ byte string, e.g. `openssl rand -hex 32`. Signs the session
 #       tokens minted for Google logins (see workers/subscribe.ts).
-#
-#   wrangler secret put COMMENT_IP_SALT
-#     → random 32+ byte string, e.g. `openssl rand -hex 32`. Pepper mixed into
-#       the IP hash stored on each comment row (IDEA-0009 NFR-3) — without a
-#       real secret here, hashing falls back to a fixed dev-only string, which
-#       is fine locally but must be set before COMMENTS_ENABLED ever flips to
-#       "true" in production.
-#
-#   wrangler secret put ADMIN_API_SECRET
-#     → random 32+ byte string, e.g. `openssl rand -hex 32`. Interim admin auth
-#       for comment moderation (IDEA-0009 Phase 4, FR-6/FR-12) — checked as
-#       `Authorization: Bearer <token>` on the hide/unhide/lock/unlock routes.
-#       Unset = every moderation call 403s. A stopgap until a real per-admin
-#       identity path exists (see the Env doc comment in workers/subscribe.ts).
 #
 # Microsoft login is deferred (no Entra app registered yet) — when it's added,
 # it'll need MS_CLIENT_ID / MS_CLIENT_SECRET secrets in this same style, plus

@@ -1,6 +1,6 @@
 name: Content Intelligence Sync
 
-# Keeps public/content/stats.json, relationships.json, and glossary.json
+# Keeps public/content/stats.json and relationships.json
 # current without a human remembering to run a script. Two triggers:
 #   - repository_dispatch: near-real-time, fired by each vertical repo's own
 #     CI on push to main (see scripts/dispatch-content-update.yml template —
@@ -31,7 +31,7 @@ name: Content Intelligence Sync
 # accessible by personal access token", missing the PR-creation scope.)
 #
 # The actual commit/PR/merge sequence lives in .github/actions/commit-and-merge
-# — shared with monitoring-snapshot-sync.yml and promote-content.yml after the
+# — shared with promote-content.yml after the
 # same fix had to be applied by hand to all three in one session (and one
 # copy silently reverted because it lived only in that workflow's own
 # history). See that action's own description for why it polls for checks
@@ -110,7 +110,7 @@ jobs:
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           branch-name: chore/content-intelligence-sync-${{ github.run_id }}
-          files: public/content/stats.json public/content/relationships.json public/content/glossary.json
-          commit-message: "chore(content): regenerate stats.json, relationships.json, glossary.json"
-          pr-title: "chore(content): regenerate stats.json, relationships.json, glossary.json"
+          files: public/content/stats.json public/content/relationships.json
+          commit-message: "chore(content): regenerate stats.json, relationships.json"
+          pr-title: "chore(content): regenerate stats.json, relationships.json"
           pr-body: "Automated — see Content Intelligence Sync workflow run for the diff summary."

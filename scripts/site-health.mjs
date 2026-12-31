@@ -20,7 +20,7 @@ const MIN_TEXT = 300;
 const SEARCH_BOT = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
 const SERVICES = [
   { name: 'Role Prep', url: 'https://roleprep.aaryaai.dev/' },
-  { name: 'Sign-in and progress service', url: 'https://api.aaryaai.dev/api/skillup/learners', headers: { Origin: SITE } },
+  { name: 'Sign-in and votes service', url: 'https://api.aaryaai.dev/api/signal/total', headers: { Origin: SITE } },
 ];
 
 const attr = (html, tag, name) => html.match(tag)?.[0].match(new RegExp(`${name}="([^"]*)"`))?.[1];

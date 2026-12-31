@@ -124,8 +124,8 @@ export async function loadSkillupQuestionFile(relativePath) {
 // looks like "content/skillup/{examId}/notes/{file}.md", exactly as stored
 // in a domain's/lesson's notesFile) — CDN when skillup is promoted, else
 // local. Unlike fetchFromCdn's other callers, a missing/renamed note here
-// is non-fatal: it means one glossary-usage data point is skipped, not that
-// the whole content-intelligence build should abort (see build-glossary.mjs).
+// is non-fatal: it means one file is skipped, not that
+// the whole content-intelligence build should abort.
 async function fetchTextFromCdn(entry, contentPath, vertical = 'skillup') {
   const baseUrl = resolveCdnBase(entry, vertical);
   const url = `${baseUrl}/${entry.repo}@${entry.sha}/${contentPath}`;

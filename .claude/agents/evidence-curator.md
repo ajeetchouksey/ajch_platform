@@ -23,7 +23,6 @@ Collect, count, and summarise all evidence of public contribution and community 
 | Interview Q&A | Sum `roles[].questionCount` from `public/content/interviews/index.json` | High |
 | Study/Exam Content | Count exams in `public/content/skillup/catalog.json`; notes + MCQ files in `public/content/skillup/` | Medium |
 | AI Tools Published | Count tools in `public/content/tools/index.json` | Medium |
-| Community Articles | Count tracks in `public/content/pathways/catalog.json` where categories includes 'community' | Medium |
 | Hands-On Labs | Count entries in `content/hol-labs/index.json` → `totalCount` (resolve via `.claude/vertical-registry.json` → `hol-labs.localCheckoutWindows`, or CDN via `content-manifest.json`) | Medium |
 | Closed MSMVPAI Issues | `gh issue list --label MSMVPAI --state closed` | High |
 | Open Source Commits | Platform is public — count via GitHub API | Medium |
@@ -89,8 +88,7 @@ Map collected evidence to the official contribution types listed on the MVP site
       "62 technical blogs published across AI engineering, architecture, agentic AI, Azure AI",
       "45 AI use cases with architecture patterns across 4+ industry verticals",
       "6 certification exam tracks with 810 practice questions",
-      "9 AI tools published including 4 architecture tools (MCP Scaffold, RAG Visualizer, Context Viz, Schema Builder)",
-      "12 community-reach articles across 4 Discovery tracks (safety, ethics, applied, productivity)"
+      "9 AI tools published including 4 architecture tools (MCP Scaffold, RAG Visualizer, Context Viz, Schema Builder)"
     ]
   }
 }
