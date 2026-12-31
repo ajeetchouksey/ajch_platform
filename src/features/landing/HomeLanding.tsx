@@ -7,6 +7,7 @@ import { trackEvent } from '@/lib/analytics';
 import { loadExamRegistry } from '@/lib/content-loader';
 import { readSkillUpResume } from '@/lib/skillup-resume';
 import { FLOWS, LABS, SAMPLE_QUESTION } from './content';
+import { MostVisited } from './MostVisited';
 import { LandingFooter, LandingHeader } from './shell';
 
 const NEEDS: ChooserOption[] = [
@@ -76,6 +77,7 @@ export function HomeLanding() {
             </Tile>
           </Tiles>
         </Section>
+        <MostVisited />
         <Section title="Fair questions">
           <Faq items={[
             { q: 'Why share this?', a: 'These are working notes from building AI on Azure, shared so nobody has to start from a blank page. Corrections and additions make them better.' },
