@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@aaryaai/brand/ui/ui.css";
 @plugin "@tailwindcss/typography";
 
 /* ─── AaryaAI brand tokens (ajch_food_for_thoughts/brand/BRAND.md §5) ────────
@@ -17,6 +18,12 @@
   --color-brand-paper:       #F2F2F3;
   --color-brand-bg:          #0e1a2d;
   --color-brand-success:     #2fbf71;
+}
+
+/* The app layout scrolls inside itself; landing pages scroll the window. */
+html:has(.aa-page),
+html:has(.aa-page) body {
+  overflow: visible;
 }
 
 @layer base {
