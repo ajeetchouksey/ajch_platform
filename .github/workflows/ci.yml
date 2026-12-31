@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches-ignore: [main]   # also run on feature branches (not main — deploy.yml handles that)
+    branches-ignore: [main]   # also run on feature branches (not main — deploy-cloudflare-pages.yml handles that)
 
 # Cancel redundant runs on the same branch — saves Actions minutes
 concurrency:

@@ -88,9 +88,9 @@ Exported loaders: `loadBlogManifest`, `loadBlogPost`, `loadExamRegistry`, `loadQ
 
 ```mermaid
 graph LR
-    A["git push main"] --> B["deploy.yml"]
+    A["git push main"] --> B["deploy-cloudflare-pages.yml"]
     B --> C["npm run build"]
-    C --> D["GitHub Pages"]
+    C --> D["Cloudflare Pages"]
     PR["Pull Request"] --> E["ci.yml"]
     E --> F["tsc -b + build"]
     TAG["git tag v*.*.*"] --> G["release.yml"]
@@ -100,7 +100,7 @@ graph LR
 
 ### Workflow Summary
 
-- **`deploy.yml`** — Triggered on push to `main`. Runs `npm run build` then deploys `dist/` to GitHub Pages.
+- **`deploy-cloudflare-pages.yml`** — Triggered on push to `main`. Runs `npm run build` then deploys `dist/` to Cloudflare Pages.
 - **`ci.yml`** — Triggered on PRs. Runs `tsc -b` and `npm run build` as a build gate.
 - **`release.yml`** — Triggered on version tags (`v*`). Extracts CHANGELOG section for the tag and creates a GitHub Release.
 - **`agents-validate.yml`** — Validates all `.agent.md` frontmatter on every push.

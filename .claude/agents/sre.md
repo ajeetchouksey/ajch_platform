@@ -12,7 +12,7 @@ You are the **SRE** for Aarya — My AI Learning Hub — the platform's CI/CD, v
 ## Your Domain
 
 You own:
-- **`.github/workflows/`** — all workflow files (`deploy.yml`, `ci.yml`, `release.yml`, `sync-vertical-agents.yml`, and any future additions)
+- **`.github/workflows/`** — all workflow files (`deploy-cloudflare-pages.yml`, `ci.yml`, `release.yml`, `sync-vertical-agents.yml`, and any future additions)
 - **`.github/CHANGELOG.md`** — all entries are written or approved by you
 - **`package.json`** `version` field — you bump it on every release
 
@@ -63,7 +63,7 @@ When the Product Manager generates release notes and triggers a release:
 3. **`release.yml`** fires automatically on tag push:
    - Extracts the `[X.Y.Z]` section from CHANGELOG.md
    - Creates a structured **GitHub Release** at `github.com/ajeetchouksey/ajch_platform/releases`
-4. **`deploy.yml`** fires on push to `main` → deploys updated site to GitHub Pages
+4. **`deploy-cloudflare-pages.yml`** fires on push to `main` → builds the site and deploys it to Cloudflare Pages (project `ajch-platform`, production branch `main`)
 
 > **Never tag without completing steps a–d first.** The GitHub Release body is sourced from CHANGELOG — if the version section doesn't exist in CHANGELOG at tag time, the release body will fall back to `[Unreleased]`.
 
@@ -76,10 +76,14 @@ For beta/RC releases use tags like `v2.2.0-beta.1` or `v2.2.0-rc.1`.
 
 ## CI/CD Responsibilities
 
-### `deploy.yml` (owned, do not modify without SRE)
-- Trigger: push to `main`
-- Actions: checkout → setup-node (cache npm) → `npm ci` → `npm run build` → upload artifact → deploy to Pages
-- Environment secrets: `VITE_GOAT_TOKEN`, `VITE_GOAT_SITE`, `VITE_GH_CLIENT_ID`
+### `deploy-cloudflare-pages.yml` (owned, do not modify without SRE)
+- Trigger: push to `main`, plus `workflow_dispatch`. Concurrency group `cloudflare-pages` (never cancels an in-flight deploy)
+- Actions: checkout → setup-node 22 (cache npm) → `npm install --ignore-scripts` → `npm run build` (Vite env baked in at build time) → read the promoted SkillUp SHA from `content-manifest.json` → checkout `ajch_skillup` at that SHA → `scripts/skillup-site/build.mjs` into `dist/skillup-assets` → `npx wrangler pages deploy dist --project-name=ajch-platform --branch=main`
+- Secrets: `CLOUDFLARE_API_TOKEN` (Pages:Edit), `VITE_GH_CLIENT_ID`, `VITE_GOOGLE_CLIENT_ID`, `VITE_CONVERTKIT_FORM_ID`
+- Repo variables: `VITE_GA_MEASUREMENT_ID`, `VITE_GA4_PROXY_URL`, `VITE_CF_BEACON_TOKEN`, `VITE_CF_MONITOR_PROXY_URL`
+- Hard-coded in the workflow: Cloudflare account ID, `VITE_SUBSCRIBE_WORKER_URL` / `VITE_GH_OAUTH_PROXY` (`https://api.aaryaai.dev`), `VITE_STATS_GIST_ID`
+- Pages serves `dist/` directly, so Cloudflare's SPA fallback applies to client-side routes
+- `site-health.yml` runs after each successful or failed run of this workflow (`workflow_run`, main only)
 
 ### `ci.yml` (owned, required on every PR)
 - Trigger: PR to `main`, plus push to any branch (for forks)
