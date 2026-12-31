@@ -138,9 +138,9 @@ async function run() {
     for (let i = 0; i < ids.length; i += 8) await Promise.all(ids.slice(i, i + 8).map(async (id) => {
       const r = await get(`https://api.aaryaai.dev/api/comment?contentId=${encodeURIComponent(id)}&limit=100`, { headers: { Origin: SITE } });
       seen[r.status] = (seen[r.status] ?? 0) + 1;
-      if (r.status === 200) { const n = JSON.parse(r.body).comments.length; total += n; if (n) console.log(`comments ${id}: ${n}`); }
+      if (r.status === 200) { const n = JSON.parse(r.body).comments.length; total += n; if (n) console.error(`comments ${id}: ${n}`); }
     }));
-    console.log(`comment check: ${ids.length} pages, answers ${JSON.stringify(seen)}, total ${total}`);
+    console.error(`comment check: ${ids.length} pages, answers ${JSON.stringify(seen)}, total ${total}`);
   }
   // Approved content that isn't live
   const manifest = JSON.parse(readFileSync(new URL('../content-manifest.json', import.meta.url), 'utf-8'));
