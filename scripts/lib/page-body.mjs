@@ -31,14 +31,21 @@ const CSS = `#${STATIC_PAGE_ID}{position:fixed;inset:0;z-index:9999;overflow:aut
   + `#${STATIC_PAGE_ID} pre{overflow:auto;padding:1rem;background:#020617;border-radius:.5rem;font-size:.85rem}`
   + `#${STATIC_PAGE_ID} table{display:block;overflow:auto}#${STATIC_PAGE_ID} td,#${STATIC_PAGE_ID} th{padding:.35rem .7rem;border:1px solid #334155}`;
 
+// The blog has its own light and dark colours, so its text looks like the page that replaces it.
+const BLOG_CSS = `#${STATIC_PAGE_ID}{color-scheme:light dark;background:light-dark(#fff,#0c0f1c);color:light-dark(#11152f,#f2f4fb);font:18px/1.7 "Instrument Sans",system-ui,sans-serif}`
+  + `#${STATIC_PAGE_ID} h1{font-size:2.4rem;line-height:1.08;font-weight:600;letter-spacing:-.035em}`
+  + `#${STATIC_PAGE_ID} a{color:light-dark(#9f005f,#f7a4c6)}`
+  + `#${STATIC_PAGE_ID} pre{background:#11152f;color:#eef0f8;border-radius:18px}`
+  + `#${STATIC_PAGE_ID} td,#${STATIC_PAGE_ID} th{border-color:light-dark(#dde1eb,#2a3047)}`;
+
 /** Puts the page text next to the empty app root. Throws if the template changed, so a page can't silently ship empty. */
-export function addPageBody(html, body) {
+export function addPageBody(html, body, { blog = false } = {}) {
   if (!html.includes(ROOT)) throw new Error('addPageBody: no empty #root in dist/index.html');
   const markup = renderToStaticMarkup(h('div', { id: STATIC_PAGE_ID },
     h('nav', { 'aria-label': 'Sections' }, [['/', 'AaryaAI'], ['/blog', 'Articles'], ['/usecases', 'Use cases'], ['/hol-labs', 'Labs'], ['/skillup', 'Exams']]
       .map(([href, label]) => h('a', { key: href, href }, label))),
     h('main', null, body)));
-  return html.replace(ROOT, () => `${ROOT}\n    <style>${CSS}</style>\n    ${markup}`);
+  return html.replace(ROOT, () => `${ROOT}\n    <style>${CSS}${blog ? BLOG_CSS : ''}</style>\n    ${markup}`);
 }
 
 /** Markdown as the app shows it, minus raw HTML and diagrams (which need JavaScript to draw). */
@@ -63,6 +70,7 @@ export function articleBody(post, md, contentUrl) {
     h('h1', { key: 'h' }, post.title),
     h('p', { key: 'by' }, 'By ', post.author === AUTHOR.name ? h('a', { href: '/maintainer', rel: 'author' }, post.author) : post.author, ' · ', h('time', { dateTime: post.date }, post.date),
       post.updated && post.updated !== post.date ? [' · updated ', h('time', { key: 'u', dateTime: post.updated }, post.updated)] : null),
+    post.question && post.shortAnswer && section(post.question, para(post.shortAnswer)),
     h('article', { key: 'a' }, markdown(md.replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---\r?\n*/, ''), contentUrl)),
   ];
 }

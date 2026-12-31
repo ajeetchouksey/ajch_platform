@@ -7,10 +7,6 @@ const HomeV2 = lazy(() => import('@/features/home/pages/HomeV2'));
 // SkillUp runs inside the site layout; its experience is built by scripts/skillup-site.
 const SkillUpHost = lazy(() => import('@/features/skillup/SkillUpHost'));
 
-// ── Field Notes (Blog) ────────────────────────────────────────────────────────
-const Blog = lazy(()=> import('@/features/blog/pages/Blog'));
-const BlogPost = lazy(()=> import ('@/features/blog/pages/BlogPost'));
-
 // ── AI Tools ──────────────────────────────────────────────────────────────────
 const Tools =  lazy(()=> import('@/features/tools/pages/Tools'));
 const TokenCounter =  lazy(()=> import('@/features/tools/pages/TokenCounter'));
@@ -77,9 +73,7 @@ export default function AppRoutes() {
       <Route path="/exams/:examId/scenarios" element={<ExamSubRedirect sub="scenarios" />} />
       <Route path="/exams/:examId/progress" element={<ExamSubRedirect sub="progress" />} />
 
-      {/* Field Notes */}
-      <Route path="/blog" element={<Blog />} />
-      <Route path="/blog/:slug" element={<BlogPost />} />
+      {/* The blog (/blog) has its own frame, see src/App.tsx */}
 
       {/* AI Tools */}
       <Route path="/tools" element={<Tools />} />

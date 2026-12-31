@@ -21,6 +21,7 @@ import { fileURLToPath } from 'url';
 import { loadBlogIndex, loadBlogPostText, blogAssetUrl, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
 import { AUTHOR, SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
 import maintainer from '../src/data/maintainer.json' with { type: 'json' };
+import { articleText } from './lib/article-text.mjs';
 import { addPageBody, articleBody, authorBody, labBody, listBody, useCaseBody } from './lib/page-body.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -88,14 +89,14 @@ try {
 let count = 0;
 
 /** Adds the text to a page the static-routes loop below has written. */
-function fillPage(path, body) {
+function fillPage(path, body, look) {
   const file = join(distDir, shellFile(path.slice(1)));
-  writeFileSync(file, addPageBody(readFileSync(file, 'utf-8'), body), 'utf-8');
+  writeFileSync(file, addPageBody(readFileSync(file, 'utf-8'), body, look), 'utf-8');
 }
 
-function fillListPage(path, items) {
+function fillListPage(path, items, look) {
   const { title, description } = STATIC_ROUTES.find((r) => r.path === path);
-  fillPage(path, listBody(title, description, items));
+  fillPage(path, listBody(title, description, items), look);
 }
 
 // ── static routes ─────────────────────────────────────────────────────────────
@@ -120,13 +121,25 @@ const texts = new Map();
 for (let i = 0; i < posts.length; i += 10) {
   await Promise.all(posts.slice(i, i + 10).map(async (p) => texts.set(p.slug, await loadBlogPostText(p.slug))));
 }
-fillListPage('/blog', posts.map((p) => ({ href: `/blog/${p.slug}`, title: p.title, text: p.excerpt })));
+
+// The same split as the app (src/lib/articles.ts): recent articles on /blog, the rest on /blog/archive.
+const ARCHIVE_BEFORE = '2021-01-01';
+const postItem = (p) => ({ href: `/blog/${p.slug}`, title: p.title, text: p.shortAnswer ?? p.excerpt });
+const archive = posts.filter((p) => p.date < ARCHIVE_BEFORE);
+fillListPage('/blog', [
+  ...posts.filter((p) => p.date >= ARCHIVE_BEFORE).map(postItem),
+  ...(archive.length ? [{ href: '/blog/archive', title: 'Earlier articles', text: `${archive.length} earlier articles on Azure, DevOps and containers.` }] : []),
+], { blog: true });
+fillListPage('/blog/archive', archive.map(postItem), { blog: true });
+
+// Full text for the search box on /blog.
+writeFileSync(join(distDir, 'blog-search.json'), JSON.stringify(Object.fromEntries(posts.map((p) => [p.slug, articleText(texts.get(p.slug))]))), 'utf-8');
 
 for (const post of posts) {
   const url = `${SITE}/blog/${post.slug}`;
   const title = `${post.title} | Aarya`;
   const description = post.excerpt || `Read "${post.title}" on Aarya — My AI Learning Hub.`;
-  let html = addPageBody(renderShell(template, { url, title, description, type: 'article' }), articleBody(post, texts.get(post.slug), blogAssetUrl));
+  let html = addPageBody(renderShell(template, { url, title, description, type: 'article' }), articleBody(post, texts.get(post.slug), blogAssetUrl), { blog: true });
   html = injectJsonLd(html, articleJsonLd({
     url, title: post.title, description,
     datePublished: post.date,
