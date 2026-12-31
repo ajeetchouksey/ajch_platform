@@ -32,7 +32,7 @@
     ]
   },
   "dependencies": {
-    "@aaryaai/brand": "github:ajeetchouksey/ajch_brand#5be143d17ed695d7b99bfd1ba196ab29d8b7519d",
+    "@aaryaai/brand": "github:ajeetchouksey/ajch_brand#0e7f9da9629ad0460aa6cc4d196e196567b087b9",
     "@types/react-syntax-highlighter": "^15.5.13",
     "lucide-react": "^1.28.0",
     "mermaid": "^11.16.1",
