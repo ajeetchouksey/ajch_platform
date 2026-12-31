@@ -1,0 +1,26 @@
+{
+  "/": {
+    "title": "AaryaAI: get your AI agent past the demo",
+    "description": "Real agent designs, guided labs and practice exams for engineers building AI on Azure. Free to use."
+  },
+  "/start/articles": {
+    "title": "Articles on AI agents in production | AaryaAI",
+    "description": "Short articles on what breaks when AI agents meet real users, and what to change."
+  },
+  "/start/usecases": {
+    "title": "AI agent designs for real work | AaryaAI",
+    "description": "Complete agent designs for banking, insurance, legal and operations, with the steps a person has to approve."
+  },
+  "/start/labs": {
+    "title": "Guided AI labs with the price up front | AaryaAI",
+    "description": "Build an agent, a safety check or an approval gate in an evening. See the time and cost before you start."
+  },
+  "/start/exams": {
+    "title": "Practise for AI exams: Microsoft, GitHub and Claude | AaryaAI",
+    "description": "Practice questions for AB-731, AB-100, AI-901, GH-300 and the Claude exams, with the reason behind every answer."
+  },
+  "/start/foundry": {
+    "title": "Will your Foundry agent stop on 31 March 2027? | AaryaAI",
+    "description": "Microsoft retires classic Foundry agents on 31 March 2027 and prompt flow on 20 April. Check what your code uses."
+  }
+}

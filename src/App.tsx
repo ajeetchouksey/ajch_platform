@@ -2,6 +2,8 @@ import { Suspense, useEffect, useRef } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import AppRoutes from '@/app/router';
+import { renderLanding } from '@/features/landing/load';
+import { landingPath } from '@/features/landing/paths';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { trackPageView } from '@/lib/analytics';
 import { setCanonical } from '@/lib/canonical';
@@ -38,6 +40,21 @@ function AuthMerger() {
   return null;
 }
 
+/** Landing pages fill the window; every other address keeps the site layout. */
+function Site() {
+  const { pathname } = useLocation();
+  if (landingPath(pathname)) {
+    return <Suspense fallback={null}>{renderLanding()}</Suspense>;
+  }
+  return (
+    <Layout>
+      <Suspense fallback={<div className="flex items-center justify-center py-24 text-slate-400">Loading…</div>}>
+        <AppRoutes />
+      </Suspense>
+    </Layout>
+  );
+}
+
 export default function App() {
   return (
     <AuthProvider>
@@ -45,11 +62,7 @@ export default function App() {
         <GATracker />
         <CanonicalTracker />
         <AuthMerger />
-        <Layout>
-          <Suspense fallback={<div className="flex items-center justify-center py-24 text-slate-400">Loading…</div>}>
-            <AppRoutes />
-          </Suspense>
-        </Layout>
+        <Site />
       </BrowserRouter>
     </AuthProvider>
   );

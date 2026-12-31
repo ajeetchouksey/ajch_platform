@@ -3,6 +3,8 @@
  * the sitemap also gets a page with its own title, description and canonical URL.
  */
 
+import landing from '../../src/features/landing/meta.json' with { type: 'json' };
+
 export const SITE = 'https://aaryaai.dev';
 const DEFAULT_IMAGE = `${SITE}/og-preview.png`;
 
@@ -11,6 +13,8 @@ const DEFAULT_IMAGE = `${SITE}/og-preview.png`;
 // /exams, /mvp-progress, /analytics). `title: null` = keep index.html's own.
 export const STATIC_ROUTES = [
   { path: '/', changefreq: 'weekly', priority: '1.0', title: null },
+  // prerender-landing.mjs later replaces these pages with ones that also hold the page text.
+  ...Object.entries(landing).filter(([path]) => path !== '/').map(([path, { title, description }]) => ({ path, changefreq: 'monthly', priority: '0.8', title, description })),
   { path: '/skillup', changefreq: 'weekly', priority: '0.9', title: 'SkillUp — AI Certification Prep', description: 'Free practice questions, study notes and scenarios for Claude, GitHub and Microsoft AI certifications.' },
   { path: '/blog', changefreq: 'daily', priority: '0.9', title: 'Field Notes — AI & Platform Engineering', description: 'In-depth articles on Azure, DevOps, AI Architecture, and responsible AI for practitioners.' },
   { path: '/hol-labs', changefreq: 'weekly', priority: '0.8', title: 'HOL Labs — Hands-on Microsoft AI Labs', description: 'Guided, hands-on lab walkthroughs for the Microsoft AI stack. Build real skills, not just read about them.' },

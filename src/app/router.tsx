@@ -83,7 +83,9 @@ function ExamSubRedirect({ sub }: { sub: string }) {
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<HomeV2 />} />
+      {/* "/" and /start/* are landing pages, rendered outside the site layout (src/App.tsx) */}
+      <Route path="/home" element={<HomeV2 />} />
+      <Route path="/start/*" element={<Navigate to="/" replace />} />
       <Route path="/learn" element={<Navigate to="/discovery" replace />} />
 
       {/* Skill Up — primary routes */}
