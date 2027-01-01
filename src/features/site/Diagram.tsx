@@ -3,18 +3,20 @@ import mermaid from 'mermaid';
 
 let count = 0;
 
-/** Brand colours for diagrams, in the reader's light or dark setting. Same values as ui.css and verticals.css in @aaryaai/brand. */
-function withTheme(chart: string, dark: boolean): string {
+/** Diagram colours come from the page the diagram is on (ui.css and verticals.css in @aaryaai/brand), in the reader's light or dark setting. */
+function withTheme(chart: string, dark: boolean, at: Element): string {
+  const css = getComputedStyle(at);
+  const v = (name: string) => css.getPropertyValue(`--aa-${name}`).trim();
   const c = dark
-    ? { bg: '#161a2c', node: '#521d36', ink: '#f2f4fb', line: '#f7a4c6', soft: '#212740', label: '#161a2c' }
-    : { bg: '#f3f5fa', node: '#ffffff', ink: '#11152f', line: '#9f005f', soft: '#fee7f0', label: '#f3f5fa' };
+    ? { bg: '#161a2c', node: v('deep'), ink: '#f2f4fb', line: v('bright'), soft: '#212740' }
+    : { bg: '#f3f5fa', node: '#ffffff', ink: '#11152f', line: v('text'), soft: v('tint') };
   const init = {
     theme: 'base',
     themeVariables: {
       darkMode: dark, background: c.bg, fontFamily: 'Instrument Sans, system-ui, sans-serif', fontSize: '16px',
       primaryColor: c.node, primaryTextColor: c.ink, primaryBorderColor: c.line, lineColor: c.line, textColor: c.ink, titleColor: c.ink,
       secondaryColor: c.soft, secondaryTextColor: c.ink, tertiaryColor: c.soft, tertiaryTextColor: c.ink, tertiaryBorderColor: c.line,
-      clusterBkg: c.soft, clusterBorder: c.line, edgeLabelBackground: c.label, noteBkgColor: c.soft, noteTextColor: c.ink, noteBorderColor: c.line,
+      clusterBkg: c.soft, clusterBorder: c.line, edgeLabelBackground: c.bg, noteBkgColor: c.soft, noteTextColor: c.ink, noteBorderColor: c.line,
     },
     flowchart: { curve: 'basis', padding: 16 },
   };
@@ -33,7 +35,7 @@ function useDark() {
 }
 
 /** A diagram at a readable size: it scrolls sideways when it is wider than the text, and opens on its own page-sized view. */
-export default function ArticleDiagram({ chart }: { chart: string }) {
+export default function Diagram({ chart, caption }: { chart: string; caption?: string }) {
   const dark = useDark();
   const [drawn, setDrawn] = useState<{ svg: string; width: number } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -46,7 +48,7 @@ export default function ArticleDiagram({ chart }: { chart: string }) {
     // mermaid cleans the SVG it returns (securityLevel "strict" is its default).
     // Boxes are sized from the drawn text, so the typeface has to be there first.
     Promise.resolve(document.fonts?.load('16px "Instrument Sans"')).catch(() => {})
-      .then(() => (stale ? null : mermaid.render(`ab-diagram-${count++}`, withTheme(chart, dark), measure.current!)))
+      .then(() => (stale ? null : mermaid.render(`ab-diagram-${count++}`, withTheme(chart, dark, measure.current!), measure.current!)))
       .then((result) => {
         if (stale || !result) return;
         const { svg } = result;
@@ -70,6 +72,7 @@ export default function ArticleDiagram({ chart }: { chart: string }) {
             <form method="dialog"><button className="ab-quiet">Close</button></form>
             <div className="ab-dialog-view" style={{ '--w': `${Math.round(drawn.width * 1.3)}px` } as React.CSSProperties} dangerouslySetInnerHTML={{ __html: drawn.svg }} />
           </dialog>
+          {caption && <figcaption>{caption}</figcaption>}
         </>
       )}
     </figure>

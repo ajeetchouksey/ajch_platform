@@ -1,4 +1,5 @@
 import { Check, Feature, Quiz, Rows, type LandingContent } from '@aaryaai/brand/ui';
+import { RETIRES } from '@/features/hol-labs/hol-labs-constants';
 import type { LandingPath } from './paths';
 
 // Steps of each design; true marks a step a person approves (from ajch_ai_usecases).
@@ -12,9 +13,9 @@ export const FLOWS = {
 
 export const LABS = [
   { href: '/hol-labs/build-the-ai-council-governance-gate', title: 'Build the approval gate for an AI pilot', time: '1 h 25 min', price: 'No Azure cost' },
-  { href: '/hol-labs/build-first-agent-foundry-agent-service', title: 'Build your first agent in Foundry', time: '1 h 5 min', price: 'Under $0.50 in Azure', note: 'Uses threads and runs, which Microsoft retires on 31 March 2027.' },
-  { href: '/hol-labs/wire-content-safety-foundry-endpoint', title: 'Add Content Safety to an endpoint', time: '50 min', price: 'A few cents', note: 'Uses prompt flow, which Microsoft retires on 20 April 2027.' },
-  { href: '/hol-labs/deploy-first-prompt-flow-azure-ai-foundry', title: 'Deploy your first prompt flow', time: '40 min', price: 'A few cents', note: 'Prompt flow retires on 20 April 2027.' },
+  { href: '/hol-labs/build-first-agent-foundry-agent-service', title: 'Build your first agent in Foundry', time: '1 h 5 min', price: 'Under $0.50 in Azure', note: RETIRES['build-first-agent-foundry-agent-service'].note },
+  { href: '/hol-labs/wire-content-safety-foundry-endpoint', title: 'Add Content Safety to an endpoint', time: '50 min', price: 'A few cents', note: RETIRES['wire-content-safety-foundry-endpoint'].note },
+  { href: '/hol-labs/deploy-first-prompt-flow-azure-ai-foundry', title: 'Deploy your first prompt flow', time: '40 min', price: 'A few cents', note: RETIRES['deploy-first-prompt-flow-azure-ai-foundry'].note },
 ];
 
 // ab731-d3-004 in ajch_skillup, shortened.
@@ -31,8 +32,8 @@ export const SAMPLE_QUESTION = {
   why: 'An AI Council brings everyone who can block the rollout into one plan. A data committee alone misses change management and return, and waiting for every concern to go away delays the value.',
 };
 
-const MIGRATE = 'https://learn.microsoft.com/azure/foundry/agents/how-to/migrate';
-const FLOW_MIGRATE = 'https://learn.microsoft.com/azure/foundry-classic/how-to/prompt-flow-migration-overview';
+const MIGRATE = RETIRES['build-first-agent-foundry-agent-service'].guide;
+const FLOW_MIGRATE = RETIRES['deploy-first-prompt-flow-azure-ai-foundry'].guide;
 
 export const PAGES: Record<Exclude<LandingPath, '/'>, LandingContent & { section: string }> = {
   '/start/articles': {

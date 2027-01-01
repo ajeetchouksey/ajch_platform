@@ -5,9 +5,8 @@ import { articleDate, isArchived, markAsRead, minutes, nextStep, type NextStep }
 import { trackEvent } from '@/lib/analytics';
 import { loadBlogPost, loadPlatformStats } from '@/lib/content-loader';
 import { resolveContentUrl } from '@/lib/content-manifest';
-import { sharePost } from '@/lib/share';
-import { useHelpful } from '@/lib/useHelpful';
 import { useMeta } from '@/lib/useMeta';
+import { AfterReading } from '@/features/site/AfterReading';
 import type { BlogManifest, BlogPostMeta } from '@/types/content';
 import { ArticleBody } from '../ArticleBody';
 import { BlogMessage, BlogShell } from '../BlogShell';
@@ -69,31 +68,6 @@ function useReading(slug: string, headings: Heading[], ready: boolean) {
   return { article, bar, active };
 }
 
-function AfterReading({ post }: { post: BlogPostMeta }) {
-  const { vote, cast } = useHelpful(`blog-${post.slug}`);
-  const [shared, setShared] = useState(false);
-  const share = async () => {
-    if ((await sharePost({ title: post.title, url: window.location.origin + window.location.pathname })) === 'copied') {
-      setShared(true);
-      setTimeout(() => setShared(false), 2200);
-    }
-  };
-  const discuss = `https://github.com/ajeetchouksey/ajch_platform/discussions/new?category=field-notes&title=${encodeURIComponent(`blog/${post.slug}`)}`;
-  return (
-    <div className="ab-after">
-      <div role="group" aria-label="Did this help?">
-        <b aria-live="polite">{vote === 'up' ? 'Glad it helped.' : vote === 'down' ? 'Thanks. Tell us what’s missing.' : 'Did this help?'}</b>
-        <button type="button" className="ab-quiet" aria-pressed={vote === 'up'} onClick={() => cast('up')}>Yes</button>
-        <button type="button" className="ab-quiet" aria-pressed={vote === 'down'} onClick={() => cast('down')}>Not really</button>
-      </div>
-      <div>
-        <button type="button" className="ab-quiet" onClick={share}><span aria-live="polite">{shared ? 'Link copied' : 'Share'}</span></button>
-        <a className="ab-quiet" href={discuss}>Discuss on GitHub</a>
-      </div>
-    </div>
-  );
-}
-
 function Next({ next }: { next: NextStep }) {
   const [vertical, art, action] = next.href.startsWith('/usecases/') ? ['usecases', 'use-cases', 'See the design']
     : next.href.startsWith('/hol-labs/') ? ['labs', 'labs', 'Open the lab'] : ['articles', next.href.replace('/blog/', ''), 'Read it next'];
@@ -148,7 +122,7 @@ function Article({ post, text, manifest }: { post: BlogPostMeta; text: string; m
           {post.question && post.shortAnswer && <section className="ab-answer" aria-label="Short answer"><h2>{post.question}</h2><p>{post.shortAnswer}</p></section>}
           {headings.length > 1 && <details className="ab-toc-small"><summary>In this article</summary><Contents headings={headings} /></details>}
           <div className="ab-text" ref={article}><ArticleBody text={text} /></div>
-          <AfterReading post={post} key={post.slug} />
+          <AfterReading key={post.slug} voteId={`blog-${post.slug}`} title={post.title} path={`blog/${post.slug}`} category="field-notes" />
         </div>
       </div>
       <div className="aa-wrap ab-end">

@@ -129,8 +129,8 @@ const archive = posts.filter((p) => p.date < ARCHIVE_BEFORE);
 fillListPage('/blog', [
   ...posts.filter((p) => p.date >= ARCHIVE_BEFORE).map(postItem),
   ...(archive.length ? [{ href: '/blog/archive', title: 'Earlier articles', text: `${archive.length} earlier articles on Azure, DevOps and containers.` }] : []),
-], { blog: true });
-fillListPage('/blog/archive', archive.map(postItem), { blog: true });
+], { look: 'articles' });
+fillListPage('/blog/archive', archive.map(postItem), { look: 'articles' });
 
 // Full text for the search box on /blog.
 writeFileSync(join(distDir, 'blog-search.json'), JSON.stringify(Object.fromEntries(posts.map((p) => [p.slug, articleText(texts.get(p.slug))]))), 'utf-8');
@@ -139,7 +139,7 @@ for (const post of posts) {
   const url = `${SITE}/blog/${post.slug}`;
   const title = `${post.title} | ${BRAND.name}`;
   const description = post.excerpt || `Read "${post.title}" on ${BRAND.name}.`;
-  let html = addPageBody(renderShell(template, { url, title, description, type: 'article' }), articleBody(post, texts.get(post.slug), blogAssetUrl), { blog: true });
+  let html = addPageBody(renderShell(template, { url, title, description, type: 'article' }), articleBody(post, texts.get(post.slug), blogAssetUrl), { look: 'articles' });
   html = injectJsonLd(html, articleJsonLd({
     url, title: post.title, description,
     datePublished: post.date,
@@ -187,10 +187,10 @@ if (usecasesIntel) {
       description: problem || `Enterprise AI agent use case: ${useCase.title} on ${BRAND.name}.`,
       type:        'article',
     });
-    writeShell(`usecases/${useCase.id}`, problem ? addPageBody(html, useCaseBody(full)) : html);
+    writeShell(`usecases/${useCase.id}`, problem ? addPageBody(html, useCaseBody(full), { look: 'site' }) : html);
     count++;
   }
-  fillListPage('/usecases', items);
+  fillListPage('/usecases', items, { look: 'site' });
 
   // Not written yet: reachable, but kept out of search until there is something to read.
   for (const useCase of unwritten) {
@@ -213,12 +213,12 @@ for (const summary of holLabsIndex?.labs ?? []) {
   const lab = await loadHolLabFile(summary.id);
   const description = lab?.problemStatement || summary.tagline;
   const html = renderShell(template, { url, title: `${summary.title} | ${BRAND.name}`, description, type: 'article' });
-  writeShell(`hol-labs/${summary.id}`, injectJsonLd(lab ? addPageBody(html, labBody(lab)) : html, learningResourceJsonLd({
+  writeShell(`hol-labs/${summary.id}`, injectJsonLd(lab ? addPageBody(html, labBody(lab), { look: 'site' }) : html, learningResourceJsonLd({
     url, title: summary.title, description, level: summary.difficulty,
   })));
   count++;
 }
 
-fillListPage('/hol-labs', (holLabsIndex?.labs ?? []).map((l) => ({ href: `/hol-labs/${l.id}`, title: l.title, text: l.tagline })));
+fillListPage('/hol-labs', (holLabsIndex?.labs ?? []).map((l) => ({ href: `/hol-labs/${l.id}`, title: l.title, text: l.tagline })), { look: 'site' });
 
 console.log(`✓ generate-og-shells: wrote ${count} OG shell files into dist/`);

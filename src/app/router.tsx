@@ -3,10 +3,6 @@ import { lazy } from 'react';
 // ── Home ──────────────────────────────────────────────────────────────────────
 const HomeV2 = lazy(() => import('@/features/home/pages/HomeV2'));
 
-// ── Skill Up (Exams) ──────────────────────────────────────────────────────────
-// SkillUp runs inside the site layout; its experience is built by scripts/skillup-site.
-const SkillUpHost = lazy(() => import('@/features/skillup/SkillUpHost'));
-
 // ── AI Tools ──────────────────────────────────────────────────────────────────
 const Tools =  lazy(()=> import('@/features/tools/pages/Tools'));
 const TokenCounter =  lazy(()=> import('@/features/tools/pages/TokenCounter'));
@@ -21,14 +17,6 @@ const PromptLibrary = lazy(() => import('@/features/tools/pages/PromptLibrary'))
 
 // ── Role Prep ────────────────────────────────────────────────────────────
 const RolePrepRedirect = lazy(() => import('@/features/roleprep/pages/RolePrepRedirect'));
-
-// ── AI Use Cases ──────────────────────────────────────────────────────────────
-const UseCasesCatalog = lazy(() => import('@/features/usecases/pages/UseCasesCatalog'));
-const UseCaseDetail = lazy(() => import('@/features/usecases/pages/UseCaseDetail'));
-
-// ── HOL Labs ──────────────────────────────────────────────────────────────────
-const HolLabsCatalog = lazy(() => import('@/features/hol-labs/pages/HolLabsCatalog'));
-const HolLabDetail = lazy(() => import('@/features/hol-labs/pages/HolLabDetail'));
 
 // ── Docs ──────────────────────────────────────────────────────────────────────
 const Docs = lazy(() => import('@/features/docs/pages/Docs'));
@@ -62,9 +50,6 @@ export default function AppRoutes() {
       <Route path="/home" element={<HomeV2 />} />
       <Route path="/start/*" element={<Navigate to="/" replace />} />
 
-      {/* Skill Up — primary routes */}
-      <Route path="/skillup/*" element={<SkillUpHost />} />
-
       {/* /exams → /skillup backward-compat redirects */}
       <Route path="/exams" element={<Navigate to="/skillup" replace />} />
       <Route path="/exams/:examId" element={<ExamIdRedirect />} />
@@ -73,7 +58,7 @@ export default function AppRoutes() {
       <Route path="/exams/:examId/scenarios" element={<ExamSubRedirect sub="scenarios" />} />
       <Route path="/exams/:examId/progress" element={<ExamSubRedirect sub="progress" />} />
 
-      {/* The blog (/blog) has its own frame, see src/App.tsx */}
+      {/* Articles, use cases, labs and exams have their own frame, see src/App.tsx */}
 
       {/* AI Tools */}
       <Route path="/tools" element={<Tools />} />
@@ -89,14 +74,6 @@ export default function AppRoutes() {
 
       {/* Role Prep */}
       <Route path="/roleprep/*" element={<RolePrepRedirect />} />
-
-      {/* AI Use Cases */}
-      <Route path="/usecases" element={<UseCasesCatalog />} />
-      <Route path="/usecases/:id" element={<UseCaseDetail />} />
-
-      {/* HOL Labs */}
-      <Route path="/hol-labs" element={<HolLabsCatalog />} />
-      <Route path="/hol-labs/:id" element={<HolLabDetail />} />
 
       {/* Docs */}
       <Route path="/docs" element={<Docs />} />

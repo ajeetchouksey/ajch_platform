@@ -10,10 +10,15 @@ import { setCanonical } from '@/lib/canonical';
 import { mergeAnonymousProgress } from '@/lib/storage';
 import { useProgressSync } from '@/lib/useProgressSync';
 
-// The blog has its own full-window frame, like the landing pages (src/features/blog/BlogShell.tsx).
+// These pages have their own full-window frame, like the landing pages (src/features/site/SiteShell.tsx).
 const Blog = lazy(() => import('@/features/blog/pages/Blog'));
 const BlogArchive = lazy(() => import('@/features/blog/pages/BlogArchive'));
 const BlogPost = lazy(() => import('@/features/blog/pages/BlogPost'));
+const HolLabsCatalog = lazy(() => import('@/features/hol-labs/pages/HolLabsCatalog'));
+const HolLabDetail = lazy(() => import('@/features/hol-labs/pages/HolLabDetail'));
+const UseCasesCatalog = lazy(() => import('@/features/usecases/pages/UseCasesCatalog'));
+const UseCaseDetail = lazy(() => import('@/features/usecases/pages/UseCaseDetail'));
+const SkillUpHost = lazy(() => import('@/features/skillup/SkillUpHost'));
 
 function GATracker() {
   const location = useLocation();
@@ -45,19 +50,26 @@ function AuthMerger() {
   return null;
 }
 
-/** Landing pages and the blog fill the window; every other address keeps the site layout. */
+const CONTENT_PAGE = /^\/(?:(?:blog|skillup)(?:\/.*)?|(?:hol-labs|usecases)(?:\/[^/]*)?)\/?$/;
+
+/** Landing pages and content pages fill the window; every other address keeps the old site layout. */
 function Site() {
   const { pathname } = useLocation();
   if (landingPath(pathname)) {
     return <Suspense fallback={null}>{renderLanding()}</Suspense>;
   }
-  if (/^\/blog(\/|$)/.test(pathname)) {
+  if (CONTENT_PAGE.test(pathname)) {
     return (
       <Suspense fallback={null}>
         <Routes>
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/archive" element={<BlogArchive />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/hol-labs" element={<HolLabsCatalog />} />
+          <Route path="/hol-labs/:id" element={<HolLabDetail />} />
+          <Route path="/usecases" element={<UseCasesCatalog />} />
+          <Route path="/usecases/:id" element={<UseCaseDetail />} />
+          <Route path="/skillup/*" element={<SkillUpHost />} />
         </Routes>
       </Suspense>
     );
