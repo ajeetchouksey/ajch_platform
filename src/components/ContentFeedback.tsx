@@ -1,19 +1,5 @@
 import { ThumbsUp, ThumbsDown, MessageCircle } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { emitContentHelpful } from '@/lib/engagement-events';
-
-const WORKER_URL = (import.meta.env.VITE_SUBSCRIBE_WORKER_URL as string | undefined) ?? '';
-
-// module-level cache — all ContentFeedback instances share one fetch per page load
-let _signalCachePromise: Promise<Record<string, number>> | null = null;
-function getSignalCounts(): Promise<Record<string, number>> {
-  if (!WORKER_URL) return Promise.resolve({});
-  _signalCachePromise ??= fetch(`${WORKER_URL}/api/signal/total`)
-    .then(r => r.json() as Promise<{ byContent: Record<string, number> }>)
-    .then(d => d.byContent ?? {})
-    .catch(() => ({}));
-  return _signalCachePromise;
-}
+import { useHelpful } from '@/lib/useHelpful';
 
 interface ContentFeedbackProps {
   contentId: string;
@@ -21,42 +7,8 @@ interface ContentFeedbackProps {
   compact?: boolean;
 }
 
-type Vote = 'up' | 'down' | null;
-
-function storageKey(id: string) {
-  return `aarya_fb_${id}`;
-}
-
 export function ContentFeedback({ contentId, compact = false }: ContentFeedbackProps) {
-  const [vote, setVote] = useState<Vote>(
-    () => (localStorage.getItem(storageKey(contentId)) as Vote) ?? null
-  );
-  const [signalCount, setSignalCount] = useState(0);
-  useEffect(() => {
-    getSignalCounts().then(counts => setSignalCount(counts[contentId] ?? 0)).catch(() => {});
-  }, [contentId]);
-
-  const postSignal = (id: string) =>
-    WORKER_URL
-      ? fetch(`${WORKER_URL}/api/signal`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contentId: id }),
-        }).catch(() => {})
-      : Promise.resolve();
-
-  const cast = (v: 'up' | 'down') => {
-    if (vote === v) return;
-    setVote(v);
-    localStorage.setItem(storageKey(contentId), v);
-    if (v === 'up') {
-      localStorage.setItem(`aarya_star_${contentId}`, '1');
-      void postSignal(contentId); // anonymous signal to Worker (all users)
-      emitContentHelpful(contentId); // notify GrowthPrompt — no silent external side effects
-    } else {
-      localStorage.removeItem(`aarya_star_${contentId}`);
-    }
-  };
+  const { vote, count: signalCount, cast } = useHelpful(contentId);
 
   if (compact) {
     return (

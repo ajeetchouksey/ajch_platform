@@ -1,5 +1,5 @@
-import { Suspense, useEffect, useRef } from 'react';
-import { BrowserRouter, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import AppRoutes from '@/app/router';
 import { renderLanding } from '@/features/landing/load';
@@ -9,6 +9,11 @@ import { trackPageView } from '@/lib/analytics';
 import { setCanonical } from '@/lib/canonical';
 import { mergeAnonymousProgress } from '@/lib/storage';
 import { useProgressSync } from '@/lib/useProgressSync';
+
+// The blog has its own full-window frame, like the landing pages (src/features/blog/BlogShell.tsx).
+const Blog = lazy(() => import('@/features/blog/pages/Blog'));
+const BlogArchive = lazy(() => import('@/features/blog/pages/BlogArchive'));
+const BlogPost = lazy(() => import('@/features/blog/pages/BlogPost'));
 
 function GATracker() {
   const location = useLocation();
@@ -40,11 +45,22 @@ function AuthMerger() {
   return null;
 }
 
-/** Landing pages fill the window; every other address keeps the site layout. */
+/** Landing pages and the blog fill the window; every other address keeps the site layout. */
 function Site() {
   const { pathname } = useLocation();
   if (landingPath(pathname)) {
     return <Suspense fallback={null}>{renderLanding()}</Suspense>;
+  }
+  if (/^\/blog(\/|$)/.test(pathname)) {
+    return (
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/archive" element={<BlogArchive />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+        </Routes>
+      </Suspense>
+    );
   }
   return (
     <Layout>

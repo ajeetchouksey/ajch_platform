@@ -28,7 +28,8 @@ export const STATIC_ROUTES = [
   // prerender-landing.mjs later replaces these pages with ones that also hold the page text.
   ...Object.entries(landing).filter(([path]) => path !== '/').map(([path, { title, description }]) => ({ path, changefreq: 'monthly', priority: '0.8', title, description })),
   { path: '/skillup', changefreq: 'weekly', priority: '0.9', title: 'SkillUp — AI Certification Prep', description: 'Free practice questions, study notes and scenarios for Claude, GitHub and Microsoft AI certifications.' },
-  { path: '/blog', changefreq: 'daily', priority: '0.9', title: 'Field Notes — AI & Platform Engineering', description: 'In-depth articles on Azure, DevOps, AI Architecture, and responsible AI for practitioners.' },
+  { path: '/blog', changefreq: 'daily', priority: '0.9', title: 'Articles on building AI agents', description: 'Each article answers one question about building AI agents on Azure and beyond, with the short answer first.' },
+  { path: '/blog/archive', changefreq: 'yearly', priority: '0.4', title: 'Earlier articles, 2016 to 2020', description: 'Earlier articles on Azure, DevOps, infrastructure as code and containers, kept at their original addresses.' },
   { path: '/hol-labs', changefreq: 'weekly', priority: '0.8', title: 'HOL Labs — Hands-on Microsoft AI Labs', description: 'Guided, hands-on lab walkthroughs for the Microsoft AI stack. Build real skills, not just read about them.' },
   { path: '/usecases', changefreq: 'weekly', priority: '0.8', title: 'Enterprise AI Use Cases', description: 'Worked enterprise AI agent use cases: the problem, the architecture, the workflow and where it fails. Filter by industry or agentic pattern.' },
   { path: '/tools', changefreq: 'monthly', priority: '0.7', title: 'AI Developer Tools', description: 'Free browser-based tools for AI engineers: token counter, context visualizer, prompt tester, MCP scaffold builder, and more.' },

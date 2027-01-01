@@ -272,9 +272,19 @@ export interface BlogPostMeta {
   draft: boolean;
   /** Relative path to cover image, e.g. /images/blog/post.jpg — used for OG image */
   image?: string;
+  /** Id of a topic in BlogManifest.topics. */
+  topic?: string;
+  /** The question the article answers, and its answer in two or three sentences. Shown before the text. */
+  question?: string;
+  shortAnswer?: string;
+  /** Hand-picked next thing to open. `title` is only needed when it isn't an article. */
+  next?: { href: string; title?: string; why?: string };
 }
 
+export interface BlogTopic { id: string; title: string; intro: string }
+
 export interface BlogManifest {
+  topics?: BlogTopic[];
   posts: BlogPostMeta[];
 }
 
@@ -327,4 +337,4 @@ export interface PrepLoop {
   /** Loop 2: critique returned by the secondary AI model. */
   aiValidation?: string;
   completed: boolean;
-}
+}
