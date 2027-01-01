@@ -18,6 +18,7 @@
  *   <meta property="twitter:description">
  */
 import { useEffect, useRef } from 'react';
+import brand from '@/data/brand.json';
 import { canonicalFor } from './canonical';
 
 export interface MetaOptions {
@@ -30,7 +31,7 @@ export interface MetaOptions {
   noindex?: boolean;
 }
 
-const SITE_NAME = 'Aarya — My AI Learning Hub';
+const SITE_NAME = brand.name;
 const DEFAULT_OG_IMAGE = 'https://aaryaai.dev/og-preview.png';
 
 /** Upsert a <meta> tag in <head>. Returns the element so callers can restore it. */

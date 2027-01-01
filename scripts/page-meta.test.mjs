@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderShell, shellFile, splitUseCases, STATIC_ROUTES } from './lib/page-meta.mjs';
+import { BRAND, renderShell, shellFile, splitUseCases, STATIC_ROUTES } from './lib/page-meta.mjs';
 
 const template = readFileSync(new URL('../index.html', import.meta.url), 'utf-8');
 const page = { url: 'https://aaryaai.dev/hol-labs', title: 'Labs & "more" $&', description: 'Save $1' };
@@ -38,4 +38,13 @@ test('use cases are split by whether a case file exists', () => {
 test('a page path from content cannot escape the output folder', () => {
   assert.equal(shellFile('hol-labs/my-lab'), 'hol-labs/my-lab.html');
   for (const bad of ['blog/../../x', '../x', '/etc/x', 'blog/', 'blog/a.b', 'a\\b', '']) assert.throws(() => shellFile(bad), /unsafe/);
+});
+
+test('the site has one name, and index.html uses it', () => {
+  const site = JSON.parse(template.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  for (const node of site['@graph']) assert.equal(node.name, BRAND.name);
+  assert.ok(template.includes(`<meta property="og:site_name"   content="${BRAND.name}" />`));
+  const text = template + JSON.stringify(STATIC_ROUTES);
+  assert.doesNotMatch(text, /Learning Hub|\bAarya\b/);
+  assert.doesNotMatch(text, /\bfree\b/i, 'we do not sell the site as free');
 });

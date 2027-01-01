@@ -180,7 +180,7 @@ const journeySteps = [
 export default function HomeV2() {
   useMeta({
     title: 'AI Learning Hub for Engineers',
-    description: 'Practice exams, study notes, and AI tools for Claude, GitHub, and Azure certifications. Build real AI skills on Aarya — My AI Learning Hub.',
+    description: 'Practice exams, study notes, and AI tools for Claude, GitHub, and Azure certifications. Build real AI skills on AaryaAI.',
     noindex: true, // the landing page at / is the one search engines should show
   });
   const [mounted, setMounted] = useState(false);
@@ -408,7 +408,7 @@ export default function HomeV2() {
               </Link>
             </div>
 
-            {/* Stat bar — LIVE badge leads, then content depth, "free" as the closer */}
+            {/* Stat bar — LIVE badge leads, then content depth */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-8 px-4 py-2.5 rounded-xl w-fit"
               style={{ background: 'rgba(15,23,42,0.6)', border: '1px solid rgba(139,92,246,0.18)' }}>
               <span className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.15em] shrink-0" style={{ color: '#a78bfa' }}>
@@ -420,7 +420,6 @@ export default function HomeV2() {
                 [pStats?.platform.blog_posts || 60, '+ Notes'],
                 [31, ' Blueprints'],
                 [pStats?.platform.tools || 9, ' Tools'],
-                ['100%', ' Free'],
               ] as const).map(([value, label], i, arr) => (
                 <span key={label} className="flex items-center gap-3">
                   <span className="text-[12px] text-slate-400"><span className="text-white font-bold">{value}</span>{label}</span>
@@ -579,7 +578,7 @@ export default function HomeV2() {
         <div className="mb-8">
           <p className="text-[10px] font-black uppercase tracking-[0.2em] mb-1.5" style={{ color: '#94a3b8' }}>Learning Path</p>
           <h2 className="text-2xl font-black text-white">Your AI Engineering Journey</h2>
-          <p className="text-sm text-slate-500 mt-1">From fundamentals to enterprise architecture — structured, hands-on, free.</p>
+          <p className="text-sm text-slate-500 mt-1">From fundamentals to enterprise architecture — structured and hands-on.</p>
         </div>
 
         {/* ── DESKTOP: horizontal gradient track ─────────────────────────── */}
@@ -680,7 +679,7 @@ export default function HomeV2() {
         </div>
 
         {/* Footer note */}
-        <p className="mt-7 text-xs text-slate-600">All content is free · No account required to start</p>
+        <p className="mt-7 text-xs text-slate-600">No account needed</p>
       </section>
 
       {/*━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -986,7 +985,7 @@ export default function HomeV2() {
 
             <p className="text-slate-400 text-base max-w-lg mx-auto mb-8 leading-relaxed">
               The gap between AI-curious and production-ready is a structured path.
-              This is that path — free, forever, open source.
+              This is that path, shared in the open.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4">

@@ -28,9 +28,9 @@ export const COST_TIER_VARIANT: Record<HolLabCostEstimate['tier'], BadgeVariant>
 };
 
 export const COST_TIER_LABEL: Record<HolLabCostEstimate['tier'], string> = {
-  free: 'Free',
-  'low-cost': 'Low-cost',
-  paid: 'Paid',
+  free: 'Little or no Azure cost',
+  'low-cost': 'Low Azure cost',
+  paid: 'Azure cost',
 };
 
 export const RELATION_LABEL: Record<'prerequisite' | 'next' | 'alternative', string> = {

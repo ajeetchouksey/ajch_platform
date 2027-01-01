@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { GitPullRequest, ExternalLink, Info, ChevronRight, GraduationCap, Newspaper, Wrench, Lock, BookMarked, CheckCircle2 } from 'lucide-react';
-import { useAuth } from '@/lib/auth';
-import { LoginWidget } from '@/components/LoginWidget';
+import { GitPullRequest, ExternalLink, Info, ChevronRight, GraduationCap, Newspaper, Wrench, BookMarked, CheckCircle2 } from 'lucide-react';
 
 // ── Static exam + domain whitelist ────────────────────────────────────────
 // Hardcoded — never derived from URL params or user input (AppSec constraint)
@@ -84,7 +82,7 @@ const EMPTY: FormState = {
 // ── Helpers ────────────────────────────────────────────────────────────────
 const ANSWER_LABELS = ['A', 'B', 'C', 'D'];
 
-function buildIssueBody(f: FormState, author: string): string {
+function buildIssueBody(f: FormState): string {
   const exam = EXAM_DOMAINS[f.examId];
   const domainObj = exam?.domains.find((d) => String(d.id) === f.domainId);
   const optionLines = [f.optionA, f.optionB, f.optionC, f.optionD]
@@ -114,7 +112,6 @@ function buildIssueBody(f: FormState, author: string): string {
     '',
     `| Field | Value |`,
     `|---|---|`,
-    `| **Submitted by** | @${author} |`,
     `| **Exam** | ${exam?.label ?? f.examId} |`,
     `| **Domain** | ${domainObj?.label ?? f.domainId} |`,
     `| **Difficulty** | ${f.difficulty} |`,
@@ -145,10 +142,10 @@ function buildIssueBody(f: FormState, author: string): string {
   ].join('\n');
 }
 
-function openDraftPR(f: FormState, author: string) {
+function openDraftPR(f: FormState) {
   const exam = EXAM_DOMAINS[f.examId];
   const title = `[Question] ${exam?.label} D${f.domainId} — ${f.text.slice(0, 60)}${f.text.length > 60 ? '…' : ''}`;
-  const body = buildIssueBody(f, author);
+  const body = buildIssueBody(f);
   const params = new URLSearchParams({
     title,
     body,
@@ -184,7 +181,7 @@ interface BlogRequest {
 }
 const EMPTY_BR: BlogRequest = { title: '', category: BLOG_CATEGORIES[0], summary: '', audience: '', whyNow: '', references: '' };
 
-function BlogTab({ authorName }: { authorName: string }) {
+function BlogTab() {
   const [f, setF] = useState<BlogRequest>(EMPTY_BR);
   const [submitted, setSubmitted] = useState(false);
   const set = (k: keyof BlogRequest, v: string) => setF(p => ({ ...p, [k]: v }));
@@ -199,7 +196,6 @@ function BlogTab({ authorName }: { authorName: string }) {
     const body = [
       '## Blog Post Request', '',
       '| Field | Value |', '|---|---|',
-      `| **Submitted by** | @${authorName} |`,
       `| **Proposed Title** | ${f.title} |`,
       `| **Category** | ${f.category} |`,
       '', '### Summary', '', f.summary,
@@ -353,7 +349,7 @@ const CERT_BODIES = ['Anthropic', 'GitHub', 'OpenAI', 'Microsoft', 'Google', 'AW
 interface CourseForm { name: string; certBody: string; examUrl: string; rationale: string; domains: string; references: string; }
 const EMPTY_C: CourseForm = { name: '', certBody: CERT_BODIES[0], examUrl: '', rationale: '', domains: '', references: '' };
 
-function CourseTab({ authorName }: { authorName: string }) {
+function CourseTab() {
   const [f, setF] = useState<CourseForm>(EMPTY_C);
   const set = (k: keyof CourseForm, v: string) => setF(p => ({ ...p, [k]: v }));
   const canSubmit = f.name.trim().length >= 5 && f.examUrl.trim().startsWith('https://') && f.rationale.trim().length >= 50;
@@ -362,7 +358,6 @@ function CourseTab({ authorName }: { authorName: string }) {
     const body = [
       '## New Course / Exam Proposal', '',
       `| Field | Value |`, `|---|---|`,
-      `| **Proposed by** | @${authorName} |`,
       `| **Exam Name** | ${f.name} |`,
       `| **Certification Body** | ${f.certBody} |`,
       `| **Official URL** | ${f.examUrl} |`, '',
@@ -425,41 +420,8 @@ const TABS: { id: TabId; label: string; icon: typeof GraduationCap; color: strin
 export default function Contribute() {
   const [tab, setTab] = useState<TabId>('question');
   const [mounted, setMounted] = useState(false);
-  const { user, isLoading } = useAuth();
   useEffect(() => { requestAnimationFrame(() => setMounted(true)); }, []);
   const activeTab = TABS.find(t => t.id === tab)!;
-  const authorName = user ? (user.name ?? user.login) : '';
-
-  if (isLoading) {
-    return (
-      <div className="max-w-2xl mx-auto flex items-center justify-center h-48">
-        <div className="w-8 h-8 rounded-full border-2 border-violet-500 border-t-transparent animate-spin" />
-      </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <div className="max-w-2xl mx-auto space-y-6 transition-all duration-500" style={{ opacity: mounted ? 1 : 0, transform: mounted ? 'translateY(0)' : 'translateY(8px)', willChange: 'opacity, transform' }}>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#a78bfa' }}>Community</p>
-          <h1 className="text-2xl font-bold text-white mt-1">Contribute</h1>
-        </div>
-        <div className="rounded-2xl p-8 text-center space-y-5" style={{ background: 'rgba(167,139,250,0.06)', border: '1px solid rgba(167,139,250,0.2)' }}>
-          <div className="mx-auto w-12 h-12 rounded-full flex items-center justify-center" style={{ background: 'rgba(167,139,250,0.12)', border: '1px solid rgba(167,139,250,0.25)' }}>
-            <Lock size={22} className="text-violet-400" />
-          </div>
-          <div>
-            <p className="text-white font-semibold text-lg">Sign in to contribute</p>
-            <p className="text-slate-400 text-sm mt-1 max-w-sm mx-auto">Submit exam questions, write blog posts, or propose tools. Your name is used to credit contributions.</p>
-          </div>
-          <div className="flex justify-center">
-            <LoginWidget />
-          </div>
-        </div>
-      </div>
-    );
-  };
 
   return (
     <div className="max-w-2xl mx-auto space-y-8 transition-all duration-500" style={{ opacity: mounted ? 1 : 0, transform: mounted ? 'translateY(0)' : 'translateY(8px)', willChange: 'opacity, transform' }}>
@@ -467,7 +429,7 @@ export default function Contribute() {
       <div>
         <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#a78bfa' }}>Community</p>
         <h1 className="text-2xl font-bold text-white mt-1">Contribute</h1>
-        <p className="text-slate-400 text-sm mt-1">Submit an exam question, propose a blog post, or suggest a new tool. All submissions open a pre-filled GitHub issue for maintainer review.</p>
+        <p className="text-slate-400 text-sm mt-1">Submit an exam question, propose a blog post, or suggest a new tool. Each form opens a pre-filled GitHub issue, and you need a GitHub account to send it.</p>
       </div>
 
       {/* Tab switcher */}
@@ -500,10 +462,10 @@ export default function Contribute() {
       </div>
 
       {/* Forms */}
-      {tab === 'question' && <QuestionTabForm authorName={authorName} />}
-      {tab === 'blog'     && <BlogTab authorName={authorName} />}
+      {tab === 'question' && <QuestionTabForm />}
+      {tab === 'blog'     && <BlogTab />}
       {tab === 'tool'     && <ToolTab />}
-      {tab === 'course'   && <CourseTab authorName={authorName} />}
+      {tab === 'course'   && <CourseTab />}
 
       {/* Footer */}
       <p className="text-xs text-slate-600 border-t border-slate-800 pt-4">
@@ -515,7 +477,7 @@ export default function Contribute() {
     </div>
   );
 }
-function QuestionTabForm({ authorName }: { authorName: string }) {
+function QuestionTabForm() {
   const [form, setForm] = useState<FormState>(EMPTY);
   const set = (key: keyof FormState, value: string) =>
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -534,7 +496,7 @@ function QuestionTabForm({ authorName }: { authorName: string }) {
       className="space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
-        if (canSubmit) openDraftPR(form, authorName);
+        if (canSubmit) openDraftPR(form);
       }}
     >
         {/* Exam + Domain */}

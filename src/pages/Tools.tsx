@@ -112,7 +112,7 @@ const CATEGORY_META: Record<string, { label: string; color: string; border: stri
 export default function Tools() {
   useMeta({
     title: 'AI Developer Tools',
-    description: 'Free browser-based tools for AI engineers: token counter, context visualizer, prompt tester, MCP scaffold builder, and more.',
+    description: 'Browser-based tools for AI engineers: token counter, context visualizer, prompt tester, MCP scaffold builder, and more.',
   });
   const [mounted, setMounted] = useState(false);
   const computedRelated = useRelationshipsForIds(LIVE_TOOL_DOC_IDS);

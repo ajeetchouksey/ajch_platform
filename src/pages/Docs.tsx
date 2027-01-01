@@ -42,7 +42,7 @@ function readingTime(md: string) {
 export default function Docs() {
   useMeta({
     title: 'Platform Docs',
-    description: 'Architecture guides, how-it-works pages, and the agent ecosystem reference for Aarya — My AI Learning Hub.',
+    description: 'Architecture guides, how-it-works pages, and the agent ecosystem reference for AaryaAI.',
   });
   const [searchParams, setSearchParams] = useSearchParams();
   const [manifest, setManifest] = useState<DocManifest | null>(null);
@@ -113,7 +113,7 @@ export default function Docs() {
         </div>
         <p className="text-sm text-slate-500 max-w-xl leading-relaxed">
           Architecture guides, agent ecosystem reference, content schemas, and release notes for
-          Aarya — My AI Learning Hub.
+          AaryaAI.
         </p>
       </div>
 

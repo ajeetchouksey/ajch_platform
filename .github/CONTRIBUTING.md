@@ -1,4 +1,4 @@
-# Contributing to Aarya — My AI Learning Hub
+# Contributing to AaryaAI
 
 Thank you for helping make this platform better for everyone studying for AI certifications!
 

@@ -8,7 +8,7 @@ import { DOMAIN_LABELS, DOMAIN_ACCENT, COST_TIER_VARIANT, COST_TIER_LABEL } from
 
 export default function HolLabsCatalog() {
   useMeta({
-    title: 'HOL Labs · Aarya',
+    title: 'HOL Labs',
     description: 'Guided, hands-on lab walkthroughs for the Microsoft AI stack — Azure AI Foundry, GitHub Copilot, agentic AI, and more. Build real skills, not just read about them.',
   });
 
@@ -29,12 +29,6 @@ export default function HolLabsCatalog() {
     if (examFilter) labs = labs.filter((l) => l.relatedExamIds.includes(examFilter));
     return labs;
   }, [index, domainFilter, examFilter]);
-
-  const freeOrLowCostPct = useMemo(() => {
-    if (!index || index.labs.length === 0) return 100;
-    const count = index.labs.filter((l) => l.costTier !== 'paid').length;
-    return Math.round((count / index.labs.length) * 100);
-  }, [index]);
 
   if (error) return <p className="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-sm text-rose-300">{error}</p>;
 
@@ -91,7 +85,6 @@ export default function HolLabsCatalog() {
           {[
             { value: `${index.totalCount}`, label: index.totalCount === 1 ? 'lab' : 'labs', color: '#f59e0b' },
             { value: `${index.domains.filter((d) => d.count > 0).length}`, label: 'domains', color: '#a78bfa' },
-            { value: `${freeOrLowCostPct}%`, label: 'free / low-cost', color: '#34d399' },
             { value: 'Microsoft', label: 'stack-first', color: '#38bdf8' },
           ].map(({ value, label, color }, i) => (
             <div key={label} className="flex items-center">

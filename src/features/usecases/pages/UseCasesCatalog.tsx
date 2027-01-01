@@ -17,7 +17,7 @@ import {
 
 export default function UseCasesCatalog() {
   useMeta({
-    title: 'AI Use Cases · Aarya',
+    title: 'AI Use Cases',
     description:
       'Worked enterprise AI agent use cases: the problem, the architecture, the workflow and where it fails. Filter by industry or agentic pattern.',
   });

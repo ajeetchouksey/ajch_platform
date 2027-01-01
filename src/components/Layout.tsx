@@ -277,7 +277,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               className="text-slate-500 font-medium tracking-[0.08em] hidden sm:block select-none"
               style={{ fontSize: 'clamp(9px, 0.85vw, 12px)' }}
             >
-              My AI Learning Hub
+              by Ajeet Chouksey
             </span>
           </NavLink>
 

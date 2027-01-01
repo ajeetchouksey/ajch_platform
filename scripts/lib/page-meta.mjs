@@ -3,9 +3,11 @@
  * the sitemap also gets a page with its own title, description and canonical URL.
  */
 
+import brand from '../../src/data/brand.json' with { type: 'json' };
 import maintainer from '../../src/data/maintainer.json' with { type: 'json' };
 import landing from '../../src/features/landing/meta.json' with { type: 'json' };
 
+export const BRAND = brand;
 export const SITE = 'https://aaryaai.dev';
 const DEFAULT_IMAGE = `${SITE}/og-preview.png`;
 
@@ -27,12 +29,12 @@ export const STATIC_ROUTES = [
   { path: '/', changefreq: 'weekly', priority: '1.0', title: null },
   // prerender-landing.mjs later replaces these pages with ones that also hold the page text.
   ...Object.entries(landing).filter(([path]) => path !== '/').map(([path, { title, description }]) => ({ path, changefreq: 'monthly', priority: '0.8', title, description })),
-  { path: '/skillup', changefreq: 'weekly', priority: '0.9', title: 'SkillUp — AI Certification Prep', description: 'Free practice questions, study notes and scenarios for Claude, GitHub and Microsoft AI certifications.' },
+  { path: '/skillup', changefreq: 'weekly', priority: '0.9', title: 'SkillUp — AI Certification Prep', description: 'Practice questions, study notes and scenarios for Claude, GitHub and Microsoft AI certifications.' },
   { path: '/blog', changefreq: 'daily', priority: '0.9', title: 'Articles on building AI agents', description: 'Each article answers one question about building AI agents on Azure and beyond, with the short answer first.' },
   { path: '/blog/archive', changefreq: 'yearly', priority: '0.4', title: 'Earlier articles, 2016 to 2020', description: 'Earlier articles on Azure, DevOps, infrastructure as code and containers, kept at their original addresses.' },
   { path: '/hol-labs', changefreq: 'weekly', priority: '0.8', title: 'HOL Labs — Hands-on Microsoft AI Labs', description: 'Guided, hands-on lab walkthroughs for the Microsoft AI stack. Build real skills, not just read about them.' },
   { path: '/usecases', changefreq: 'weekly', priority: '0.8', title: 'Enterprise AI Use Cases', description: 'Worked enterprise AI agent use cases: the problem, the architecture, the workflow and where it fails. Filter by industry or agentic pattern.' },
-  { path: '/tools', changefreq: 'monthly', priority: '0.7', title: 'AI Developer Tools', description: 'Free browser-based tools for AI engineers: token counter, context visualizer, prompt tester, MCP scaffold builder, and more.' },
+  { path: '/tools', changefreq: 'monthly', priority: '0.7', title: 'AI Developer Tools', description: 'Browser-based tools for AI engineers: token counter, context visualizer, prompt tester, MCP scaffold builder, and more.' },
   { path: '/tools/token-counter', changefreq: 'monthly', priority: '0.6', title: 'Token Counter', description: 'Count tokens per section for Claude and GPT models with a live budget bar and cost estimate.' },
   { path: '/tools/context-visualizer', changefreq: 'monthly', priority: '0.6', title: 'Context Window Visualizer', description: 'See how your context window fills up across system, user, and assistant message turns.' },
   { path: '/tools/mcp-scaffold', changefreq: 'monthly', priority: '0.6', title: 'MCP Server Scaffold', description: 'Generate MCP server boilerplate from a config spec — TypeScript or Python, ready to run.' },
@@ -42,11 +44,11 @@ export const STATIC_ROUTES = [
   { path: '/tools/rag-chunk-visualizer', changefreq: 'monthly', priority: '0.6', title: 'RAG Chunk Visualizer', description: 'Visualise how fixed-size, sentence, paragraph and recursive chunking splits your text.' },
   { path: '/tools/prompt-tester', changefreq: 'monthly', priority: '0.6', title: 'Prompt Tester', description: 'Compose a system prompt and get a ready-to-run Claude or OpenAI API payload.' },
   { path: '/tools/prompt-library', changefreq: 'monthly', priority: '0.6', title: 'Prompt Library', description: 'Browse, preview, and copy production-ready system prompt templates for common AI tasks.' },
-  { path: '/docs', changefreq: 'monthly', priority: '0.6', title: 'Platform Docs', description: 'Architecture guides, how-it-works pages, and the agent ecosystem reference for Aarya — My AI Learning Hub.' },
-  { path: '/contribute', changefreq: 'monthly', priority: '0.5', title: 'Contribute', description: 'Submit an exam question, propose a blog post, or suggest a new tool for Aarya — My AI Learning Hub.' },
+  { path: '/docs', changefreq: 'monthly', priority: '0.6', title: 'Platform Docs', description: 'Architecture guides, how-it-works pages, and the agent ecosystem reference for AaryaAI.' },
+  { path: '/contribute', changefreq: 'monthly', priority: '0.5', title: 'Contribute', description: 'Submit an exam question, propose a blog post, or suggest a new tool for AaryaAI.' },
   { path: '/maintainer', changefreq: 'monthly', priority: '0.6', title: 'Ajeet Chouksey, AI and Cloud Architect', description: 'Ajeet Chouksey writes AaryaAI: articles, agent designs and guided labs on Azure AI, agents and DevOps. Background, projects and how to get in touch.' },
-  { path: '/team', changefreq: 'monthly', priority: '0.5', title: 'The Team', description: 'Meet the AI agent team behind Aarya — My AI Learning Hub, and the maintainer running the platform.' },
-  { path: '/subscribe', changefreq: 'monthly', priority: '0.5', title: 'Subscribe', description: 'Get new articles, labs and exam prep from Aarya — My AI Learning Hub by email.' },
+  { path: '/team', changefreq: 'monthly', priority: '0.5', title: 'The Team', description: 'Meet the AI agent team behind AaryaAI, and the maintainer running the platform.' },
+  { path: '/subscribe', changefreq: 'monthly', priority: '0.5', title: 'Subscribe', description: 'Get new articles, labs and exam prep from AaryaAI by email.' },
 ];
 
 export function esc(str = '') {

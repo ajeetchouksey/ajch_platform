@@ -83,14 +83,14 @@ export function SignInChoices({ onSignedIn }: { onSignedIn?: () => void }) {
     return (
       <div className="space-y-3">
         <p className="text-[11px] text-slate-400 leading-relaxed">
-          Save your quiz scores across devices with a free GitHub token.
+          Save your quiz scores across devices with a GitHub token.
         </p>
         <div className="flex items-start gap-2 p-3 rounded-xl bg-violet-950/40 border border-violet-800/30">
           <span className="shrink-0 w-4 h-4 rounded-full bg-violet-700 text-white text-[9px] font-bold flex items-center justify-center mt-0.5">1</span>
           <div>
             <p className="text-[11px] text-slate-300 font-medium mb-0.5">Create a GitHub token</p>
             <a
-              href="https://github.com/settings/tokens/new?scopes=gist,read:user&description=Aarya+Learning+Hub"
+              href="https://github.com/settings/tokens/new?scopes=gist,read:user&description=AaryaAI"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[11px] text-violet-400 hover:text-violet-300 transition-colors"
@@ -209,7 +209,7 @@ export function LoginWidget() {
 
   if (showPicker) {
     return (
-      <SignInPanel title="Sign in to Aarya" icon={<LogIn size={14} />} onClose={() => setShowPicker(false)}>
+      <SignInPanel title="Sign in to AaryaAI" icon={<LogIn size={14} />} onClose={() => setShowPicker(false)}>
         <SignInChoices onSignedIn={() => setShowPicker(false)} />
       </SignInPanel>
     );
