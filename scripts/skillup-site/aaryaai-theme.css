@@ -27,7 +27,7 @@
 .skillup-host .feature,.skillup-host .hero{background:linear-gradient(135deg,rgba(91,75,214,.22),rgba(30,41,59,.7) 60%);border-color:rgba(169,155,255,.22)}
 .skillup-host .path,.skillup-host .preview,.skillup-host .case-card,.skillup-host .card,.skillup-host .welcome,.skillup-host .fb,.skillup-host .fig:not(.img),.skillup-host .tbl,.skillup-host .md .tw,.skillup-host .md>table,.skillup-host .md pre,.skillup-host .links a,.skillup-host .md-more li a,.skillup-host .objective,.skillup-host .objectives,.skillup-host .sched div,.skillup-host .classic-note{background:var(--surface)}
 .skillup-host .people div{background:rgba(15,23,42,.55)}
-.skillup-host .md code{background:rgba(91,75,214,.22);color:#d9d3ff}
+.skillup-host .opt code,.skillup-host .why code,.skillup-host h2 code,.skillup-host .check code,.skillup-host .fb code,.skillup-host .cbody code,.skillup-host .case-card code,.skillup-host .stack>p code,.skillup-host .md code{background:rgba(91,75,214,.22);color:#d9d3ff}
 .skillup-host .note-trap,.skillup-host .trap{background:rgba(251,191,36,.10)}
 .skillup-host .fig.img{background:rgba(15,23,42,.55);border:1px solid var(--line);padding:8px}
 .skillup-host .fig.img figcaption{color:var(--mute)}

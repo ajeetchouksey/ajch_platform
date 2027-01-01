@@ -106,13 +106,13 @@ function catalogResults(list,card){const groups={};list.forEach(e=>(groups[e.pro
 const pageMetaCat=e=>`<div class="pmeta"><span>v${esc(e.version)}</span><span>Updated ${esc(fmt(e.updated))}</span><span>${e.topics} ${e.kind==="skill-track"?"lessons":"topics"}</span></div>`;
 
 /* ---------- setup + plan ---------- */
-const STEPS=()=>[{k:"goal",q:`What do you want from ${M.code}?`,sub:"This shapes how deep each topic goes.",opts:[["exam","target",isTrack()?"Get productive fast":"Pass the exam",isTrack()?"The essentials, in order":"Focus on what the exam tests"],["skill","wrench","Build real skill","Use cases and hands-on steps first"],["both","both","Both",isTrack()?"Productive and deep":"Exam-ready and able to build with it"]]},
- {k:"exp",q:"Where are you starting from?",sub:"We'll skip what you already know.",opts:[["new","seed","New to this","Start from the basics"],["some","sprout","I know the ideas","But not hands-on"],["hands","tree","I've built with it","Fast-track to the gaps"]]},
+const STEPS=()=>[{k:"goal",q:`What do you want from ${M.code}?`,sub:"We use this to set the pace of your plan. Every topic stays open to you.",opts:[["exam","target",isTrack()?"Get productive fast":"Pass the exam",isTrack()?"The essentials, in order":"Focus on what the exam tests"],["skill","wrench","Build real skill","Use cases and hands-on steps first"],["both","both","Both",isTrack()?"Productive and deep":"Exam-ready and able to build with it"]]},
+ {k:"exp",q:"Where are you starting from?",sub:"We use this to estimate how much time you need. A skill check can mark what you already know.",opts:[["new","seed","New to this","Start from the basics"],["some","sprout","I know the ideas","But not hands-on"],["hands","tree","I've built with it","I need less time per topic"]]},
  {k:"when",q:isTrack()?"When do you want to finish?":"When is your exam?",sub:"No date yet? Pick a target; you can move it any time."}];
 function preview(){const p=plan(),n=Math.min(p.weeks,10),bars=Array.from({length:n},(_,i)=>`<i class="${i===n-1?"rv":i>=n*.45?"d2":""}" style="height:${i===n-1?55:35+((i*37)%45)}%"></i>`).join("");
  return `<aside class="preview fade" aria-live="polite"><div class="eyebrow">Your plan, so far</div><div><div class="bignum">${p.fit?fmtS(p.ready):"Tight"}</div><div class="mute small">${p.fit?"ready-by date, with time to spare before "+fmtS(S.date):"at "+S.mins+" min a day for "+fmtS(S.date)+". Add time or move the date."}</div></div>
  <div class="weeks" aria-hidden="true">${bars}</div><div class="legend"><span class="lg-c">Concepts</span><span class="lg-b">Build</span><span class="lg-r">★ Review</span></div>
- <div class="kv"><span class="mute">${isTrack()?"Lessons":"Topics"}</span><b>${ORDER.length}</b><span class="mute">Daily time</span><b>${S.mins} min</b><span class="mute">Depth</span><b>${{exam:"Focused",skill:"Skill first",both:"Balanced"}[S.goal]||"—"}</b><span class="mute">Start level</span><b>${{new:"Basics",some:"Skip intro",hands:"Fast-track"}[S.exp]||"—"}</b></div></aside>`}
+ <div class="kv"><span class="mute">${isTrack()?"Lessons":"Topics"}</span><b>${ORDER.length}</b><span class="mute">Daily time</span><b>${S.mins} min</b><span class="mute">Goal</span><b>${{exam:isTrack()?"Get productive":"Pass the exam",skill:"Build skill",both:"Both"}[S.goal]||"—"}</b><span class="mute">Starting from</span><b>${{new:"New to this",some:"Know the ideas",hands:"Hands-on"}[S.exp]||"—"}</b></div></aside>`}
 function vSetup(){const st=STEPS()[S.step];let h=bar(S.step?"_back":"_cat",S.step?"Back":"All exams");
  h+=`<div class="setup"><div class="stack fade"><div class="steps">${[0,1,2].map(i=>`<i class="${i<=S.step?"on":""}"></i>`).join("")}</div>
  <div class="stack" style="gap:6px"><div class="eyebrow">${esc(M.code)} · ${esc(M.title)}</div><h1>${st.q}</h1><p class="mute">${st.sub}</p></div>`;
@@ -122,7 +122,7 @@ function vSetup(){const st=STEPS()[S.step];let h=bar(S.step?"_back":"_cat",S.ste
  <button class="btn go full" data-a="build">Build my plan</button>`;
  return h+`</div>${preview()}</div>`}
 function vReady(){const p=plan(),maxT=Math.max(...D.domains.map(x=>x.tasks.length));return bar()+`<div class="stack fade"><div class="eyebrow">Plan ready</div><h1>${p.fit?"You'll be ready by "+fmtS(p.ready)+".":"It's tight, but doable."}</h1>
- <p class="mute">${S.mins} minutes a day, ${ORDER.length} ${unit()}s, target ${fmtS(S.date)}. ${p.fit?"That leaves time for a full review week.":"Consider 10 more minutes a day."}</p>
+ <p class="mute">${S.mins} minutes a day, ${ORDER.length} ${unit()}s, target ${fmtS(S.date)}. ${p.fit?"That leaves a few days to spare before it.":"Consider 10 more minutes a day."}</p>
  <div class="path"><div class="spread"><span class="eyebrow">Your route</span><span class="tiny mute">each dot is a ${unit()}</span></div>${D.domains.map((d,j)=>`<div class="stack" style="gap:6px;--dc:var(--d${j%6+1})"><div class="tiny mute">${esc(d.title)}</div><div class="lane" style="grid-template-columns:repeat(${Math.min(15,maxT)},1fr)">${d.tasks.map((id,i)=>`<i class="k" style="animation-delay:${(j*15+i)*25}ms" title="${esc(id+" "+nm(id))}"></i>`).join("")}</div></div>`).join("")}</div>
  <p class="h" style="font-size:22px;margin-top:6px">How would you like to start?</p>
  <button class="door lead" data-a="assess"${oc("k-key")}><span class="ic">${ic("check")}</span><span><b>Find out what I already know</b><span class="mute small">A quick check across the ${isTrack()?"modules":"domains"}. ${isTrack()?"Lessons":"Topics"} you know are marked done.</span></span><span class="arrow">›</span></button>
@@ -282,7 +282,7 @@ function vResult(){const t=S.test;if(!t.done)finish();const{r,n,shaky}=t.done,pc
  const headline=t.mode==="check"?"Here's where you stand.":t.mode==="review"?(again?"Pile shrinking.":"Cleared for today."):pass&&!shaky?"Locked in.":pass?"Right, but a little shaky.":"Nearly there.";
  const blurb=t.mode==="check"?`You got ${r} of ${n}. What you answered confidently is marked done; the rest is flagged to study first.`:t.mode==="review"?`${qw(n-again)} moved on; ${again?qw(again)+" come back tomorrow":"nothing comes back tomorrow"}. ${pileSize()} left in your pile.`:pass&&!shaky?"You got every one and you knew it.":pass?`You guessed ${shaky}. We'll bring ${shaky>1?"them":"it"} back in your review pile.`:"The explanations show the gap. A quick re-read usually fixes it.";
  return bar(back,"Done")+`<div class="result fade"><div class="eyebrow">${{topic:(isTrack()?"Lesson ":"Topic ")+t.topic,check:"Skill check",case:"Case study",review:"Review pile",one:"Question"}[t.mode]} complete</div><div class="ring big" data-t="${tier(pc)}" style="--p:0" data-v="0/${n}" data-from="0" data-to="${pc}" data-n="${r}" data-suf="/${n}"></div><h1>${headline}</h1><p class="mute">${blurb}</p>
- <div class="sched"><div><b>Tomorrow</b><span>${again?`${qw(again)} back in your review pile`:"Nothing from this comes back"}</span></div><div><b>Then</b><span>${again?"Again after 4 and 10 days, until you answer with confidence":"Answered with confidence, so they move on"}</span></div><div><b>${isTrack()?"Final week":"Exam week"}</b><span>Included in your final review</span></div></div>
+ <div class="sched"><div><b>Tomorrow</b><span>${again?`${qw(again)} back in your review pile`:"Nothing from this comes back"}</span></div><div><b>Then</b><span>${again?"Again after 4 and 10 days, until you answer with confidence":"Answered with confidence, so they move on"}</span></div></div>
  <div class="row" style="width:100%">${t.mode==="topic"&&!pass&&M.mode!=="classic"?`<button class="btn go" style="flex:1" data-a="open" data-v="${t.topic}">Re-read ${esc(t.topic)}</button>`:""}<button class="btn ${t.mode==="topic"&&!pass&&M.mode!=="classic"?"":"go"}" style="flex:1" data-a="go" data-v="${t.mode==="check"?"home":back}">${t.mode==="check"?"See my plan":"Continue"}</button></div></div>${footer()}`}
 const TIMER=setInterval(()=>{const el=$("#tleft");if(!el||!S||!S.test||!S.test.ends)return;const s=Math.max(0,Math.round((S.test.ends-Date.now())/1000));el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;if(!s){S.test.i=S.test.items.length;render()}},1000);
 
@@ -310,7 +310,7 @@ function sresults(q){if(!words(q).length)return `<p class="tiny mute">Search ${O
  const group=(label,l)=>l.length?`<div class="sl" style="margin-top:6px">${label}</div>`+l.map(e=>srow(e,ws)).join(""):"";
  return group(isTrack()?"Lessons":"Topics",r.t)+group("Questions",r.q)}
 function srow(e,ws){
-  if(e.k==="q")return `<button class="sres" data-a="qone" data-v="${esc(e.id)}"><span class="tk sq" aria-hidden="true">Q</span><span><b>${hl(QS[e.id].q,ws)}</b><span class="tiny mute">Practise this question${Q2T[e.id]?" · "+esc(Q2T[e.id]):""}</span></span></button>`;
+  if(e.k==="q")return `<button class="sres" data-a="qone" data-v="${esc(e.id)}"><span class="tk sq" aria-hidden="true">Q</span><span><b>${hl(unmark(QS[e.id].q),ws)}</b><span class="tiny mute">Practise this question${Q2T[e.id]?" · "+esc(Q2T[e.id]):""}</span></span></button>`;
   if(e.k==="dom"){const d=D.domains.find(x=>String(x.id)===e.id);return `<button class="sres" data-a="dpage" data-v="${esc(e.id)}"><span class="tk"${dc(d)}>${domWord()[0]}${esc(e.id)}</span><span><b>${hl(d.title,ws)}</b><span class="tiny mute">${hl(snip(e,ws),ws)}</span></span></button>`}
   const d=domOf(e.id);return `<button class="sres" data-a="${M.mode==="classic"?"test":"open"}" data-v="${esc(e.id)}"><span class="tk"${dc(d)}>${esc(e.id.replace(/^m(\d+)-l/,"$1."))}</span><span><b>${hl(nm(e.id),ws)}</b><span class="tiny mute">${hl(snip(e,ws),ws)}</span></span></button>`}
 function openSearch(){if(!D)return;sheet(`<div class="sl">Search ${esc(M.code)}</div><input class="search" id="sq" type="search" data-c="sq" placeholder="Topic, service or keyword" aria-label="Search ${esc(M.code)}" autocomplete="off" enterkeyhint="search"><div id="sres" aria-live="polite">${sresults(G.sq||"")}</div><button class="btn full" data-a="undrawer">Close</button>`);
@@ -326,6 +326,22 @@ function tabbar(){if(!D||!["home","notes","practice","lesson","dpage","cases"].i
 function vLoading(){const e=CAT.exams.find(x=>x.id===G.wait)||{},sk=h=>`<div class="skel" style="height:${h}px"></div>`;
  return `<div class="stack fade" role="status" aria-live="polite"><span class="eyebrow">Opening ${esc(e.code||"exam")}…</span>${sk(150)}${sk(120)}<div class="grid3">${sk(110)}${sk(110)}${sk(110)}</div></div>`}
 
+/* ---------- formatting marks: questions, options and explanations are plain text that may carry **bold**,
+   `code`, *emphasis* and "- " lists. render() turns them into elements here, in one place for every screen.
+   Built from text nodes only, never from HTML strings. ---------- */
+const MARKED=".opt>span:last-child,.why,.stack>h2,.stack>p,.fb>b,.check>b,.check>p,.cbody>p,.case-card>p";
+// A mark opens after a space or bracket and closes before one, so file patterns like src/**/*.ts stay as written.
+const MARK_RE=/`([^`\n]+)`|(?<![\w*/.`'"])\*\*(?=[\w"'“(`$<])((?:(?!\*\*)[^\n])*?[^\s/*])\*\*(?![\w*/.])|(?<![\w*/.`'"])\*(?=[\w"'“(])([^*\n]*[^\s/*])\*(?![\w*/.])/g;
+const unmark=s=>String(s||"").replace(MARK_RE,(_,c,b,i)=>c||unmark(b||i));
+function marked(s,into){let p=0;for(const m of s.matchAll(MARK_RE)){into.append(s.slice(p,m.index));p=m.index+m[0].length;
+  const el=document.createElement(m[1]!=null?"code":m[2]!=null?"strong":"em");if(m[1]!=null)el.textContent=m[1];else marked(m[2]!=null?m[2]:m[3],el);into.append(el)}
+ into.append(s.slice(p))}
+function formatMarks(){app.querySelectorAll(MARKED).forEach(el=>{const opt=el.parentElement.classList.contains("opt");
+ [...el.childNodes].forEach(n=>{if(n.nodeType!==3||!/[*`\n]/.test(n.data))return;const f=document.createDocumentFragment();
+  if(opt&&n.data.includes("\n")){const c=document.createElement("code");c.className="lines";c.textContent=n.data;f.append(c)} // a file excerpt: keep its lines and indents
+  else n.data.split("\n").forEach((l,i)=>{if(i)f.append(document.createElement("br"));marked(l.replace(/^(\s*)[-*] (?=\S)/,"$1• "),f)});
+  n.replaceWith(f)})})}
+
 /* ---------- router ---------- */
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function go(v){const run=()=>{G.view=v;G.wait=null;if(OPTS.onRoute)OPTS.onRoute(v==="catalog"?null:G.exam);if(S)S.mid=null;$d("#su-drawer").hidden=true;render();toTop(0)};if(document.startViewTransition&&!calm)document.startViewTransition(run);else run()}
@@ -333,7 +349,7 @@ function render(){const tabs=tabbar();app.className="wrap"+(G.view==="lesson"||(
  app.innerHTML=({catalog:vCatalog,loading:vLoading,setup:vSetup,ready:vReady,home:vHome,notes:vNotes,dpage:vDomain,lesson:vLesson,practice:vPractice,cases:vCases,test:vTest})[G.view]();
  $d("#su-tabs").innerHTML=tabs;DOCK.classList.toggle("has-tabs",!!tabs);
  if(G.view==="catalog"){const s=$("#cq");if(s)s.value=G.q}
- if(G.view==="dpage"||G.view==="lesson")anchorHeadings();track();save();rings();tourCheck()}
+ if(G.view==="dpage"||G.view==="lesson")anchorHeadings();formatMarks();track();save();rings();tourCheck()}
 /* rings fill from where they were (home: last visit; results: zero) and count up with them */
 function rings(){HOST.querySelectorAll(".ring[data-to]").forEach(el=>{const to=+el.dataset.to,from=+el.dataset.from||0,n=el.dataset.n!=null?+el.dataset.n:to,suf=el.dataset.suf||"%",n0=to?Math.round(from*n/to):0;
  const set=k=>{el.style.setProperty("--p",from+(to-from)*k);el.dataset.v=Math.round(n0+(n-n0)*k)+suf};if(calm||from===to){set(1);return}
@@ -427,7 +443,7 @@ const tourKey=e=>{if(!T.ui)return;const k=e.key;
  else if(k==="/")e.stopPropagation()};
 document.addEventListener("click",tourClick,true);document.addEventListener("keydown",tourKey,true);
 const ACT={
- go:v=>{if(v==="_back"){S.step--;render();return}if(v==="_cat"){go("catalog");return}go(v)},
+ go:v=>{if(v==="_back"){S.step--;render();return}if(v==="_cat"){go("catalog");return}go(v==="home"&&!S.setupDone?"setup":v)},
  cat:()=>go("catalog"),exam:v=>enter(v,()=>go(S.setupDone?"home":"setup")),
  filter:v=>{G.filter=v;render()},
  theme:()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark"},
@@ -464,7 +480,9 @@ document.addEventListener("keydown",onKey);
 HOST.addEventListener("input",e=>{if(e.target.dataset.c==="q"){G.q=String(e.target.value||"").slice(0,80);const tmp=document.createElement("div");tmp.innerHTML=vCatalog();const fresh=tmp.querySelector("#cres"),cur=$("#cres");if(fresh&&cur)cur.replaceChildren(...fresh.childNodes)}});
 // deep link: /skillup/#ai901 opens that exam (old /skillup/:examId routes redirect here)
 const deep=OPTS.exam||(location.hash||"").slice(1);
-const arrive=()=>{G.view=S.setupDone?"home":"setup";render()};
+// An old notes, quiz or scenarios address opens that page straight away (OPTS.view), without the setup questions.
+let first=["notes","practice","cases"].includes(OPTS.view)?OPTS.view:null;
+const arrive=()=>{G.view=first==="cases"&&!D.cases.length?"practice":first||(S.setupDone?"home":"setup");first=null;render()};
 if(enter(deep,arrive)===false)render();
 return{destroy(){clearInterval(TIMER);tourClose();document.removeEventListener("click",tourClick,true);document.removeEventListener("keydown",tourKey,true);SC.removeEventListener("scroll",track);document.removeEventListener("keydown",onKey);HOST.innerHTML="";if(DOCK!==HOST)DOCK.remove()},
  openExam(id){if(id&&id!==G.exam&&id!==G.wait)enter(id,arrive);else if(!id&&G.view!=="catalog"){G.wait=null;G.view="catalog";render()}}};

@@ -54,7 +54,7 @@ const catalog = JSON.parse(rd('content/skillup/catalog.json'));
 // Learner-facing short name when the content has no shortTitle (keeps navigation scannable).
 function shorten(t) {
   let s = t.replace(/\s*\(.*?\)\s*/g, ' ')
-    .replace(/^(Describe|Identify|Implement|Create|Build|Design|Configure|Manage|Explain|Understand|Use|Apply|Plan|Evaluate|Choose|Select|Deploy|Develop|Integrate|Monitor|Prepare|Define|Recognize|Determine|Analyze|Perform)\s+(considerations for|features of|scenarios for|appropriate|an appropriate|common|how|the|a|an)?\s*/i, '')
+    .replace(/^(Describe|Identify|Implement|Create|Build|Design|Configure|Manage|Explain|Understand|Use|Apply|Plan|Evaluate|Choose|Select|Deploy|Develop|Integrate(?!.*\s(?:into|within)\s)|Monitor|Prepare|Define|Recognize|Determine|Analyze|Perform)\s+(?!(?:and|or)\s)(?:(?:considerations for|features of|scenarios for|appropriate|an appropriate|common|how|the|a|an)\s+)?/i, '')
     .split(/,\s*including|\s+including|\s+by using|\s+using|\s+in an AI solution|;|:\s/i)[0].trim();
   s = s.charAt(0).toUpperCase() + s.slice(1);
   return s.length > 42 ? s.slice(0, 40).replace(/\s+\S*$/, '') + '…' : s;

@@ -67,7 +67,7 @@ for (const post of blogIndex.posts.filter(p => !p.draft)) {
 
 const skillupCatalog = await loadSkillupCatalog();
 if (skillupCatalog) {
-  for (const exam of (skillupCatalog.exams || []).filter(e => e.available)) {
+  for (const exam of (skillupCatalog.exams || []).filter(e => e.available && !e.deprecatedAt)) {
     entries.push(urlEntry(`/skillup/${exam.id}`, {
       lastmod: exam.contentUpdatedAt || skillupCatalog.generated,
       changefreq: 'weekly',

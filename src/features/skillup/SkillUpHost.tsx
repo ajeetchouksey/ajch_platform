@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { getUiFlag, setUiFlag } from '@/lib/storage';
 
 /**
@@ -13,6 +13,9 @@ const ASSETS = '/skillup-assets/';
 // Same file names on every deploy, so the URL carries the deploy version (see vite.config.ts).
 const V = `?v=${__SKILLUP_ASSETS_VERSION__}`;
 const TOUR_FLAG = 'skillup.tour';
+// Pages the old SkillUp had at /skillup/<exam>/<page>, and where each lives now.
+// public/_redirects sends direct visits to /skillup/<exam>?view=…; links inside the site still arrive by path.
+const OLD_PAGES = new Map([['notes', 'notes'], ['quiz', 'practice'], ['flashcards', 'practice'], ['scenarios', 'cases']]);
 
 interface SkillUpInstance {
   destroy(): void;
@@ -23,6 +26,7 @@ interface SkillUpRuntime {
     embedded: boolean;
     scroller?: HTMLElement;
     exam?: string;
+    view?: string;
     onRoute?: (examId: string | null) => void;
     tour?: { seen(): boolean; done(): void };
   }): SkillUpInstance;
@@ -61,10 +65,12 @@ function loadSkillUp(): Promise<void> {
 export default function SkillUpHost() {
   const params = useParams();
   const examId = (params['*'] || '').split('/')[0] || null;
+  const view = new URLSearchParams(useLocation().search).get('view') ?? OLD_PAGES.get((params['*'] || '').split('/')[1]);
   const navigate = useNavigate();
   const hostRef = useRef<HTMLDivElement>(null);
   const appRef = useRef<SkillUpInstance | null>(null);
   const initialExam = useRef(examId);
+  const initialView = useRef(view);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -78,9 +84,14 @@ export default function SkillUpHost() {
           embedded: true,
           scroller: document.getElementById('main') ?? undefined,
           exam: initialExam.current ?? undefined,
+          view: initialView.current ?? undefined,
           onRoute: (id) => {
             const to = id ? `/skillup/${id}` : '/skillup';
-            if (window.location.pathname.replace(/\/$/, '') !== to) navigate(to);
+            const at = window.location.pathname.replace(/\/$/, '');
+            // Leaving an old address (/skillup/ccaf?view=notes, /skillup/ccaf/notes) only tidies the URL:
+            // a router navigation would remount this page and lose the lesson just opened.
+            if (id && (at === to || at.startsWith(`${to}/`))) window.history.replaceState(window.history.state, '', to);
+            else if (at !== to) navigate(to);
           },
           tour: {
             seen: () => !!getUiFlag(TOUR_FLAG),
