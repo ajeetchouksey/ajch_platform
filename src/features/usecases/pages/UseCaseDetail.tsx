@@ -56,11 +56,11 @@ export default function UseCaseDetail() {
   }, [id]);
 
   useMeta({
-    title: uc ? `${uc.title} · AI Use Cases · Aarya` : 'AI Use Cases · Aarya',
+    title: uc ? `${uc.title} · AI Use Cases` : 'AI Use Cases',
     description:
       uc && isFeatured(uc)
         ? (uc as FeaturedUseCase).problem
-        : 'Enterprise AI use case from Aarya — My AI Learning Hub.',
+        : 'Enterprise AI use case from AaryaAI.',
     noindex: uc !== null && !isFeatured(uc), // planned, not written yet
   });
 

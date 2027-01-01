@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import brand from '../src/data/brand.json' with { type: 'json' };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -121,7 +122,7 @@ const items = posts
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aarya — My AI Learning Hub</title>
+    <title>${xmlEscape(brand.fullName)}</title>
     <link>${BASE_URL}</link>
     <description>AI learning resources, exam prep, and engineering insights</description>
     <language>en-gb</language>

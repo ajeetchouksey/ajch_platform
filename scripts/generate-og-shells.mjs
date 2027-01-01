@@ -19,7 +19,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { loadBlogIndex, loadBlogPostText, blogAssetUrl, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
-import { AUTHOR, SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
+import { AUTHOR, BRAND, SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
 import maintainer from '../src/data/maintainer.json' with { type: 'json' };
 import { articleText } from './lib/article-text.mjs';
 import { addPageBody, articleBody, authorBody, labBody, listBody, useCaseBody } from './lib/page-body.mjs';
@@ -51,7 +51,7 @@ function articleJsonLd({ url, title, description, image, datePublished, dateModi
     author: !author || author === AUTHOR.name ? AUTHOR : { '@type': 'Person', name: author },
     publisher: {
       '@type': 'Organization',
-      name: 'Aarya — My AI Learning Hub',
+      name: BRAND.name,
       logo: { '@type': 'ImageObject', url: `${SITE}/favicon.svg` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -65,7 +65,7 @@ function learningResourceJsonLd({ url, title, description, level }) {
     name: title,
     description,
     url,
-    provider: { '@type': 'Organization', name: 'Aarya — My AI Learning Hub', url: SITE },
+    provider: { '@type': 'Organization', name: BRAND.name, url: SITE },
     ...(level ? { educationalLevel: level } : {}),
   };
 }
@@ -104,7 +104,7 @@ function fillListPage(path, items, look) {
 for (const route of STATIC_ROUTES.filter(r => r.title)) {
   writeShell(route.path.slice(1), renderShell(template, {
     url: `${SITE}${route.path}`,
-    title: `${route.title} | Aarya`,
+    title: `${route.title} | ${BRAND.name}`,
     description: route.description,
     type: 'website',
   }));
@@ -137,8 +137,8 @@ writeFileSync(join(distDir, 'blog-search.json'), JSON.stringify(Object.fromEntri
 
 for (const post of posts) {
   const url = `${SITE}/blog/${post.slug}`;
-  const title = `${post.title} | Aarya`;
-  const description = post.excerpt || `Read "${post.title}" on Aarya — My AI Learning Hub.`;
+  const title = `${post.title} | ${BRAND.name}`;
+  const description = post.excerpt || `Read "${post.title}" on ${BRAND.name}.`;
   let html = addPageBody(renderShell(template, { url, title, description, type: 'article' }), articleBody(post, texts.get(post.slug), blogAssetUrl), { blog: true });
   html = injectJsonLd(html, articleJsonLd({
     url, title: post.title, description,
@@ -158,8 +158,8 @@ if (skillupCatalog) {
 
   for (const exam of exams) {
     const url = `${SITE}/skillup/${exam.id}`;
-    const title = `${exam.title} (${exam.shortTitle}) | Aarya`;
-    const description = exam.description || `Practitioner-built certification prep for ${exam.shortTitle} on Aarya.`;
+    const title = `${exam.title} (${exam.shortTitle}) | ${BRAND.name}`;
+    const description = exam.description || `Practitioner-built certification prep for ${exam.shortTitle} on ${BRAND.name}.`;
     let html = renderShell(template, { url, title, description, type: 'website' });
     html = injectJsonLd(html, learningResourceJsonLd({
       url, title: exam.title, description, level: exam.contentLevel,
@@ -183,8 +183,8 @@ if (usecasesIntel) {
     items.push({ href: `/usecases/${useCase.id}`, title: useCase.title, text: problem });
     const html = renderShell(template, {
       url:         `${SITE}/usecases/${useCase.id}`,
-      title:       `${useCase.title} | Aarya Use Cases`,
-      description: problem || `Enterprise AI agent use case: ${useCase.title} on Aarya.`,
+      title:       `${useCase.title} | ${BRAND.name}`,
+      description: problem || `Enterprise AI agent use case: ${useCase.title} on ${BRAND.name}.`,
       type:        'article',
     });
     writeShell(`usecases/${useCase.id}`, problem ? addPageBody(html, useCaseBody(full)) : html);
@@ -196,8 +196,8 @@ if (usecasesIntel) {
   for (const useCase of unwritten) {
     writeShell(`usecases/${useCase.id}`, renderShell(template, {
       url:         `${SITE}/usecases/${useCase.id}`,
-      title:       `${useCase.title} (planned) | Aarya Use Cases`,
-      description: `${useCase.title} is a planned use case on Aarya. The full write-up is not published yet.`,
+      title:       `${useCase.title} (planned) | ${BRAND.name}`,
+      description: `${useCase.title} is a planned use case on ${BRAND.name}. The full write-up is not published yet.`,
       type:        'website',
       noindex:     true,
     }));
@@ -212,7 +212,7 @@ for (const summary of holLabsIndex?.labs ?? []) {
   const url = `${SITE}/hol-labs/${summary.id}`;
   const lab = await loadHolLabFile(summary.id);
   const description = lab?.problemStatement || summary.tagline;
-  const html = renderShell(template, { url, title: `${summary.title} | Aarya HOL Labs`, description, type: 'article' });
+  const html = renderShell(template, { url, title: `${summary.title} | ${BRAND.name}`, description, type: 'article' });
   writeShell(`hol-labs/${summary.id}`, injectJsonLd(lab ? addPageBody(html, labBody(lab)) : html, learningResourceJsonLd({
     url, title: summary.title, description, level: summary.difficulty,
   })));

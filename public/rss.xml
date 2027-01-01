@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aarya — My AI Learning Hub</title>
+    <title>AaryaAI by Ajeet Chouksey</title>
     <link>https://aaryaai.dev</link>
     <description>AI learning resources, exam prep, and engineering insights</description>
     <language>en-gb</language>
@@ -29,7 +29,7 @@
       <title>Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.</title>
       <link>https://aaryaai.dev/blog/microsoft-foundry-two-boundary-model</link>
       <guid isPermaLink="true">https://aaryaai.dev/blog/microsoft-foundry-two-boundary-model</guid>
-      <description>Foundry&apos;s architecture has a governance boundary (account) and an isolation boundary (project), and the choice to allow multiple projects is locked at resource creation time.</description>
+      <description>Foundry&apos;s architecture has a governance boundary (account) and an isolation boundary (project), and most teams put everyone in one project until separating them is expensive.</description>
       <pubDate>Mon, 24 Aug 2026 00:00:00 GMT</pubDate>
       <author>Ajeet Chouksey</author>
       <category>AI Architecture</category>

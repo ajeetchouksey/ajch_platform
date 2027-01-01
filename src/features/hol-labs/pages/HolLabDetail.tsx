@@ -39,8 +39,8 @@ export default function HolLabDetail() {
   }, [id]);
 
   useMeta({
-    title: lab ? `${lab.title} · HOL Labs · Aarya` : 'HOL Labs · Aarya',
-    description: lab?.problemStatement ?? 'Guided, hands-on lab from Aarya — My AI Learning Hub.',
+    title: lab ? `${lab.title} · HOL Labs` : 'HOL Labs',
+    description: lab?.problemStatement ?? 'Guided, hands-on lab from AaryaAI.',
   });
 
   if (error) {

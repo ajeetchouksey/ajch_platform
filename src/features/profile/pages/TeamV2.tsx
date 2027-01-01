@@ -429,7 +429,7 @@ const ARCH_LAYERS = [
 export default function TeamV2() {
   useMeta({
     title: 'The Team',
-    description: 'Meet the AI agent team behind Aarya — My AI Learning Hub, and the maintainer running the platform.',
+    description: 'Meet the AI agent team behind AaryaAI, and the maintainer running the platform.',
   });
   const [mounted, setMounted] = useState(false);
 

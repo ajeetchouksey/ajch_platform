@@ -120,7 +120,7 @@ export const PAGES: Record<Exclude<LandingPath, '/'>, LandingContent & { section
       title: 'Know why every answer is right',
       lead: 'Practice for AI exams from Microsoft, GitHub and Anthropic, with the reason behind each answer.',
       actions: [{ label: 'Choose your exam', href: '#exams' }],
-      note: 'You sign in with GitHub or Google so your progress is kept.',
+      note: 'No account needed. Your progress is saved in this browser.',
     },
     visual: <Quiz title="Try one from AB-731" {...SAMPLE_QUESTION} />,
     detail: {
