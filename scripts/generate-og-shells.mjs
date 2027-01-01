@@ -154,7 +154,7 @@ for (const post of posts) {
 
 const skillupCatalog = await loadSkillupCatalog();
 if (skillupCatalog) {
-  const exams = (skillupCatalog.exams || []).filter(e => e.available);
+  const exams = (skillupCatalog.exams || []).filter(e => e.available && !e.deprecatedAt);
 
   for (const exam of exams) {
     const url = `${SITE}/skillup/${exam.id}`;

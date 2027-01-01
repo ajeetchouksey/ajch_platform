@@ -9,6 +9,16 @@
 /horizons     https://compass.aaryaai.dev/  301
 /horizons/*   https://compass.aaryaai.dev/  301
 /learn        /skillup  301
+# Old SkillUp pages: open the same part of the exam. GH-300 was replaced by the GitHub Copilot exam (ghc).
+/skillup/gh300        /skillup/ghc  301
+/skillup/gh300/*      /skillup/ghc  301
+/skillup/my-learning  /skillup  301
+/skillup/:exam/notes       /skillup/:exam?view=notes  301
+/skillup/:exam/quiz        /skillup/:exam?view=practice  301
+/skillup/:exam/flashcards  /skillup/:exam?view=practice  301
+/skillup/:exam/scenarios   /skillup/:exam?view=cases  301
+/skillup/:exam/plan        /skillup/:exam  301
+/skillup/:exam/progress    /skillup/:exam  301
 # Retired pages.
 /notes        /skillup  301
 /dashboard    /profile  301
