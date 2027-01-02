@@ -26,16 +26,16 @@
       "pages": [
         { "title": "Ajeet Chouksey", "text": "Who writes AaryaAI: background, projects and how to get in touch.", "href": "/maintainer" },
         { "title": "Team", "text": "How one person and a team of agents make the site, and who decides.", "href": "/team" },
-        { "title": "How the site is built", "text": "The architecture, and how content gets onto the site.", "href": "/docs" },
+        { "title": "How the site is built", "text": "How it works, what checks it, and how to write for it.", "href": "/docs" },
         { "title": "Contribute", "text": "Suggest an article, a question, a tool or a new exam.", "href": "/contribute" },
         { "title": "Subscribe", "text": "Leave your email or GitHub username to hear about new work.", "href": "/subscribe" }
       ]
     },
     {
-      "title": "Your account",
-      "text": "Only if you want one.",
+      "title": "Your progress",
+      "text": "Kept in your browser. No account needed.",
       "pages": [
-        { "title": "Your profile", "text": "Sign in with GitHub or Google. You can read and practise without an account.", "href": "/profile" }
+        { "title": "Exams you’ve started", "text": "Carry on where you stopped, and see what’s left to review.", "href": "/profile" }
       ]
     }
   ]

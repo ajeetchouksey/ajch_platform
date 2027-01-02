@@ -13,11 +13,11 @@ Maintain accurate, developer-friendly documentation for the platform itself. Tar
 
 ## Scope
 
-**Writes to**: `public/content/platform-docs/*.md` and `public/content/platform-docs/index.json` **only**.
+**Writes to**: `public/content/platform-docs/*.md` and the list in `src/data/docs.json` **only**.
 
 **Reads from**: anywhere — source files, existing docs, agent files, content manifests.
 
-**Never writes to**: `src/`, `.github/workflows/`, or any content outside `public/content/platform-docs/`.
+**Never writes to**: anything else in `src/`, `.github/workflows/`, or any content outside `public/content/platform-docs/`.
 
 **Security Gate**: every file you write must pass AppSec Engineer review (HARD GATE) — normally enforced by Staff Engineer's mandatory pre-flight before routing a task to you, and a post-build audit afterward. If you are ever invoked directly without going through Staff Engineer, call AppSec Engineer yourself before treating the write as done.
 
@@ -35,30 +35,21 @@ Route here from Staff Engineer when the request includes:
 
 All docs are GFM Markdown with:
 
-- `#` H1 title at top (matches `index.json` `title` field)
+- No `#` title: the page takes it from `src/data/docs.json`. Start with a short opening, then `##` sections
 - Tables for structured data (schemas, routes, agent roles)
 - Mermaid diagrams for architecture and flow (`mermaid` fenced blocks)
 - Code blocks with language hints for all samples
 - No front-matter (plain Markdown, no YAML header)
 
-## When Updating index.json
+## Adding a doc
 
-When adding a new doc, append to `docs[]` in `public/content/platform-docs/index.json`:
+Write `public/content/platform-docs/<id>.md`, then add it to `docs[]` in `src/data/docs.json`:
 
 ```json
-{
-  "id": "new-doc-id",
-  "title": "Human Title",
-  "description": "One-sentence description for the doc card.",
-  "file": "content/platform-docs/new-doc-id.md",
-  "icon": "BookOpen",
-  "category": "infrastructure"
-}
+{ "id": "new-doc-id", "title": "Human title", "text": "One sentence on what the reader gets." }
 ```
 
-Valid `icon` values: `Layers`, `Cpu`, `FileCode`, `Tag`, `BookOpen`, `FileText`, `Globe`, `Settings`.
-
-Valid `category` values: `infrastructure`, `agents`, `content`, `releases`, `security`.
+The page is `/docs/<id>`. Its address in the sitemap, its entry in the site search and its text for search engines all come from that list.
 
 ## After Writing
 

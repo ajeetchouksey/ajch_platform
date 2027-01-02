@@ -232,5 +232,6 @@ const DEV_BYPASS_ADMIN_AUTH = import.meta.env.VITE_BYPASS_ADMIN_AUTH === 'true';
 // eslint-disable-next-line react-refresh/only-export-components
 export function useIsOwner(): boolean {
   const { user } = useAuth();
-  return DEV_BYPASS_ADMIN_AUTH || user?.login === OWNER_LOGIN;
+  // A Google user's login is only the first part of their email address, so it proves nothing here.
+  return DEV_BYPASS_ADMIN_AUTH || (user?.provider === 'github' && user.login === OWNER_LOGIN);
 }

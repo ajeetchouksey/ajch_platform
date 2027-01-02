@@ -1,4 +1,4 @@
-# Aarya — My AI Learning Hub
+# AaryaAI
 
 > **v3.5.0** · [aaryaai.dev](https://aaryaai.dev) · React 19 + TypeScript + Vite + Tailwind CSS v4 · Deployed on Cloudflare Pages
 
@@ -38,7 +38,7 @@ An AI-powered learning platform for practitioners building production AI systems
 |-------|-----------|
 | Framework | React 19 + TypeScript 5 |
 | Build | Vite 6 |
-| Styling | Tailwind CSS v4 + custom design system (`src/components/ui/`) |
+| Styling | Tailwind CSS v4 + `@aaryaai/brand/ui` |
 | Routing | React Router v7 |
 | Deployment | Cloudflare Pages + Cloudflare Workers (OG handler) |
 | CI/CD | GitHub Actions (ci · deploy · release · analytics-sync · codeql · dependency-review) |

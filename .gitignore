@@ -49,3 +49,6 @@ coverage/
 
 # SkillUp assets built locally by `npm run skillup:dev` (production builds them in the deploy)
 public/skillup-assets/
+
+# Pinned content repos checked out by the build (scripts/lib/content-sources.mjs)
+.content/

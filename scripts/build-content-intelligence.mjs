@@ -111,17 +111,9 @@ function countAgents() {
   return readdirSync(dir).filter((f) => f.endsWith('.md')).length;
 }
 
-// Route definitions moved from src/App.tsx (now a thin Suspense/Router
-// shell — see its own file) to src/app/router.tsx some time ago.
-// scripts/sync-stats.py's count_tools() still regex-scans the old file and
-// has been silently reporting 0 tools ever since — a second, independent
-// staleness bug beyond the one this whole script exists to fix.
 function countTools() {
-  const path = join(root, 'src', 'app', 'router.tsx');
-  if (!existsSync(path)) return 0;
-  const content = readFileSync(path, 'utf-8');
-  const matches = content.match(/path="\/tools\/[^"]+"/g);
-  return matches ? matches.length : 0;
+  const groups = JSON.parse(readFileSync(join(root, 'src', 'data', 'tools.json'), 'utf-8'));
+  return groups.reduce((n, g) => n + g.tools.length, 0);
 }
 
 function freshnessFor(manifest, vertical, fallback) {

@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { OLD_LOOK, checkText } from './check-brand.mjs';
+import { checkText } from './check-brand.mjs';
 
 const PAGE = 'src/features/new/Page.tsx';
 const STYLE = 'src/features/new/page.css';
@@ -33,10 +32,6 @@ test('comments and lines marked brand-ok are skipped', () => {
   assert.deepEqual(ids(PAGE, "const c = '#a78bfa'; // brand-ok:"), ['colour'], 'a reason is needed');
 });
 
-test('the earlier look is only checked for its words', () => {
-  assert.deepEqual(ids('src/components/Old.tsx', "<p className=\"glass-card uppercase\" style={{ color: '#fff' }}>100% free</p>"), ['free']);
-});
-
-test('the list of earlier pages has no leftovers', () => {
-  for (const path of OLD_LOOK) assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), `${path} is gone: take it out of OLD_LOOK`);
+test('files that cannot use the stylesheet are only checked for their words', () => {
+  assert.deepEqual(ids('scripts/lib/page-body.mjs', "<p style=\"color:#fff\">100% free</p>"), ['free']);
 });

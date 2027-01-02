@@ -18,7 +18,7 @@ npm run lint                 # eslint . (CI/pre-commit require --max-warnings=0)
 npm run build                # tsc -b && vite build && generate-og-shells + generate-sitemap
 npm run preview              # preview a production build
 npm run validate-content     # node scripts/validate-content.mjs — schema-checks public/content/**
-npm run check:brand           # node scripts/check-brand.mjs — brand rules on every page (also in CI and pre-commit); pages still on the old look are in its OLD_LOOK list
+npm run check:brand           # node scripts/check-brand.mjs — brand rules on every file under src/ (also in CI and pre-commit)
 npm run health                # node scripts/content-health-report.mjs — drift report (dup IDs, gaps)
 node scripts/build-content-intelligence.mjs  # regenerate public/content/stats.json + relationships.json (schema 2.0, all 6 verticals + freshness) — auto-runs via content-intelligence-sync.yml and promote-content.yml; supersedes the now-removed scripts/sync-stats.py
 node scripts/build-taxonomy.mjs  # regenerate public/content/taxonomy.json Tier-1 topics from .claude/skills/platform-vocabulary/SKILL.md
@@ -39,10 +39,9 @@ Pre-commit (husky + lint-staged) runs `eslint --fix --max-warnings=0` on `.ts`/`
 ## Architecture
 
 ### Frontend structure
-- `src/app/router.tsx` — all routes, lazily loaded per page (`React.lazy`). Route changes and nav entries are the *only* things `platform-engineer` (a narrow subagent) is allowed to touch (`App.tsx` routes / `Layout.tsx` nav) — everything else in `src/` routes through other specialists.
+- `src/app/router.tsx` — all routes, each page loaded only when opened (`React.lazy`). There is no shared layout component: each page brings its own `SiteShell` (`src/features/site/SiteShell.tsx`: header, footer, section colour). The header's links and the footer come from `src/features/site/`.
 - `src/features/<name>/pages/*` — feature modules (exams/skillup, blog, tools, interview, usecases, hol-labs, profile, community, analytics, docs, home).
-- `src/components/ui/` — the typed design-system primitive library (`GlassCard`, `Badge`, `Button`, `StatGrid`, `Timeline`, `Avatar`, `SectionHeader`, `Breadcrumb`, `VersionTag`, `ContentMeta`, `PulsingDot`), barrel-exported via `index.ts`, imported as `@/components/ui`. **Zero raw Tailwind variant strings are allowed outside this directory** — no raw hex colors, no ad-hoc badge/card class strings in page/feature components; those go through a primitive or a `VARIANT_MAP`. This is enforced by the `design-systems-engineer` subagent as a post-build audit gate, not by lint.
-- `src/components/*.tsx` (non-`ui/`) — domain-specific composite components (e.g. `Navbar`, `SearchModal`, `MermaidDiagram`, `SubscribeForm`) — these *may* wrap `ui/` primitives but own business/domain logic.
+- **Page parts** come from `@aaryaai/brand/ui` (`Section`, `Rows`, `Button`, `Flow`, ...); parts shared between pages of this site, and their styles (`ab-` classes), are in `src/features/site/`. The rules are in the brand rulebook (`ajch_brand/docs/BRAND.md`); `npm run check:brand` checks the ones a script can. The earlier library `src/components/ui/` was removed; agent files that still name it are out of date.
 - `src/lib/` — content loaders, adaptive-quiz engine, auth, analytics, GitHub stats, search, storage, scheduling. Owned by the `platform-dev-expert` subagent.
 - Path alias: `@/` → `src/` (set in `vite.config.ts` and mirrored in `tsconfig.app.json`).
 - Three separate `tsconfig`s compose the build: `tsconfig.app.json` (browser app), `tsconfig.node.json` (Vite/build tooling), `tsconfig.worker.json` (Cloudflare Worker code) — referenced from the root `tsconfig.json`.

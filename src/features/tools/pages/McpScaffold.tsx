@@ -86,7 +86,7 @@ function generateCode(config: ServerConfig, tools: ToolDef[]): string {
   lines.push('');
   lines.push(`const server = new McpServer({`);
   lines.push(`  name: "${serverName}",`);
-  lines.push(`  version: "${sanitizeName(config.version) || '1.0.0'}",`);
+  lines.push(`  version: ${JSON.stringify(config.version || '1.0.0')},`);
   lines.push(`});`);
   lines.push('');
 

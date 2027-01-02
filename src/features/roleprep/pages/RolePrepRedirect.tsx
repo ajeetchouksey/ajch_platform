@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { PageMessage, SiteShell } from '@/features/site/SiteShell';
 
 // Role Prep is its own app now (ajch_role_prep, roleprep.aaryaai.dev). In-app
 // navigation to /roleprep never reaches the edge Worker's 301, so the SPA sends
@@ -10,9 +11,8 @@ export default function RolePrepRedirect() {
     window.location.replace(ROLEPREP_URL);
   }, []);
   return (
-    <p className="p-8 text-slate-400">
-      Role Prep has its own home now:{' '}
-      <a className="text-violet-300 underline" href={ROLEPREP_URL}>roleprep.aaryaai.dev</a>
-    </p>
+    <SiteShell section="">
+      <PageMessage>Role Prep has its own site now: <a href={ROLEPREP_URL}>roleprep.aaryaai.dev</a></PageMessage>
+    </SiteShell>
   );
 }
