@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Button, Rows } from '@aaryaai/brand/ui';
 import { SiteShell } from '@/features/site/SiteShell';
-import { isProviderConfigured, useAuth, useIsOwner, type AuthProviderId } from '@/lib/auth';
 import { loadExamRegistry } from '@/lib/content-loader';
 import { readExamProgress } from '@/lib/skillup-resume';
 import { getSessions } from '@/lib/storage';
 import { useMeta } from '@/lib/useMeta';
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const PROVIDERS = ([['google', 'Google'], ['github', 'GitHub']] satisfies [AuthProviderId, string][]).filter(([id]) => isProviderConfigured(id));
 
 /** Names of the exams, from the catalogue. Until it has loaded, an exam shows its id. */
 function useExamNames() {
@@ -29,24 +26,11 @@ function readEarlier() {
   return [...exams];
 }
 
-function useEarlier() {
-  const [earlier, setEarlier] = useState(readEarlier);
-  // Signing in brings in results saved from another device.
-  useEffect(() => {
-    const update = () => setEarlier(readEarlier());
-    window.addEventListener('progress-updated', update);
-    return () => window.removeEventListener('progress-updated', update);
-  }, []);
-  return earlier;
-}
-
 export default function Profile() {
   useMeta({ title: 'Your progress', description: 'The exams you have started on AaryaAI, kept in your browser.', noindex: true });
-  const { user, isLoading, login, logout } = useAuth();
-  const isOwner = useIsOwner();
   const nameOf = useExamNames();
   const [exams] = useState(readExamProgress);
-  const earlier = useEarlier();
+  const [earlier] = useState(readEarlier);
 
   return (
     <SiteShell section="/profile">
@@ -65,27 +49,10 @@ export default function Profile() {
             }))} />
           ) : <div><p>You haven’t started an exam in this browser yet.</p><p className="ab-next-step"><Button href="/skillup">Choose an exam</Button></p></div>}
         </section>
-        {(earlier.length > 0 || user || PROVIDERS.length > 0) && (
+        {earlier.length > 0 && (
           <section className="ab-topic">
             <div><h2>Earlier quiz results</h2><p>From the quizzes AaryaAI had before the current exams.</p></div>
-            <div>
-              {earlier.length > 0 && <Rows items={earlier.map(([id, e]) => ({ title: nameOf(id), text: `${count(e.quizzes, 'quiz', 'quizzes')}, ${Math.round((100 * e.right) / e.asked)}% right` }))} />}
-              {user ? (
-                <div className="ab-next-step">
-                  <p>You’re signed in as {user.name || user.login}.{earlier.length === 0 && ' No earlier results are saved with this account.'}</p>
-                  <p className="ab-links">
-                    {isOwner && <Link to="/maintainer/dashboard">Site figures</Link>}
-                    <button type="button" className="ab-quiet" onClick={logout}>Sign out</button>
-                  </p>
-                </div>
-              ) : !isLoading && PROVIDERS.length > 0 && (
-                <div className={earlier.length ? 'ab-next-step' : undefined}>
-                  <p>If you saved results to an account, sign in to see them. You don’t need an account for anything else, and signing in doesn’t move your exam progress to another device.</p>
-                  <p className="ab-links">{PROVIDERS.map(([id, label]) => <button key={id} type="button" className="ab-quiet" onClick={() => login(id)}>Sign in with {label}</button>)}</p>
-                  {PROVIDERS.some(([id]) => id === 'github') && <p className="ab-source">GitHub asks you to allow access to your gists, because results were saved in a private gist of yours.</p>}
-                </div>
-              )}
-            </div>
+            <Rows items={earlier.map(([id, e]) => ({ title: nameOf(id), text: `${count(e.quizzes, 'quiz', 'quizzes')}, ${Math.round((100 * e.right) / e.asked)}% right` }))} />
           </section>
         )}
       </div>
