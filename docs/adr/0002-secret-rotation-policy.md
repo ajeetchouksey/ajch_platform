@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-08-23
+- **Update (2027-01-02)**: sign-in was removed; `GH_CLIENT_ID` and `GH_CLIENT_SECRET` no longer apply.
 - **Update (2026-12-31)**: `/mentor/*`, the GA4 proxy and the Cloudflare monitor Worker were removed; their secrets no longer apply.
 - **Update (2026-09-08)**: `/mentor/*` no longer calls Anthropic — it runs on
   Cloudflare Workers AI (open-weight Llama models via the `[ai]` binding, no

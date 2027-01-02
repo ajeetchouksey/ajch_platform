@@ -22,7 +22,7 @@ export function useSubscribe() {
     if (!WORKER_URL || !(channel === 'gh' ? GH_RE : EMAIL_RE).test(clean)) { setState('invalid'); return; }
     setState('loading');
     try {
-      const res = await fetch(WORKER_URL, {
+      const res = await fetch(`${WORKER_URL}/subscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: channel === 'gh' ? 'github' : 'email', value: clean }),
