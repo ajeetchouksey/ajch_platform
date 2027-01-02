@@ -288,3 +288,15 @@
 @media (min-width: 1000px) { .ab-contribute { max-width: 1240px; padding-right: 380px; } }
 .aa-page .ab-links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 19px; }
 .aa-page .ab-title .aa-lead { margin-top: 18px; }
+
+/* Ajeet's page, your progress and the figures */
+.ab-person-page { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.ab-photo { justify-self: end; width: min(100%, 380px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 28px; background: var(--aa-soft); }
+.aa-page .ab-bio { margin-top: 24px; font-size: 19px; line-height: 1.6; max-width: 58ch; }
+.aa-page .ab-person-page .ab-links { margin-top: 24px; }
+.aa-page .ab-next-step { margin-top: 28px; }
+.aa-page .ab-next-step .ab-links, .aa-page p + .ab-links { margin-top: 20px; }
+.ab-figures > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; }
+.aa-page .ab-figures dt { font-weight: 400; }
+.aa-page .ab-figures dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .ab-person-page { grid-template-columns: minmax(0, 1fr); } .ab-photo { justify-self: start; width: 220px; order: -1; } }

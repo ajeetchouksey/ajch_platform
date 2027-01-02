@@ -20,12 +20,13 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { loadBlogIndex, loadBlogPostText, blogAssetUrl, loadSkillupCatalog, loadSkillupQuestionFile as loadSkillupJson, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
 import { AUTHOR, BRAND, SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
+import docs from '../src/data/docs.json' with { type: 'json' };
 import sections from '../src/data/sections.json' with { type: 'json' };
 import toolGroups from '../src/data/tools.json' with { type: 'json' };
 import maintainer from '../src/data/maintainer.json' with { type: 'json' };
 import { articleText } from './lib/article-text.mjs';
 import { articleEntries, examEntry, labEntry, pageEntries, toolEntries, useCaseEntry } from './lib/search-index.mjs';
-import { addPageBody, articleBody, authorBody, labBody, listBody, useCaseBody } from './lib/page-body.mjs';
+import { addPageBody, articleBody, authorBody, docBody, labBody, listBody, useCaseBody } from './lib/page-body.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root      = join(__dirname, '..');
@@ -117,9 +118,12 @@ for (const route of STATIC_ROUTES.filter(r => r.title)) {
 // The search page has nothing of its own to list in a search engine.
 writeShell('search', renderShell(template, { url: `${SITE}/search`, title: `Search | ${BRAND.name}`, description: 'Search the articles, use cases, labs, exams and tools on AaryaAI.', type: 'website', noindex: true }));
 count++;
-const found = [...pageEntries(sections), ...toolEntries(toolGroups)];
+const docPages = docs.docs.map((d) => ({ href: `/docs/${d.id}`, title: d.title, text: d.text }));
+const found = [...pageEntries(sections), ...pageEntries({ groups: [{ pages: docPages }] }), ...toolEntries(toolGroups)];
 
 fillPage('/maintainer', authorBody(maintainer));
+for (const d of docs.docs) fillPage(`/docs/${d.id}`, docBody(d, readFileSync(join(root, 'public', 'content', 'platform-docs', `${d.id}.md`), 'utf-8')));
+fillListPage('/docs', docPages);
 fillListPage('/home', sections.groups.flatMap((g) => g.pages).map(({ href, title, text }) => ({ href, title, text })), { look: 'site' });
 fillListPage('/tools', toolGroups.flatMap((g) => g.tools).map((t) => ({ href: `/tools/${t.id}`, title: t.title, text: t.description })), { look: 'site' });
 

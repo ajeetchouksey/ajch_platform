@@ -37,14 +37,12 @@
   },
   "dependencies": {
     "@aaryaai/brand": "github:ajeetchouksey/ajch_brand#0e7f9da9629ad0460aa6cc4d196e196567b087b9",
-    "@types/react-syntax-highlighter": "^15.5.13",
     "lucide-react": "^1.28.0",
     "mermaid": "^11.16.1",
     "react": "^19.2.6",
     "react-dom": "^19.2.8",
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.18.2",
-    "react-syntax-highlighter": "^16.1.1",
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1"
   },
@@ -58,7 +56,6 @@
     "@cloudflare/workers-types": "^5.20260710.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.62.1",
-    "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",

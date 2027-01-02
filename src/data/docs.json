@@ -1,0 +1,11 @@
+{
+  "title": "How the site is built",
+  "lead": "AaryaAI is made in the open. See how it works, and how to write for it.",
+  "docs": [
+    { "id": "architecture", "title": "How AaryaAI works", "text": "Where the content is, how a change reaches the site, and what checks it." },
+    { "id": "write-an-article", "title": "Write an article", "text": "From an issue on GitHub to your name on a published article." },
+    { "id": "write-a-use-case", "title": "Write a use case", "text": "The parts of an agent design, and how to add one." },
+    { "id": "write-a-lab", "title": "Write a lab", "text": "What every step needs, and how to add a lab." },
+    { "id": "write-exam-content", "title": "Write exam questions and lessons", "text": "Where the files are, and what makes a question worth answering." }
+  ]
+}

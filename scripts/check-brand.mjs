@@ -5,7 +5,7 @@
  *   npm run check:brand              every file of the site
  *   npm run check:brand -- <files>   only these files
  *
- * Every file under src/ is checked unless it is in OLD_LOOK, so a new page is covered from the start.
+ * Every file under src/ is checked, so a new page is covered from the start.
  * When a line breaks a rule on purpose, put "brand-ok: <reason>" on it or on the line above.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -14,29 +14,16 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../..');
 
-/** Pages and parts still on the earlier dark look. Only the wording rules apply to them. Take a line out when a page moves; never add one. */
-export const OLD_LOOK = [
-  'src/index.css',
-  'src/app/',
-  'src/components/',
-  'src/features/analytics/',
-  'src/features/docs/',
-  'src/features/profile/pages/Profile.tsx',
-  'src/features/roleprep/',
-  'src/pages/AuthCallback.tsx',
-  'src/pages/Docs.tsx',
-];
-
 /** Files that can't use the brand's CSS variables. The wording rules apply to them too. */
 const PLAIN_VALUES = [
   'index.html', 'scripts/lib/', // read before, or without, the stylesheet
-  'src/lib/',                   // colours for the earlier look, and a drawn avatar
+  'src/lib/',                   // diagram colours and a drawn avatar
 ];
 
 const COLOUR = /(?<![\w&])#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b(?![\w-])|\b(?:rgba?|hsla?)\(/i;
 const isStyle = (file) => file.endsWith('.css');
 
-/** `wording` rules also apply to the earlier look. A test gets the line and the file, and returns true for a problem. */
+/** `wording` rules also apply to the files in PLAIN_VALUES. A test gets the line and the file, and returns true for a problem. */
 export const RULES = [
   { id: 'name', wording: true, test: (l) => /Aarya\s*(?:—|–|-|&mdash;)\s*My AI Learning Hub/i.test(l), fix: 'The name is AaryaAI, or "AaryaAI by Ajeet Chouksey".' },
   { id: 'free', wording: true, test: (l) => /\bfree (?:forever|for ever|exam|course|practice|lab|tool|resource|account)|\b(?:for|100%|completely|always|totally) free\b(?![ -]tier)/i.test(l), fix: 'Don’t call the site "free". Say what people can do there.' },
@@ -49,11 +36,11 @@ export const RULES = [
 
 /** All problems in one file. Comment lines and lines marked brand-ok are skipped. */
 export function checkText(file, text) {
-  const old = [...OLD_LOOK, ...PLAIN_VALUES].some((p) => file.startsWith(p));
+  const plain = PLAIN_VALUES.some((p) => file.startsWith(p));
   const lines = text.split(/\r?\n/);
   return lines.flatMap((line, i) => {
     if (/^\s*(?:\/\/|\/?\*|\{\/\*)/.test(line) || /brand-ok: \S/.test(line) || /brand-ok: \S/.test(lines[i - 1] ?? '')) return [];
-    return RULES.filter((r) => (r.wording || !old) && r.test(line, file)).map((r) => ({ file, line: i + 1, rule: r.id, fix: r.fix, text: line.trim().slice(0, 120) }));
+    return RULES.filter((r) => (r.wording || !plain) && r.test(line, file)).map((r) => ({ file, line: i + 1, rule: r.id, fix: r.fix, text: line.trim().slice(0, 120) }));
   });
 }
 

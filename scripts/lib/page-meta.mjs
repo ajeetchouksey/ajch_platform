@@ -7,6 +7,7 @@ import brand from '../../src/data/brand.json' with { type: 'json' };
 import maintainer from '../../src/data/maintainer.json' with { type: 'json' };
 import sections from '../../src/data/sections.json' with { type: 'json' };
 import toolGroups from '../../src/data/tools.json' with { type: 'json' };
+import docs from '../../src/data/docs.json' with { type: 'json' };
 import landing from '../../src/features/landing/meta.json' with { type: 'json' };
 
 export const BRAND = brand;
@@ -38,7 +39,8 @@ export const STATIC_ROUTES = [
   { path: '/usecases', changefreq: 'weekly', priority: '0.8', title: 'Enterprise AI use cases', description: 'Worked designs for AI agents in real companies: the problem, the architecture, each step, who decides, and where it fails.' },
   { path: '/tools', changefreq: 'monthly', priority: '0.7', title: 'Tools for building AI agents', description: 'Small tools for building with language models. They run in your browser, and nothing you type is sent anywhere.' },
   ...toolGroups.flatMap((g) => g.tools).map((t) => ({ path: `/tools/${t.id}`, changefreq: 'monthly', priority: '0.6', title: t.title, description: t.description })),
-  { path: '/docs', changefreq: 'monthly', priority: '0.6', title: 'Platform Docs', description: 'Architecture guides, how-it-works pages, and the agent ecosystem reference for AaryaAI.' },
+  { path: '/docs', changefreq: 'monthly', priority: '0.6', title: docs.title, description: docs.lead },
+  ...docs.docs.map((d) => ({ path: `/docs/${d.id}`, changefreq: 'monthly', priority: '0.4', title: d.title, description: d.text })),
   { path: '/contribute', changefreq: 'monthly', priority: '0.5', title: 'Contribute', description: 'Suggest an exam question, an article, a tool or a new exam for AaryaAI. You need a GitHub account.' },
   { path: '/maintainer', changefreq: 'monthly', priority: '0.6', title: 'Ajeet Chouksey, AI and Cloud Architect', description: 'Ajeet Chouksey writes AaryaAI: articles, agent designs and guided labs on Azure AI, agents and DevOps. Background, projects and how to get in touch.' },
   { path: '/home', changefreq: 'monthly', priority: '0.4', title: sections.title, description: sections.lead },

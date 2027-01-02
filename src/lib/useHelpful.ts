@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { emitContentHelpful } from '@/lib/engagement-events';
 
 const WORKER_URL = (import.meta.env.VITE_SUBSCRIBE_WORKER_URL as string | undefined) ?? '';
 
@@ -45,7 +44,6 @@ export function useHelpful(contentId: string) {
           body: JSON.stringify({ contentId }),
         }).catch(() => {});
       }
-      emitContentHelpful(contentId); // notify GrowthPrompt — no silent external side effects
     }
   };
   return { vote, count, cast };

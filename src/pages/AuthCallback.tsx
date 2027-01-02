@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { PageMessage, SiteShell } from '@/features/site/SiteShell';
+import { useMeta } from '@/lib/useMeta';
 import { useAuth, type AuthProviderId } from '@/lib/auth';
 
 /**
@@ -15,6 +17,7 @@ import { useAuth, type AuthProviderId } from '@/lib/auth';
  *    other action, so the token never lingers in the address bar or history
  */
 export default function AuthCallback() {
+  useMeta({ title: 'Signing in', noindex: true });
   const navigate = useNavigate();
   const { loginWithToken } = useAuth();
   const [error, setError] = useState<string | null>(null);
@@ -32,19 +35,19 @@ export default function AuthCallback() {
     const provider = (params.get('provider') as AuthProviderId | null) ?? 'github';
 
     if (errParam) {
-      setError(errParam === 'access_denied' ? 'You declined the authorization request.' : `OAuth error: ${errParam}`); // eslint-disable-line react-hooks/set-state-in-effect
+      setError(errParam === 'access_denied' ? 'You chose not to give access.' : 'The sign-in service reported a problem. Please try again.'); // eslint-disable-line react-hooks/set-state-in-effect
       return;
     }
 
     if (!token || !state) {
-      setError('Missing token or state in callback. Please try again.');
+      setError('The sign-in didn’t finish. Please try again.');
       return;
     }
 
     // CSRF: verify state matches the nonce stored before redirect
     const expectedState = sessionStorage.getItem('oauth_state');
     if (!expectedState || state !== expectedState) {
-      setError('Invalid state parameter. Possible CSRF — please try again.');
+      setError('This sign-in didn’t start in this browser tab, so it was stopped. Please start again.');
       return;
     }
     sessionStorage.removeItem('oauth_state');
@@ -57,36 +60,22 @@ export default function AuthCallback() {
       if (ok) {
         navigate(returnPath, { replace: true });
       } else {
-        setError('Token was accepted by GitHub but user info could not be loaded. Please try again.');
+        setError('Your account details didn’t load. Please try again.');
       }
     });
     // Deliberately don't include loginWithToken/navigate in deps — fires once
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4">
-        <div className="max-w-md w-full bg-slate-900 border border-red-800/40 rounded-2xl p-8 text-center space-y-4">
-          <p className="text-red-400 font-semibold text-lg">Sign-in failed</p>
-          <p className="text-slate-400 text-sm">{error}</p>
-          <a
-            href="/"
-            className="inline-block mt-2 px-5 py-2 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-colors"
-          >
-            Return home &amp; try again
-          </a>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950">
-      <div className="flex flex-col items-center gap-3">
-        <span className="w-8 h-8 border-2 border-violet-400 border-t-transparent rounded-full animate-spin" />
-        <p className="text-slate-400 text-sm">Completing sign-in…</p>
-      </div>
-    </div>
+    <SiteShell section="/profile">
+      {error ? (
+        <div className="aa-wrap ab-message" role="alert">
+          <h1>You’re not signed in</h1>
+          <p>{error}</p>
+          <Link to="/profile">Try again</Link>
+        </div>
+      ) : <PageMessage>Signing you in…</PageMessage>}
+    </SiteShell>
   );
 }

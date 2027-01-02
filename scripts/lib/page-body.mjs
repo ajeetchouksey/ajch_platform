@@ -17,36 +17,29 @@ import { AUTHOR } from './page-meta.mjs';
 export const STATIC_PAGE_ID = 'static-page';
 const ROOT = '<div id="root"></div>';
 
-// Inline, because it must work before (or without) the app's stylesheet.
-const CSS = `#${STATIC_PAGE_ID}{position:fixed;inset:0;z-index:9999;overflow:auto;background:#0e1a2d;color:#e2e8f0;font:17px/1.65 Barlow,system-ui,sans-serif}`
+// Inline, because it must work before (or without) the app's stylesheet. Light or dark with the visitor's
+// setting, so the text looks like the page that replaces it. Links are indigo, and pink on articles.
+const pageCss = (articles) => `#${STATIC_PAGE_ID}{position:fixed;inset:0;z-index:9999;overflow:auto;color-scheme:light dark;background:light-dark(#fff,#0c0f1c);color:light-dark(#11152f,#f2f4fb);font:18px/1.7 "Instrument Sans",system-ui,sans-serif}`
   + `#${STATIC_PAGE_ID}>*{max-width:46rem;margin-inline:auto;padding-inline:1.25rem}`
   + `#${STATIC_PAGE_ID} nav{padding-block:1rem;display:flex;gap:1.25rem;flex-wrap:wrap}`
   + `#${STATIC_PAGE_ID} main{padding-bottom:4rem}`
-  + `#${STATIC_PAGE_ID} h1{font-size:2rem;line-height:1.2;font-weight:700;margin:1rem 0}`
+  + `#${STATIC_PAGE_ID} h1{font-size:2.4rem;line-height:1.08;font-weight:600;letter-spacing:-.035em;margin:1rem 0}`
   + `#${STATIC_PAGE_ID} h2,#${STATIC_PAGE_ID} h3{font-size:1.3rem;font-weight:700;margin:2rem 0 .5rem}`
   + `#${STATIC_PAGE_ID} p,#${STATIC_PAGE_ID} li{margin:.6rem 0}`
   + `#${STATIC_PAGE_ID} ul,#${STATIC_PAGE_ID} ol{padding-left:1.4rem;list-style:revert}`
-  + `#${STATIC_PAGE_ID} a{color:#a99bff}`
-  + `#${STATIC_PAGE_ID} img{max-width:100%;height:auto}`
-  + `#${STATIC_PAGE_ID} pre{overflow:auto;padding:1rem;background:#020617;border-radius:.5rem;font-size:.85rem}`
-  + `#${STATIC_PAGE_ID} table{display:block;overflow:auto}#${STATIC_PAGE_ID} td,#${STATIC_PAGE_ID} th{padding:.35rem .7rem;border:1px solid #334155}`;
-
-// The new pages are light or dark with the visitor's setting, so their text looks like the page that replaces it.
-// Links are indigo, and pink on articles.
-const pageCss = (articles) => `#${STATIC_PAGE_ID}{color-scheme:light dark;background:light-dark(#fff,#0c0f1c);color:light-dark(#11152f,#f2f4fb);font:18px/1.7 "Instrument Sans",system-ui,sans-serif}`
-  + `#${STATIC_PAGE_ID} h1{font-size:2.4rem;line-height:1.08;font-weight:600;letter-spacing:-.035em}`
   + `#${STATIC_PAGE_ID} a{color:${articles ? 'light-dark(#9f005f,#f7a4c6)' : 'light-dark(#4c3fbd,#b6baff)'}}`
-  + `#${STATIC_PAGE_ID} pre{background:#11152f;color:#eef0f8;border-radius:18px}`
-  + `#${STATIC_PAGE_ID} td,#${STATIC_PAGE_ID} th{border-color:light-dark(#dde1eb,#2a3047)}`;
+  + `#${STATIC_PAGE_ID} img{max-width:100%;height:auto}`
+  + `#${STATIC_PAGE_ID} pre{overflow:auto;padding:1rem;background:#11152f;color:#eef0f8;border-radius:18px;font-size:.85rem}`
+  + `#${STATIC_PAGE_ID} table{display:block;overflow:auto}#${STATIC_PAGE_ID} td,#${STATIC_PAGE_ID} th{padding:.35rem .7rem;border:1px solid light-dark(#dde1eb,#2a3047)}`;
 
-/** Puts the page text next to the empty app root. `look` is 'articles', 'site' (the other new pages) or nothing (old dark pages). Throws if the template changed, so a page can't silently ship empty. */
-export function addPageBody(html, body, { look } = {}) {
+/** Puts the page text next to the empty app root. `look` is 'articles' or 'site'. Throws if the template changed, so a page can't silently ship empty. */
+export function addPageBody(html, body, { look = 'site' } = {}) {
   if (!html.includes(ROOT)) throw new Error('addPageBody: no empty #root in dist/index.html');
   const markup = renderToStaticMarkup(h('div', { id: STATIC_PAGE_ID },
     h('nav', { 'aria-label': 'Sections' }, [['/', 'AaryaAI'], ['/blog', 'Articles'], ['/usecases', 'Use cases'], ['/hol-labs', 'Labs'], ['/skillup', 'Exams'], ['/tools', 'Tools']]
       .map(([href, label]) => h('a', { key: href, href }, label))),
     h('main', null, body)));
-  return html.replace(ROOT, () => `${ROOT}\n    <style>${CSS}${look ? pageCss(look === 'articles') : ''}</style>\n    ${markup}`);
+  return html.replace(ROOT, () => `${ROOT}\n    <style>${pageCss(look === 'articles')}</style>\n    ${markup}`);
 }
 
 /** Markdown as the app shows it, minus raw HTML and diagrams (which need JavaScript to draw). */
@@ -115,14 +108,18 @@ export function labBody(lab) {
 
 export function authorBody(m) {
   return [
-    h('h1', { key: 'h' }, m.name),
+    h('h1', { key: 'h' }, AUTHOR.name),
     h('p', { key: 't' }, `${m.title}, ${m.location}`),
     h('p', { key: 'b' }, m.bio),
     section('Find me', list(m.links.map((l) => h('a', { href: l.url, rel: 'me' }, l.label)))),
-    section('Current focus', list(m.focusAreas)),
+    section('Current work', list(m.focusAreas.map((f) => `${f.title}: ${f.text}`))),
     section('Projects', list(m.featuredProjects.map((p) => [h('a', { key: 'a', href: p.url }, p.name), `: ${p.description}`]))),
     section('Certifications', list(m.certifications.map((c) => `${c.title}, ${c.issuer}, ${c.year}`))),
   ];
+}
+
+export function docBody(doc, md) {
+  return [h('h1', { key: 'h' }, doc.title), h('article', { key: 'a' }, markdown(md))];
 }
 
 /** A list page: every item is a link, so crawlers can reach all of them. */
