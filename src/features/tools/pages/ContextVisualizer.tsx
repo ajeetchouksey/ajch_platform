@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from 'react';
-import { Eye, Plus, Trash2, Info, AlertTriangle } from 'lucide-react';
+import { Plus, Trash2, Info, AlertTriangle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   countTokens,
@@ -36,10 +36,10 @@ const ROLE_CONFIG: Record<Role, {
   },
   user: {
     label: 'User',
-    color: 'text-blue-400',
-    bg: 'bg-blue-500/10',
-    border: 'border-blue-500/30',
-    barColor: 'bg-blue-500',
+    color: 'text-sky-400',
+    bg: 'bg-sky-500/10',
+    border: 'border-sky-500/30',
+    barColor: 'bg-sky-500',
     placeholder: 'What is the maximum context window for Claude 3.5 Sonnet?',
   },
   assistant: {
@@ -85,7 +85,7 @@ function StackedBar({ turns, contextWindow }: { turns: Turn[]; contextWindow: nu
       </div>
 
       {/* Legend + totals */}
-      <div className="flex items-center justify-between flex-wrap gap-2 text-[10px]">
+      <div className="flex items-center justify-between flex-wrap gap-2 text-xs">
         <div className="flex items-center gap-3">
           {ROLES.map(role => {
             const roleTurns = turns.filter(t => t.role === role);
@@ -101,7 +101,7 @@ function StackedBar({ turns, contextWindow }: { turns: Turn[]; contextWindow: nu
             );
           })}
         </div>
-        <span className={`font-mono font-bold ${
+        <span className={`font-mono font-semibold ${
           level === 'danger' ? 'text-red-400' :
           level === 'warn'   ? 'text-amber-400' : 'text-slate-400'
         }`}>
@@ -111,12 +111,12 @@ function StackedBar({ turns, contextWindow }: { turns: Turn[]; contextWindow: nu
 
       {/* Warning */}
       {level !== 'ok' && (
-        <div className={`flex items-center gap-1.5 text-[10px] ${
+        <div className={`flex items-center gap-1.5 text-xs ${
           level === 'danger' ? 'text-red-400' : 'text-amber-400'
         }`}>
           <AlertTriangle size={10} />
           {level === 'danger'
-            ? 'Over 90% — near context limit. Oldest messages will be truncated.'
+            ? 'Over 90% — near context limit. Shorten or summarise the conversation.'
             : 'Over 75% — approaching context limit. Monitor usage.'}
         </div>
       )}
@@ -146,10 +146,10 @@ function TurnRow({ turn, index, onUpdate, onDelete, onRoleChange }: TurnRowProps
   };
 
   return (
-    <div className={`glass-card rounded-xl border ${cfg.border} p-3 space-y-2`}>
+    <div className={`ab-panel rounded-xl border ${cfg.border} p-3 space-y-2`}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-slate-600 font-mono w-4 text-right">{index + 1}</span>
+          <span className="text-xs text-slate-600 font-mono w-4 text-right">{index + 1}</span>
           {/* Role selector */}
           <div className="flex gap-1">
             {ROLES.map(r => (
@@ -158,7 +158,7 @@ function TurnRow({ turn, index, onUpdate, onDelete, onRoleChange }: TurnRowProps
                 onClick={() => onRoleChange(turn.id, r)}
                 aria-pressed={turn.role === r}
                 aria-label={`Set role to ${ROLE_CONFIG[r].label}`}
-                className={`px-2 py-0.5 rounded text-[10px] font-medium border transition-all duration-150 ${
+                className={`px-2 py-0.5 rounded text-xs font-medium border transition-all duration-150 ${
                   turn.role === r
                     ? `${ROLE_CONFIG[r].bg} ${ROLE_CONFIG[r].border} ${ROLE_CONFIG[r].color}`
                     : 'bg-slate-800/60 border-slate-700/40 text-slate-500 hover:text-slate-400'
@@ -170,7 +170,7 @@ function TurnRow({ turn, index, onUpdate, onDelete, onRoleChange }: TurnRowProps
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full
+          <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-full
             bg-slate-800 border border-slate-700/60 ${cfg.color}`}>
             {formatNumber(turn.tokens)} tok
           </span>
@@ -228,30 +228,10 @@ export default function ContextVisualizer() {
   };
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
-
-      {/* Header */}
-      <div className="space-y-1">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/25
-            flex items-center justify-center shrink-0">
-            <Eye size={18} className="text-blue-400" />
-          </div>
-          <div>
-            <p className="page-eyebrow">Developer Tools</p>
-            <h1 className="text-xl font-bold tracking-tight">
-              Context <span className="heading-gradient">Visualizer</span>
-            </h1>
-          </div>
-        </div>
-        <p className="text-sm text-slate-400 pl-11.5">
-          Build a multi-turn conversation and see exactly how your context window fills up.
-        </p>
-      </div>
-
+    <div className="space-y-6">
       {/* Model selector */}
-      <div className="glass-card rounded-xl p-4 space-y-3">
-        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Model</p>
+      <div className="ab-panel rounded-xl p-4 space-y-3">
+        <p className="text-xs font-semibold text-slate-500">Model</p>
         <div className="flex flex-wrap gap-2">
           {MODELS.map(m => (
             <button
@@ -270,10 +250,10 @@ export default function ContextVisualizer() {
 
         <StackedBar turns={turns} contextWindow={selectedModel.contextWindow} />
 
-        <div className="flex items-center justify-between pt-1 border-t border-slate-800/60 text-[11px]">
+        <div className="flex items-center justify-between pt-1 border-t border-slate-700/60 text-xs">
           <span className="text-slate-500">
             Remaining capacity:
-            <span className={`ml-1.5 font-mono font-bold ${remaining < 0 ? 'text-red-400' : 'text-slate-300'}`}>
+            <span className={`ml-1.5 font-mono font-semibold ${remaining < 0 ? 'text-red-400' : 'text-slate-300'}`}>
               {formatNumber(Math.max(remaining, 0))} tokens
             </span>
           </span>
@@ -324,18 +304,18 @@ export default function ContextVisualizer() {
       </div>
 
       {/* Summary row */}
-      <div className="glass-card rounded-xl p-4 grid grid-cols-3 gap-3 text-center">
+      <div className="ab-panel rounded-xl p-4 grid grid-cols-3 gap-3 text-center">
         <div>
-          <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-1">Turns</p>
-          <p className="text-xl font-bold font-mono text-white">{turns.length}</p>
+          <p className="text-xs text-slate-500 mb-1">Turns</p>
+          <p className="text-xl font-semibold font-mono text-slate-200">{turns.length}</p>
         </div>
         <div>
-          <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-1">Total Tokens</p>
-          <p className="text-xl font-bold font-mono text-white">{formatNumber(totalTokens)}</p>
+          <p className="text-xs text-slate-500 mb-1">Total Tokens</p>
+          <p className="text-xl font-semibold font-mono text-slate-200">{formatNumber(totalTokens)}</p>
         </div>
         <div>
-          <p className="text-[10px] text-slate-500 uppercase tracking-widest mb-1">Remaining</p>
-          <p className={`text-xl font-bold font-mono ${remaining < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
+          <p className="text-xs text-slate-500 mb-1">Remaining</p>
+          <p className={`text-xl font-semibold font-mono ${remaining < 0 ? 'text-red-400' : 'text-emerald-400'}`}>
             {formatNumber(Math.max(remaining, 0))}
           </p>
         </div>
@@ -343,11 +323,11 @@ export default function ContextVisualizer() {
 
       {/* Info note */}
       <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-slate-900/40
-        border border-slate-800/50 text-[11px] text-slate-500">
+        border border-slate-700/50 text-xs text-slate-500">
         <Info size={13} className="shrink-0 mt-0.5 text-slate-600" />
         <p>
           <span className="text-slate-400 font-medium">CCA-F Domain 5 — Context Management:</span>
-          {' '}When a conversation exceeds the context window, Claude truncates the oldest messages.
+          {' '}The API doesn’t shorten a conversation for you: a prompt longer than the window returns an error, so summarise or drop old turns yourself.
           Use this visualizer to understand your token budget before making API calls.
           Token counts are approximated (±5%) — see{' '}
           <Link to="/tools/token-counter" className="text-blue-400 hover:text-blue-300 underline underline-offset-2">

@@ -712,7 +712,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                 </div>
                 <div className="shrink-0 w-full sm:w-auto">
                   {import.meta.env.VITE_CONVERTKIT_FORM_ID
-                    ? <SubscribeForm compact />
+                    ? <SubscribeForm />
                     : (
                       <Link
                         to="/subscribe"

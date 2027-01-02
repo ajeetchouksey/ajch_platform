@@ -10,7 +10,7 @@
  * This is the ONE canonical list of each tool's id/title/keywords, replacing
  * src/components/RelatedContent.tsx's hardcoded TOOLS_MAP as the source of
  * truth (that component is scheduled for retirement — ajch_food_for_thoughts
- * #42 — once ComputedRelatedList covers everywhere it covered). Keywords are
+ * #42 — once useRelationships covers everywhere it covered). Keywords are
  * copied verbatim from TOOLS_MAP at the time this file was created; resolve
  * them through scripts/lib/taxonomy.mjs's buildAliasIndex() to get real
  * taxonomyIds — do NOT hand-assign taxonomyIds here, that reintroduces the

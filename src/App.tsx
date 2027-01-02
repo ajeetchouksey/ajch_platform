@@ -18,6 +18,11 @@ const HolLabsCatalog = lazy(() => import('@/features/hol-labs/pages/HolLabsCatal
 const HolLabDetail = lazy(() => import('@/features/hol-labs/pages/HolLabDetail'));
 const UseCasesCatalog = lazy(() => import('@/features/usecases/pages/UseCasesCatalog'));
 const UseCaseDetail = lazy(() => import('@/features/usecases/pages/UseCaseDetail'));
+const Tools = lazy(() => import('@/features/tools/pages/Tools'));
+const ToolPage = lazy(() => import('@/features/tools/pages/ToolPage'));
+const Team = lazy(() => import('@/features/profile/pages/Team'));
+const Contribute = lazy(() => import('@/features/community/pages/Contribute'));
+const Subscribe = lazy(() => import('@/pages/Subscribe'));
 const SkillUpHost = lazy(() => import('@/features/skillup/SkillUpHost'));
 
 function GATracker() {
@@ -50,7 +55,7 @@ function AuthMerger() {
   return null;
 }
 
-const CONTENT_PAGE = /^\/(?:(?:blog|skillup)(?:\/.*)?|(?:hol-labs|usecases)(?:\/[^/]*)?)\/?$/;
+const CONTENT_PAGE = /^\/(?:(?:blog|skillup)(?:\/.*)?|(?:hol-labs|usecases|tools)(?:\/[^/]*)?|team|contribute|subscribe)\/?$/;
 
 /** Landing pages and content pages fill the window; every other address keeps the old site layout. */
 function Site() {
@@ -69,6 +74,11 @@ function Site() {
           <Route path="/hol-labs/:id" element={<HolLabDetail />} />
           <Route path="/usecases" element={<UseCasesCatalog />} />
           <Route path="/usecases/:id" element={<UseCaseDetail />} />
+          <Route path="/tools" element={<Tools />} />
+          <Route path="/tools/:id" element={<ToolPage />} />
+          <Route path="/team" element={<Team />} />
+          <Route path="/contribute" element={<Contribute />} />
+          <Route path="/subscribe" element={<Subscribe />} />
           <Route path="/skillup/*" element={<SkillUpHost />} />
         </Routes>
       </Suspense>

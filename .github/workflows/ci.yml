@@ -37,6 +37,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Brand check
+        run: npm run check:brand
+
       - name: Test
         run: npm run test -- --run
 

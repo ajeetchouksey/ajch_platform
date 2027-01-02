@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Write a prompt",
+    "text": "Draft it, borrow a structure, and try it with real input.",
+    "tools": [
+      { "id": "system-prompt-builder", "title": "System Prompt Builder", "description": "Fill in role, rules, examples and output, and copy a system prompt with Claude’s XML tags." },
+      { "id": "prompt-library", "title": "Prompt Library", "description": "System prompts for common jobs. Read the whole prompt, then copy it or adapt it." },
+      { "id": "prompt-tester", "title": "Prompt Tester", "description": "Put a system prompt and a message together, and copy the request for the Claude or OpenAI API." }
+    ]
+  },
+  {
+    "title": "Fit the context",
+    "text": "See what fills the window before the model does.",
+    "tools": [
+      { "id": "token-counter", "title": "Token Counter", "description": "Estimate the tokens in each part of a prompt, and how much of the context window they use." },
+      { "id": "context-visualizer", "title": "Context Visualizer", "description": "Add system, user and assistant turns, and watch a conversation fill the context window." },
+      { "id": "rag-chunk-visualizer", "title": "RAG Chunk Visualizer", "description": "Paste a text and compare how fixed-size, sentence, paragraph and recursive chunking split it." }
+    ]
+  },
+  {
+    "title": "Give an agent a tool",
+    "text": "Describe the tool so the model knows when to call it.",
+    "tools": [
+      { "id": "tool-schema-builder", "title": "Tool Schema Builder", "description": "Describe a tool and its parameters, and copy the JSON schema or the TypeScript interface." },
+      { "id": "mcp-scaffold", "title": "MCP Scaffold", "description": "Name your tools, and get the starting code for an MCP server in TypeScript or Python." }
+    ]
+  },
+  {
+    "title": "Know the cost",
+    "text": "Work out the bill before you choose a model.",
+    "tools": [
+      { "id": "model-cost-calc", "title": "Model Cost Calculator", "description": "Enter tokens and requests, and compare what the same work costs on different models." }
+    ]
+  }
+]

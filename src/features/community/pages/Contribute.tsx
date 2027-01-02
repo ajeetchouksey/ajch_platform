@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { GitPullRequest, ExternalLink, Info, ChevronRight, GraduationCap, Newspaper, Wrench, BookMarked, CheckCircle2 } from 'lucide-react';
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Button, Rows, Section } from '@aaryaai/brand/ui';
+import { SiteShell } from '@/features/site/SiteShell';
+import { useMeta } from '@/lib/useMeta';
 
 // ── Static exam + domain whitelist ────────────────────────────────────────
 // Hardcoded — never derived from URL params or user input (AppSec constraint)
@@ -42,13 +44,55 @@ const TOOL_CATEGORIES = ['Exam Prep', 'Token / Cost', 'Prompt', 'Context / RAG',
 const REPO = 'ajeetchouksey/ajch_platform';
 const ISSUE_URL = `https://github.com/${REPO}/issues/new`;
 
-// ── Shared helpers ────────────────────────────────────────────────────────
+// ── Opening the issue ─────────────────────────────────────────────────────
+// Everything the visitor types is encoded by URLSearchParams; the host and path are fixed.
 function openIssue(title: string, body: string, label: string) {
   const params = new URLSearchParams({ title, body, labels: label });
   window.open(`${ISSUE_URL}?${params.toString()}`, '_blank', 'noopener,noreferrer');
 }
 
-// ── Types ─────────────────────────────────────────────────────────────────
+const cut = (text: string) => `${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`;
+
+// ── Form parts ────────────────────────────────────────────────────────────
+interface FieldProps { label: string; hint?: string; value: string; onChange: (v: string) => void; /** Shortest useful answer; 0 means optional. */ min?: number; max?: number; rows?: number; type?: 'text' | 'url'; children?: ReactNode }
+
+/** One question with its label. Pass <option>s for a list, `rows` for a longer answer. */
+function Field({ label, hint, value, onChange, min = 0, max, rows, type = 'text', children }: FieldProps) {
+  const shared = { value, onChange: (e: { target: { value: string } }) => onChange(e.target.value) };
+  const text = { ...shared, required: min > 0, minLength: min || undefined, maxLength: max };
+  return (
+    <label>
+      {label}{!children && min === 0 && ' (optional)'}
+      {hint && <span>{hint}</span>}
+      {children ? <select {...shared}>{children}</select> : rows ? <textarea rows={rows} {...text} /> : <input type={type} {...text} />}
+    </label>
+  );
+}
+
+const options = (names: readonly string[]) => names.map((n) => <option key={n} value={n}>{n}</option>);
+
+/** The browser checks required answers and their length; spaces alone don't count. */
+function Form({ enough, onSend, children }: { enough: boolean; onSend: () => void; children: ReactNode }) {
+  const [state, setState] = useState<'' | 'short' | 'sent'>('');
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (enough) onSend();
+    setState(enough ? 'sent' : 'short');
+  };
+  return (
+    <form className="ab-form" onSubmit={submit}>
+      {children}
+      <div>
+        <Button type="submit">Continue on GitHub</Button>
+        <p role="status">{state === 'short' ? 'Some answers are too short. Add a little more, then continue.'
+          : state === 'sent' ? 'GitHub opened in a new tab with your text filled in. Check it there and submit the issue.'
+          : 'GitHub opens with your text filled in. Nothing is sent until you submit it there.'}</p>
+      </div>
+    </form>
+  );
+}
+
+// ── Exam question ─────────────────────────────────────────────────────────
 interface FormState {
   examId: string;
   domainId: string;
@@ -79,7 +123,6 @@ const EMPTY: FormState = {
   source: '',
 };
 
-// ── Helpers ────────────────────────────────────────────────────────────────
 const ANSWER_LABELS = ['A', 'B', 'C', 'D'];
 
 function buildIssueBody(f: FormState): string {
@@ -142,57 +185,56 @@ function buildIssueBody(f: FormState): string {
   ].join('\n');
 }
 
-function openDraftPR(f: FormState) {
-  const exam = EXAM_DOMAINS[f.examId];
-  const title = `[Question] ${exam?.label} D${f.domainId} — ${f.text.slice(0, 60)}${f.text.length > 60 ? '…' : ''}`;
-  const body = buildIssueBody(f);
-  const params = new URLSearchParams({
-    title,
-    body,
-    labels: 'question-submission',
-  });
-  // All user input is encoded by URLSearchParams (encodeURIComponent internally).
-  // Base URL is a hardcoded constant — no user-controlled host/path.
-  window.open(`${ISSUE_URL}?${params.toString()}`, '_blank', 'noopener,noreferrer');
-}
 
-// ── Shared style constants ─────────────────────────────────────────────────
-const labelCls = 'text-xs font-semibold text-slate-400 uppercase tracking-wide';
-const inputCls = 'w-full rounded-lg px-3 py-2 text-sm text-slate-200 bg-slate-900 border border-slate-700 focus:outline-none focus:border-violet-500';
-const selectCls = inputCls;
-const textareaCls = `${inputCls} resize-none`;
-
-function SubmitRow({ canSubmit }: { canSubmit: boolean }) {
+function QuestionForm() {
+  const [f, setF] = useState<FormState>(EMPTY);
+  const set = (k: keyof FormState) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  const choices = ['optionA', 'optionB', 'optionC', 'optionD'] as const;
+  const enough = f.text.trim().length >= 10 && choices.every((k) => f[k].trim()) && f.answer !== '' && f.explanation.trim().length >= 10;
+  const send = () => openIssue(`[Question] ${EXAM_DOMAINS[f.examId]?.label} D${f.domainId} — ${cut(f.text)}`, buildIssueBody(f), 'question-submission');
   return (
-    <div className="flex items-center gap-4 pt-2">
-      <button type="submit" disabled={!canSubmit} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all" style={{ background: canSubmit ? 'rgba(167,139,250,0.15)' : 'rgba(255,255,255,0.04)', border: `1px solid ${canSubmit ? 'rgba(167,139,250,0.4)' : 'rgba(255,255,255,0.08)'}`, color: canSubmit ? '#c4b5fd' : '#475569', cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
-        <GitPullRequest size={15} />
-        Open Draft Issue on GitHub
-        <ChevronRight size={13} />
-      </button>
-      {!canSubmit && <span className="text-xs text-slate-600">Fill in required fields to continue.</span>}
-    </div>
+    <Form enough={enough} onSend={send}>
+      <div className="ab-pair">
+        {/* A new exam starts at its first domain. */}
+        <Field label="Exam" value={f.examId} onChange={(id) => setF((p) => ({ ...p, examId: id, domainId: String(EXAM_DOMAINS[id]?.domains[0]?.id ?? 1) }))}>
+          {Object.entries(EXAM_DOMAINS).map(([id, { label }]) => <option key={id} value={id}>{label}</option>)}
+        </Field>
+        <Field label="Domain" value={f.domainId} onChange={set('domainId')}>
+          {EXAM_DOMAINS[f.examId].domains.map((d) => <option key={d.id} value={String(d.id)}>{d.label}</option>)}
+        </Field>
+      </div>
+      <Field label="Difficulty" value={f.difficulty} onChange={set('difficulty')}>{options(DIFFICULTIES)}</Field>
+      <Field label="Question" rows={3} min={10} value={f.text} onChange={set('text')} />
+      <fieldset className="ab-answers">
+        <legend>Answers</legend>
+        <p>Write four, and mark the correct one.</p>
+        {choices.map((k, i) => (
+          <div key={k}>
+            <input type="radio" name="correct" required value={String(i)} checked={f.answer === String(i)} onChange={() => set('answer')(String(i))} aria-label={`${ANSWER_LABELS[i]} is correct`} />
+            <input type="text" required value={f[k]} onChange={(e) => set(k)(e.target.value)} aria-label={`Answer ${ANSWER_LABELS[i]}`} placeholder={ANSWER_LABELS[i]} />
+          </div>
+        ))}
+      </fieldset>
+      <Field label="Explanation" hint="Why the correct answer is right, and why each other one is wrong." rows={4} min={10} value={f.explanation} onChange={set('explanation')} />
+      <div className="ab-pair">
+        <Field label="Tags" hint="Separated by commas." value={f.tags} onChange={set('tags')} />
+        <Field label="Source" hint="A link to the official documentation." type="url" value={f.source} onChange={set('source')} />
+      </div>
+    </Form>
   );
 }
 
-// ── Tab: Blog ─────────────────────────────────────────────────────────────
+// ── Article ───────────────────────────────────────────────────────────────
 interface BlogRequest {
   title: string; category: string; summary: string; audience: string; whyNow: string; references: string;
 }
 const EMPTY_BR: BlogRequest = { title: '', category: BLOG_CATEGORIES[0], summary: '', audience: '', whyNow: '', references: '' };
 
-function BlogTab() {
+function ArticleForm() {
   const [f, setF] = useState<BlogRequest>(EMPTY_BR);
-  const [submitted, setSubmitted] = useState(false);
-  const set = (k: keyof BlogRequest, v: string) => setF(p => ({ ...p, [k]: v }));
-
-  const canSubmit =
-    f.title.trim().length >= 10 &&
-    f.summary.trim().length >= 50 &&
-    f.audience.trim().length >= 5 &&
-    f.whyNow.trim().length >= 20;
-
-  function handleSubmit() {
+  const set = (k: keyof BlogRequest) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  const enough = f.title.trim().length >= 10 && f.summary.trim().length >= 50 && f.audience.trim().length >= 5 && f.whyNow.trim().length >= 20;
+  function send() {
     const body = [
       '## Blog Post Request', '',
       '| Field | Value |', '|---|---|',
@@ -209,90 +251,29 @@ function BlogTab() {
       '- [ ] Add label `status:approved` to approve — contributor will be guided to create a branch in the blog repo',
     ].join('\n');
     openIssue(`[Blog Request] ${f.title}`, body, 'contribution-request');
-    setSubmitted(true);
   }
-
-  if (submitted) {
-    return (
-      <div className="rounded-2xl p-8 text-center space-y-5" style={{ background: 'rgba(52,211,153,0.06)', border: '1px solid rgba(52,211,153,0.2)' }}>
-        <CheckCircle2 size={36} className="mx-auto text-emerald-400" />
-        <div>
-          <p className="text-white font-semibold text-lg">Request opened on GitHub</p>
-          <p className="text-slate-400 text-sm mt-1 max-w-sm mx-auto">Complete the issue in the GitHub tab that just opened. A maintainer will review and approve your proposal.</p>
-        </div>
-        <div className="rounded-xl p-4 text-left space-y-2" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
-          <p className="text-xs font-semibold text-slate-300 mb-2">Once approved, you will:</p>
-          <ol className="text-xs text-slate-400 space-y-1.5 list-decimal list-inside">
-            <li>Receive a comment on your issue with instructions</li>
-            <li>Create a branch in the blog repo: <code className="text-slate-300">blog/your-slug</code></li>
-            <li>Write your post and open a PR referencing the issue number</li>
-            <li>PR passes CI validation → merge → post goes live</li>
-          </ol>
-        </div>
-        <button type="button" onClick={() => { setF(EMPTY_BR); setSubmitted(false); }}
-          className="text-xs px-4 py-2 rounded-xl transition-colors"
-          style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: '#94a3b8' }}>
-          Submit another proposal
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form className="space-y-4" onSubmit={e => { e.preventDefault(); if (canSubmit) handleSubmit(); }}>
-      <div className="grid sm:grid-cols-2 gap-4">
-        <label className="space-y-1.5 block sm:col-span-2">
-          <span className={labelCls}>Proposed Title <span className="normal-case text-slate-600">(working title)</span></span>
-          <input type="text" placeholder="e.g. Why Most Agentic Loops Fail at Step 3" className={inputCls} value={f.title} onChange={e => set('title', e.target.value)} maxLength={120} />
-        </label>
-        <label className="space-y-1.5 block">
-          <span className={labelCls}>Category</span>
-          <select className={selectCls} value={f.category} onChange={e => set('category', e.target.value)}>
-            {BLOG_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </label>
-        <label className="space-y-1.5 block">
-          <span className={labelCls}>Target Audience</span>
-          <input type="text" placeholder="e.g. AI engineers building production agents" className={inputCls} value={f.audience} onChange={e => set('audience', e.target.value)} maxLength={200} />
-        </label>
-        <label className="space-y-1.5 block sm:col-span-2">
-          <span className={labelCls}>Summary <span className="normal-case text-slate-600">(key points and reader takeaway)</span></span>
-          <textarea rows={4} className={textareaCls} placeholder="Describe the concept, what it covers, and what the reader will take away..." value={f.summary} onChange={e => set('summary', e.target.value)} maxLength={1000} />
-        </label>
-        <label className="space-y-1.5 block sm:col-span-2">
-          <span className={labelCls}>Why Now</span>
-          <textarea rows={2} className={textareaCls} placeholder="Why is this timely? What gap does it fill in the current content?" value={f.whyNow} onChange={e => set('whyNow', e.target.value)} maxLength={500} />
-        </label>
-        <label className="space-y-1.5 block sm:col-span-2">
-          <span className={labelCls}>References <span className="normal-case text-slate-600">(optional)</span></span>
-          <input type="text" placeholder="Links, papers, or docs you'll draw from" className={inputCls} value={f.references} onChange={e => set('references', e.target.value)} maxLength={500} />
-        </label>
+    <Form enough={enough} onSend={send}>
+      <Field label="Working title" min={10} max={120} value={f.title} onChange={set('title')} />
+      <div className="ab-pair">
+        <Field label="Topic" value={f.category} onChange={set('category')}>{options(BLOG_CATEGORIES)}</Field>
+        <Field label="Who is it for?" min={5} max={200} value={f.audience} onChange={set('audience')} />
       </div>
-      <div className="flex items-center gap-4 pt-2">
-        <button type="submit" disabled={!canSubmit}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all"
-          style={{ background: canSubmit ? 'rgba(167,139,250,0.15)' : 'rgba(255,255,255,0.04)', border: `1px solid ${canSubmit ? 'rgba(167,139,250,0.4)' : 'rgba(255,255,255,0.08)'}`, color: canSubmit ? '#c4b5fd' : '#475569', cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
-          <GitPullRequest size={15} />
-          Propose Post
-          <ChevronRight size={13} />
-        </button>
-        {!canSubmit && <span className="text-xs text-slate-600">Fill in all required fields to continue.</span>}
-      </div>
-      <p className="text-xs text-slate-600">Opens a pre-filled GitHub issue for maintainer approval. No post is written until approved.</p>
-    </form>
+      <Field label="Summary" hint="The main points, and what the reader takes away. At least 50 characters." rows={5} min={50} max={1000} value={f.summary} onChange={set('summary')} />
+      <Field label="Why now?" hint="What does it add to the articles that are already here?" rows={3} min={20} max={500} value={f.whyNow} onChange={set('whyNow')} />
+      <Field label="References" hint="Links or papers you’ll build on." max={500} value={f.references} onChange={set('references')} />
+    </Form>
   );
 }
 
-// ── Tab: Tool ─────────────────────────────────────────────────────────────
-interface ToolForm { name: string; category: string; problem: string; description: string; techNotes: string; references: string; }
-const EMPTY_T: ToolForm = { name: '', category: TOOL_CATEGORIES[0], problem: '', description: '', techNotes: '', references: '' };
+// ── Tool ──────────────────────────────────────────────────────────────────
+interface ToolIdea { name: string; category: string; problem: string; description: string; techNotes: string; references: string; }
+const EMPTY_T: ToolIdea = { name: '', category: TOOL_CATEGORIES[0], problem: '', description: '', techNotes: '', references: '' };
 
-function ToolTab() {
-  const [f, setF] = useState<ToolForm>(EMPTY_T);
-  const set = (k: keyof ToolForm, v: string) => setF(p => ({ ...p, [k]: v }));
-  const canSubmit = f.name.trim().length >= 3 && f.problem.trim().length >= 20;
-
-  function submit() {
+function ToolForm() {
+  const [f, setF] = useState<ToolIdea>(EMPTY_T);
+  const set = (k: keyof ToolIdea) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  function send() {
     const body = [
       '## Tool Suggestion', '',
       '| Field | Value |', '|---|---|',
@@ -308,53 +289,29 @@ function ToolTab() {
     ].join('\n');
     openIssue(`[Tool] ${f.name} — ${f.problem.slice(0, 60)}`, body, 'tool-suggestion');
   }
-
   return (
-    <form className="space-y-5" onSubmit={e => { e.preventDefault(); if (canSubmit) submit(); }}>
-      <div className="grid sm:grid-cols-2 gap-4">
-        <label className="space-y-1.5 block">
-          <span className={labelCls}>Tool Name</span>
-          <input type="text" placeholder="e.g. Prompt Diff Viewer" className={inputCls} value={f.name} onChange={e => set('name', e.target.value)} />
-        </label>
-        <label className="space-y-1.5 block">
-          <span className={labelCls}>Category</span>
-          <select className={selectCls} value={f.category} onChange={e => set('category', e.target.value)}>
-            {TOOL_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </label>
+    <Form enough={f.name.trim().length >= 3 && f.problem.trim().length >= 20} onSend={send}>
+      <div className="ab-pair">
+        <Field label="Name" min={3} value={f.name} onChange={set('name')} />
+        <Field label="Topic" value={f.category} onChange={set('category')}>{options(TOOL_CATEGORIES)}</Field>
       </div>
-      <label className="space-y-1.5 block">
-        <span className={labelCls}>Problem it solves</span>
-        <textarea rows={3} placeholder="What pain point does this tool address for AI practitioners?" className={textareaCls} value={f.problem} onChange={e => set('problem', e.target.value)} />
-      </label>
-      <label className="space-y-1.5 block">
-        <span className={labelCls}>How it works <span className="normal-case text-slate-600">(optional)</span></span>
-        <textarea rows={3} placeholder="Describe the expected UX / behaviour…" className={textareaCls} value={f.description} onChange={e => set('description', e.target.value)} />
-      </label>
-      <label className="space-y-1.5 block">
-        <span className={labelCls}>Technical notes <span className="normal-case text-slate-600">(APIs, libraries)</span></span>
-        <textarea rows={2} placeholder="Uses the Tokenizers API, runs client-side…" className={textareaCls} value={f.techNotes} onChange={e => set('techNotes', e.target.value)} />
-      </label>
-      <label className="space-y-1.5 block">
-        <span className={labelCls}>References / Similar tools</span>
-        <textarea rows={2} placeholder="https://…" className={textareaCls} value={f.references} onChange={e => set('references', e.target.value)} />
-      </label>
-      <SubmitRow canSubmit={canSubmit} />
-    </form>
+      <Field label="What problem does it solve?" rows={3} min={20} value={f.problem} onChange={set('problem')} />
+      <Field label="How should it work?" rows={3} value={f.description} onChange={set('description')} />
+      <Field label="Technical notes" hint="APIs or libraries it could use." rows={2} value={f.techNotes} onChange={set('techNotes')} />
+      <Field label="Similar tools" rows={2} value={f.references} onChange={set('references')} />
+    </Form>
   );
 }
 
-// ── Tab: Course proposal ───────────────────────────────────────────────────
+// ── Exam ──────────────────────────────────────────────────────────────────
 const CERT_BODIES = ['Anthropic', 'GitHub', 'OpenAI', 'Microsoft', 'Google', 'AWS', 'Hashicorp', 'Linux Foundation', 'Other'];
-interface CourseForm { name: string; certBody: string; examUrl: string; rationale: string; domains: string; references: string; }
-const EMPTY_C: CourseForm = { name: '', certBody: CERT_BODIES[0], examUrl: '', rationale: '', domains: '', references: '' };
+interface ExamIdea { name: string; certBody: string; examUrl: string; rationale: string; domains: string; references: string; }
+const EMPTY_C: ExamIdea = { name: '', certBody: CERT_BODIES[0], examUrl: '', rationale: '', domains: '', references: '' };
 
-function CourseTab() {
-  const [f, setF] = useState<CourseForm>(EMPTY_C);
-  const set = (k: keyof CourseForm, v: string) => setF(p => ({ ...p, [k]: v }));
-  const canSubmit = f.name.trim().length >= 5 && f.examUrl.trim().startsWith('https://') && f.rationale.trim().length >= 50;
-
-  function submit() {
+function ExamForm() {
+  const [f, setF] = useState<ExamIdea>(EMPTY_C);
+  const set = (k: keyof ExamIdea) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  function send() {
     const body = [
       '## New Course / Exam Proposal', '',
       `| Field | Value |`, `|---|---|`,
@@ -371,270 +328,54 @@ function CourseTab() {
     ].join('\n');
     openIssue(`[Course] ${f.name} — ${f.certBody}`, body, 'course-proposal');
   }
-
   return (
-    <form className="space-y-5" onSubmit={e => { e.preventDefault(); if (canSubmit) submit(); }}>
-      <div className="grid sm:grid-cols-2 gap-4">
-        <label className="space-y-1.5 block sm:col-span-2">
-          <span className={labelCls}>Exam / Course Name</span>
-          <input type="text" placeholder="e.g. GitHub Foundations Certification" className={inputCls} value={f.name} onChange={e => set('name', e.target.value)} />
-        </label>
-        <label className="space-y-1.5 block">
-          <span className={labelCls}>Certification Body</span>
-          <select className={selectCls} value={f.certBody} onChange={e => set('certBody', e.target.value)}>
-            {CERT_BODIES.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </label>
-        <label className="space-y-1.5 block">
-          <span className={labelCls}>Official Exam URL</span>
-          <input type="url" placeholder="https://certification.github.com/…" className={inputCls} value={f.examUrl} onChange={e => set('examUrl', e.target.value)} />
-        </label>
+    <Form enough={f.name.trim().length >= 5 && f.examUrl.trim().startsWith('https://') && f.rationale.trim().length >= 50} onSend={send}>
+      <Field label="Exam" min={5} value={f.name} onChange={set('name')} />
+      <div className="ab-pair">
+        <Field label="Offered by" value={f.certBody} onChange={set('certBody')}>{options(CERT_BODIES)}</Field>
+        <Field label="Official exam page" hint="Starts with https://" type="url" min={9} value={f.examUrl} onChange={set('examUrl')} />
       </div>
-      <label className="space-y-1.5 block">
-        <span className={labelCls}>Why this cert matters</span>
-        <textarea rows={3} placeholder="Who should take it and why does it matter for AI practitioners or DevOps engineers?" className={textareaCls} value={f.rationale} onChange={e => set('rationale', e.target.value)} />
-      </label>
-      <label className="space-y-1.5 block">
-        <span className={labelCls}>Domain / Topic Outline <span className="normal-case text-slate-600">(optional)</span></span>
-        <textarea rows={3} placeholder="D1: Repository Management&#10;D2: Collaboration&#10;D3: Modern Development" className={textareaCls} value={f.domains} onChange={e => set('domains', e.target.value)} />
-      </label>
-      <label className="space-y-1.5 block">
-        <span className={labelCls}>References <span className="normal-case text-slate-600">(study guides, syllabi)</span></span>
-        <textarea rows={2} placeholder="https://…" className={textareaCls} value={f.references} onChange={e => set('references', e.target.value)} />
-      </label>
-      <SubmitRow canSubmit={canSubmit} />
-    </form>
+      <Field label="Who should take it, and why?" hint="At least 50 characters." rows={4} min={50} value={f.rationale} onChange={set('rationale')} />
+      <Field label="Topics in the exam" rows={3} value={f.domains} onChange={set('domains')} />
+      <Field label="Study guides" rows={2} value={f.references} onChange={set('references')} />
+    </Form>
   );
 }
 
-// ── Tab definitions ────────────────────────────────────────────────────────
-type TabId = 'question' | 'blog' | 'tool' | 'course';
-const TABS: { id: TabId; label: string; icon: typeof GraduationCap; color: string; hint: string }[] = [
-  { id: 'question', label: 'Exam Question', icon: GraduationCap, color: '#34d399', hint: 'Add a practice MCQ to an exam domain' },
-  { id: 'blog',     label: 'Blog Post',     icon: Newspaper,    color: '#a78bfa', hint: 'Propose a post for review' },
-  { id: 'tool',     label: 'Tool Idea',     icon: Wrench,       color: '#60a5fa', hint: 'Suggest a new AI tool' },
-  { id: 'course',   label: 'New Course',    icon: BookMarked,   color: '#fb923c', hint: 'Propose a new exam to add' },
+// ── Page ──────────────────────────────────────────────────────────────────
+const KINDS = [
+  { id: 'question', label: 'An exam question', Form: QuestionForm },
+  { id: 'article', label: 'An article', Form: ArticleForm },
+  { id: 'tool', label: 'A tool', Form: ToolForm },
+  { id: 'exam', label: 'A new exam', Form: ExamForm },
 ];
 
-// ── Main component ─────────────────────────────────────────────────────────
 export default function Contribute() {
-  const [tab, setTab] = useState<TabId>('question');
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { requestAnimationFrame(() => setMounted(true)); }, []);
-  const activeTab = TABS.find(t => t.id === tab)!;
-
+  const [params, setParams] = useSearchParams();
+  // /contribute?type=tool opens that form.
+  const kind = KINDS.find((k) => k.id === params.get('type')) ?? KINDS[0];
+  useMeta({ title: 'Contribute', description: 'Suggest an exam question, an article, a tool or a new exam for AaryaAI. You need a GitHub account.' });
   return (
-    <div className="max-w-2xl mx-auto space-y-8 transition-all duration-500" style={{ opacity: mounted ? 1 : 0, transform: mounted ? 'translateY(0)' : 'translateY(8px)', willChange: 'opacity, transform' }}>
-      {/* Header */}
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: '#a78bfa' }}>Community</p>
-        <h1 className="text-2xl font-bold text-white mt-1">Contribute</h1>
-        <p className="text-slate-400 text-sm mt-1">Submit an exam question, propose a blog post, or suggest a new tool. Each form opens a pre-filled GitHub issue, and you need a GitHub account to send it.</p>
+    <SiteShell section="/contribute">
+      <div className="aa-wrap ab-head ab-head-plain">
+        <h1>Add something you know</h1>
+        <p className="aa-lead">Suggest a question, an article, a tool or a new exam. Your suggestion becomes an issue on GitHub, so you need a GitHub account to send it.</p>
       </div>
-
-      {/* Tab switcher */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        {TABS.map(({ id, label, icon: Icon, color, hint }) => (
-          <button key={id} type="button" onClick={() => setTab(id)} className="flex flex-col gap-1.5 p-3 rounded-xl text-left transition-all" style={{ background: tab === id ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.02)', border: `1px solid ${tab === id ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.06)'}` }}>
-            <Icon size={16} style={{ color: tab === id ? color : '#475569' }} />
-            <span className="text-xs font-semibold" style={{ color: tab === id ? '#e2e8f0' : '#64748b' }}>{label}</span>
-            <span className="text-[11px] leading-tight" style={{ color: tab === id ? '#94a3b8' : '#334155' }}>{hint}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Info banner */}
-      <div className="flex gap-3 rounded-xl p-4 text-sm text-slate-300" style={{ background: 'rgba(167,139,250,0.08)', border: '1px solid rgba(167,139,250,0.2)' }}>
-        <Info size={16} className="shrink-0 mt-0.5 text-violet-400" />
-        <div>
-          Submissions are reviewed by maintainers. Read the{' '}
-          <a href={`https://github.com/${REPO}/blob/main/.github/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:underline inline-flex items-center gap-1">
-            contribution guide <ExternalLink size={11} />
-          </a>{' '}
-          before submitting. Questions also need to satisfy the <Link to="/docs" className="text-violet-400 hover:underline">content schema</Link>.
-        </div>
-      </div>
-
-      {/* Active tab label */}
-      <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
-        <activeTab.icon size={14} style={{ color: activeTab.color }} />
-        <span className="text-sm font-semibold text-slate-300">{activeTab.label}</span>
-      </div>
-
-      {/* Forms */}
-      {tab === 'question' && <QuestionTabForm />}
-      {tab === 'blog'     && <BlogTab />}
-      {tab === 'tool'     && <ToolTab />}
-      {tab === 'course'   && <CourseTab />}
-
-      {/* Footer */}
-      <p className="text-xs text-slate-600 border-t border-slate-800 pt-4">
-        Clicking "Open Draft Issue" opens GitHub in a new tab. No data is sent to our servers.{' '}
-        <a href={`https://github.com/${REPO}/blob/main/.github/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-violet-400 transition-colors">
-          Read the contribution guide ↗
-        </a>
-      </p>
-    </div>
-  );
-}
-function QuestionTabForm() {
-  const [form, setForm] = useState<FormState>(EMPTY);
-  const set = (key: keyof FormState, value: string) =>
-    setForm((prev) => ({ ...prev, [key]: value }));
-  const domains = EXAM_DOMAINS[form.examId]?.domains ?? [];
-  const canSubmit =
-    form.text.trim().length >= 10 &&
-    form.optionA.trim().length > 0 &&
-    form.optionB.trim().length > 0 &&
-    form.optionC.trim().length > 0 &&
-    form.optionD.trim().length > 0 &&
-    form.answer !== '' &&
-    form.explanation.trim().length >= 10;
-
-  return (
-    <form
-      className="space-y-6"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (canSubmit) openDraftPR(form);
-      }}
-    >
-        {/* Exam + Domain */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          <label className="space-y-1.5">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Exam</span>
-            <select
-              className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 bg-slate-900 border border-slate-700 focus:outline-none focus:border-violet-500"
-              value={form.examId}
-              onChange={(e) => {
-                const id = e.target.value;
-                // Reset domainId when exam changes
-                const firstDomain = EXAM_DOMAINS[id]?.domains[0]?.id ?? 1;
-                setForm((prev) => ({ ...prev, examId: id, domainId: String(firstDomain) }));
-              }}
-            >
-              {Object.entries(EXAM_DOMAINS).map(([id, { label }]) => (
-                <option key={id} value={id}>{label}</option>
-              ))}
-            </select>
-          </label>
-
-          <label className="space-y-1.5">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Domain</span>
-            <select
-              className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 bg-slate-900 border border-slate-700 focus:outline-none focus:border-violet-500"
-              value={form.domainId}
-              onChange={(e) => set('domainId', e.target.value)}
-            >
-              {domains.map((d) => (
-                <option key={d.id} value={String(d.id)}>{d.label}</option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        {/* Difficulty */}
-        <label className="space-y-1.5 block">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Difficulty</span>
-          <div className="flex gap-3">
-            {DIFFICULTIES.map((d) => (
-              <button
-                key={d}
-                type="button"
-                onClick={() => set('difficulty', d)}
-                className="px-3 py-1.5 rounded-lg text-sm capitalize transition-colors"
-                style={{
-                  background: form.difficulty === d ? 'rgba(167,139,250,0.15)' : 'rgba(255,255,255,0.04)',
-                  border: `1px solid ${form.difficulty === d ? 'rgba(167,139,250,0.5)' : 'rgba(255,255,255,0.08)'}`,
-                  color: form.difficulty === d ? '#c4b5fd' : '#94a3b8',
-                }}
-              >
-                {d}
-              </button>
-            ))}
-          </div>
-        </label>
-
-        {/* Question text */}
-        <label className="space-y-1.5 block">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Question</span>
-          <textarea
-            rows={3}
-            placeholder="Which of the following best describes…"
-            className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 bg-slate-900 border border-slate-700 focus:outline-none focus:border-violet-500 resize-none"
-            value={form.text}
-            onChange={(e) => set('text', e.target.value)}
-          />
-        </label>
-
-        {/* Options */}
-        <fieldset className="space-y-2">
-          <legend className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1.5">
-            Options — select the correct answer
-          </legend>
-          {(['optionA', 'optionB', 'optionC', 'optionD'] as const).map((key, idx) => (
-            <div key={key} className="flex items-center gap-3">
-              <input
-                type="radio"
-                name="correct"
-                value={String(idx)}
-                checked={form.answer === String(idx)}
-                onChange={() => set('answer', String(idx))}
-                className="accent-violet-500 shrink-0 w-4 h-4"
-              />
-              <span className="text-xs font-bold text-slate-500 w-4 shrink-0">{ANSWER_LABELS[idx]}</span>
-              <input
-                type="text"
-                placeholder={`Option ${ANSWER_LABELS[idx]}`}
-                className="flex-1 rounded-lg px-3 py-2 text-sm text-slate-200 bg-slate-900 border border-slate-700 focus:outline-none focus:border-violet-500"
-                value={form[key]}
-                onChange={(e) => set(key, e.target.value)}
-              />
-            </div>
+      <div className="aa-wrap ab-contribute">
+        <fieldset className="ab-choice ab-form">
+          <legend>What do you want to suggest?</legend>
+          {KINDS.map((k) => (
+            <label key={k.id}><input type="radio" name="kind" checked={kind === k} onChange={() => setParams({ type: k.id }, { replace: true })} />{k.label}</label>
           ))}
-          <p className="text-xs text-slate-600">Select the radio button next to the correct answer.</p>
         </fieldset>
-
-        {/* Explanation */}
-        <label className="space-y-1.5 block">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Explanation</span>
-          <textarea
-            rows={3}
-            placeholder="Explain why the correct answer is right and why the distractors are wrong…"
-            className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 bg-slate-900 border border-slate-700 focus:outline-none focus:border-violet-500 resize-none"
-            value={form.explanation}
-            onChange={(e) => set('explanation', e.target.value)}
-          />
-        </label>
-
-        {/* Tags + Source */}
-        <div className="grid sm:grid-cols-2 gap-4">
-          <label className="space-y-1.5 block">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">
-              Tags <span className="normal-case text-slate-600">(comma-separated)</span>
-            </span>
-            <input
-              type="text"
-              placeholder="tool-use, mcp, agentic"
-              className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 bg-slate-900 border border-slate-700 focus:outline-none focus:border-violet-500"
-              value={form.tags}
-              onChange={(e) => set('tags', e.target.value)}
-            />
-          </label>
-
-          <label className="space-y-1.5 block">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Source / Reference URL</span>
-            <input
-              type="url"
-              placeholder="https://docs.anthropic.com/…"
-              className="w-full rounded-lg px-3 py-2 text-sm text-slate-200 bg-slate-900 border border-slate-700 focus:outline-none focus:border-violet-500"
-              value={form.source}
-              onChange={(e) => set('source', e.target.value)}
-            />
-          </label>
-        </div>
-
-        <SubmitRow canSubmit={canSubmit} />
-      </form>
+        <kind.Form key={kind.id} />
+      </div>
+      <Section title="What happens next" split>
+        <Rows items={[
+          { title: 'Your suggestion is read', text: 'Ajeet decides what goes on the site, and answers on the issue.' },
+          { title: 'You can write it yourself', text: 'The contribution guide explains how to open a pull request.', href: `https://github.com/${REPO}/blob/main/.github/CONTRIBUTING.md` },
+        ]} />
+      </Section>
+    </SiteShell>
   );
 }

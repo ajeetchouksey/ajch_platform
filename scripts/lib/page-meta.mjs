@@ -5,6 +5,7 @@
 
 import brand from '../../src/data/brand.json' with { type: 'json' };
 import maintainer from '../../src/data/maintainer.json' with { type: 'json' };
+import toolGroups from '../../src/data/tools.json' with { type: 'json' };
 import landing from '../../src/features/landing/meta.json' with { type: 'json' };
 
 export const BRAND = brand;
@@ -34,21 +35,13 @@ export const STATIC_ROUTES = [
   { path: '/blog/archive', changefreq: 'yearly', priority: '0.4', title: 'Earlier articles, 2016 to 2020', description: 'Earlier articles on Azure, DevOps, infrastructure as code and containers, kept at their original addresses.' },
   { path: '/hol-labs', changefreq: 'weekly', priority: '0.8', title: 'Hands-on AI labs', description: 'Guided labs on Microsoft Foundry and AI governance. Each one shows the time and the Azure cost before you start, and how to check and clean up at the end.' },
   { path: '/usecases', changefreq: 'weekly', priority: '0.8', title: 'Enterprise AI use cases', description: 'Worked designs for AI agents in real companies: the problem, the architecture, each step, who decides, and where it fails.' },
-  { path: '/tools', changefreq: 'monthly', priority: '0.7', title: 'AI Developer Tools', description: 'Browser-based tools for AI engineers: token counter, context visualizer, prompt tester, MCP scaffold builder, and more.' },
-  { path: '/tools/token-counter', changefreq: 'monthly', priority: '0.6', title: 'Token Counter', description: 'Count tokens per section for Claude and GPT models with a live budget bar and cost estimate.' },
-  { path: '/tools/context-visualizer', changefreq: 'monthly', priority: '0.6', title: 'Context Window Visualizer', description: 'See how your context window fills up across system, user, and assistant message turns.' },
-  { path: '/tools/mcp-scaffold', changefreq: 'monthly', priority: '0.6', title: 'MCP Server Scaffold', description: 'Generate MCP server boilerplate from a config spec — TypeScript or Python, ready to run.' },
-  { path: '/tools/system-prompt-builder', changefreq: 'monthly', priority: '0.6', title: 'System Prompt Builder', description: 'Assemble production-ready system prompts with guided fields, Claude XML tags, and live preview.' },
-  { path: '/tools/model-cost-calc', changefreq: 'monthly', priority: '0.6', title: 'Model Cost Calculator', description: 'Compare token pricing across AI models with a real-time cost table.' },
-  { path: '/tools/tool-schema-builder', changefreq: 'monthly', priority: '0.6', title: 'Tool Schema Builder', description: 'Build valid MCP tool definitions visually — live JSON preview and TypeScript interface export.' },
-  { path: '/tools/rag-chunk-visualizer', changefreq: 'monthly', priority: '0.6', title: 'RAG Chunk Visualizer', description: 'Visualise how fixed-size, sentence, paragraph and recursive chunking splits your text.' },
-  { path: '/tools/prompt-tester', changefreq: 'monthly', priority: '0.6', title: 'Prompt Tester', description: 'Compose a system prompt and get a ready-to-run Claude or OpenAI API payload.' },
-  { path: '/tools/prompt-library', changefreq: 'monthly', priority: '0.6', title: 'Prompt Library', description: 'Browse, preview, and copy production-ready system prompt templates for common AI tasks.' },
+  { path: '/tools', changefreq: 'monthly', priority: '0.7', title: 'Tools for building AI agents', description: 'Small tools for building with language models. They run in your browser, and nothing you type is sent anywhere.' },
+  ...toolGroups.flatMap((g) => g.tools).map((t) => ({ path: `/tools/${t.id}`, changefreq: 'monthly', priority: '0.6', title: t.title, description: t.description })),
   { path: '/docs', changefreq: 'monthly', priority: '0.6', title: 'Platform Docs', description: 'Architecture guides, how-it-works pages, and the agent ecosystem reference for AaryaAI.' },
-  { path: '/contribute', changefreq: 'monthly', priority: '0.5', title: 'Contribute', description: 'Submit an exam question, propose a blog post, or suggest a new tool for AaryaAI.' },
+  { path: '/contribute', changefreq: 'monthly', priority: '0.5', title: 'Contribute', description: 'Suggest an exam question, an article, a tool or a new exam for AaryaAI. You need a GitHub account.' },
   { path: '/maintainer', changefreq: 'monthly', priority: '0.6', title: 'Ajeet Chouksey, AI and Cloud Architect', description: 'Ajeet Chouksey writes AaryaAI: articles, agent designs and guided labs on Azure AI, agents and DevOps. Background, projects and how to get in touch.' },
-  { path: '/team', changefreq: 'monthly', priority: '0.5', title: 'The Team', description: 'Meet the AI agent team behind AaryaAI, and the maintainer running the platform.' },
-  { path: '/subscribe', changefreq: 'monthly', priority: '0.5', title: 'Subscribe', description: 'Get new articles, labs and exam prep from AaryaAI by email.' },
+  { path: '/team', changefreq: 'monthly', priority: '0.5', title: 'One person and a team of agents', description: 'AaryaAI is made by Ajeet Chouksey with a team of AI agents. How a change gets onto the site, who does what, and who decides.' },
+  { path: '/subscribe', changefreq: 'monthly', priority: '0.5', title: 'Subscribe', description: 'Leave your email or GitHub username to hear about new AaryaAI articles, labs and exam practice.' },
 ];
 
 export function esc(str = '') {

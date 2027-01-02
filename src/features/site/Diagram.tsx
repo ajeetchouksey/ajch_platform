@@ -8,8 +8,8 @@ function withTheme(chart: string, dark: boolean, at: Element): string {
   const css = getComputedStyle(at);
   const v = (name: string) => css.getPropertyValue(`--aa-${name}`).trim();
   const c = dark
-    ? { bg: '#161a2c', node: v('deep'), ink: '#f2f4fb', line: v('bright'), soft: '#212740' }
-    : { bg: '#f3f5fa', node: '#ffffff', ink: '#11152f', line: v('text'), soft: v('tint') };
+    ? { bg: '#161a2c', node: v('deep'), ink: '#f2f4fb', line: v('bright'), soft: '#212740' } // brand-ok: the drawing needs plain values; these are the page colours
+    : { bg: '#f3f5fa', node: '#ffffff', ink: '#11152f', line: v('text'), soft: v('tint') }; // brand-ok: as above
   const init = {
     theme: 'base',
     themeVariables: {

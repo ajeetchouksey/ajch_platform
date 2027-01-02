@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { Server, Plus, Trash2, Copy, Check, ChevronDown, Info, Code2, HelpCircle, BookOpen, Terminal } from 'lucide-react';
+import { Plus, Trash2, Copy, Check, ChevronDown, Info, Code2, HelpCircle, BookOpen, Terminal } from 'lucide-react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -185,7 +185,7 @@ function CopyButton({ text }: { text: string }) {
         bg-slate-800/80 border border-slate-700/50 text-slate-400
         hover:text-violet-300 hover:border-violet-500/40 transition-all duration-150"
     >
-      {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+      {copied ? <Check size={12} className="text-violet-400" /> : <Copy size={12} />}
       {copied ? 'Copied!' : 'Copy'}
     </button>
   );
@@ -201,12 +201,13 @@ function ParamRow({
   onDelete: () => void;
 }) {
   return (
-    <div className="grid grid-cols-[1fr_120px_1fr_auto_auto] gap-2 items-center">
+    <div className="grid grid-cols-[1fr_110px_auto_auto] sm:grid-cols-[1fr_120px_1fr_auto_auto] gap-2 items-center">
       <input
         type="text"
         value={param.name}
         onChange={e => onChange({ ...param, name: e.target.value })}
         placeholder="param_name"
+        aria-label="Parameter name"
         className="bg-slate-900/60 border border-slate-700/50 rounded-lg px-3 py-1.5
           text-xs text-slate-300 placeholder:text-slate-600 focus:outline-none
           focus:border-violet-500/50 font-mono"
@@ -214,6 +215,7 @@ function ParamRow({
       <select
         value={param.type}
         onChange={e => onChange({ ...param, type: e.target.value as ParamType })}
+        aria-label="Parameter type"
         className="bg-slate-900/60 border border-slate-700/50 rounded-lg px-2 py-1.5
           text-xs text-slate-400 focus:outline-none focus:border-violet-500/50"
       >
@@ -226,7 +228,8 @@ function ParamRow({
         value={param.description}
         onChange={e => onChange({ ...param, description: e.target.value })}
         placeholder="Description"
-        className="bg-slate-900/60 border border-slate-700/50 rounded-lg px-3 py-1.5
+        aria-label="Parameter description"
+        className="col-span-full sm:col-span-1 order-last sm:order-none bg-slate-900/60 border border-slate-700/50 rounded-lg px-3 py-1.5
           text-xs text-slate-300 placeholder:text-slate-600 focus:outline-none
           focus:border-violet-500/50"
       />
@@ -234,9 +237,9 @@ function ParamRow({
         onClick={() => onChange({ ...param, required: !param.required })}
         aria-pressed={param.required}
         aria-label={`Mark ${param.name} as ${param.required ? 'optional' : 'required'}`}
-        className={`px-2 py-1 rounded text-[10px] font-medium border transition-all duration-150 ${
+        className={`px-2 py-1 rounded text-xs font-medium border transition-all duration-150 ${
           param.required
-            ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
+            ? 'bg-violet-500/15 border-violet-500/30 text-violet-400'
             : 'bg-slate-800/60 border-slate-700/40 text-slate-500 hover:text-slate-400'
         }`}
       >
@@ -283,10 +286,10 @@ function ToolCard({
     onChange({ ...tool, params: tool.params.filter(x => x.id !== id) });
 
   return (
-    <div className="glass-card rounded-xl border border-slate-800/50 overflow-hidden">
+    <div className="ab-panel rounded-xl border border-slate-700/50 overflow-hidden">
       {/* Tool header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800/50">
-        <span className="text-[10px] font-bold text-slate-600 font-mono w-5 shrink-0">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-700/50">
+        <span className="text-xs font-semibold text-slate-600 font-mono w-5 shrink-0">
           T{index + 1}
         </span>
         <input
@@ -325,17 +328,17 @@ function ToolCard({
 
       {/* Inline help callout */}
       {helpOpen && (
-        <div className="px-4 py-2.5 border-b border-slate-800/40 bg-blue-500/3">
+        <div className="px-4 py-2.5 border-b border-slate-700/40 bg-blue-500/3">
           <div className="flex items-start gap-2">
             <Info size={11} className="text-blue-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <p className="text-[11px] text-blue-300/90 leading-relaxed">
+              <p className="text-xs text-blue-300/90 leading-relaxed">
                 <span className="font-semibold">Tool name</span> — use snake_case (e.g. <code className="font-mono bg-blue-500/10 px-1 rounded">search_web</code>). Claude reads the name to decide which tool fits.
               </p>
-              <p className="text-[11px] text-blue-300/90 leading-relaxed">
+              <p className="text-xs text-blue-300/90 leading-relaxed">
                 <span className="font-semibold">Description</span> — be specific. "Search the web for current news" beats "Get information". Vague descriptions cause the model to misuse or skip the tool.
               </p>
-              <p className="text-[11px] text-blue-300/70">
+              <p className="text-xs text-blue-300/70">
                 CCA-F Domain 4 exam tip: tool descriptions consume tokens from your context window.
               </p>
             </div>
@@ -358,7 +361,7 @@ function ToolCard({
           {/* Parameters */}
           {tool.params.length > 0 && (
             <div className="space-y-2">
-              <div className="grid grid-cols-[1fr_110px_1fr_auto_auto] gap-2 text-[10px] text-slate-600 uppercase tracking-wider px-0.5">
+              <div className="hidden sm:grid grid-cols-[1fr_120px_1fr_auto_auto] gap-2 text-xs text-slate-600 px-0.5">
                 <span>Name</span><span>Type</span><span>Description</span><span>Req</span><span />
               </div>
               {tool.params.map(p => (
@@ -430,7 +433,7 @@ const MCP_DOCS = [
 function McpPrimerPanel() {
   const [expanded, setExpanded] = useState<number | null>(null);
   return (
-    <div className="divide-y divide-slate-800/40">
+    <div className="divide-y divide-slate-700/40">
       <div className="px-5 py-3 flex items-center gap-2.5">
         <Info size={14} className="text-blue-400" />
         <span className="text-xs font-semibold text-slate-400">CCA-F Domain 4 — Tool Design &amp; MCP</span>
@@ -449,12 +452,12 @@ function McpPrimerPanel() {
           </button>
           {expanded === i && (
             <div className="px-5 pb-4 space-y-2.5">
-              <p className="text-[12px] text-slate-400 leading-relaxed">{doc.a}</p>
+              <p className="text-xs text-slate-400 leading-relaxed">{doc.a}</p>
               <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg
                 bg-blue-500/5 border border-blue-500/20">
-                <span className="text-[9px] font-bold text-blue-400 uppercase tracking-widest
+                <span className="text-xs font-semibold text-blue-400
                   shrink-0 mt-0.5">Exam Tip</span>
-                <p className="text-[11px] text-blue-300/80 leading-relaxed">{doc.exam}</p>
+                <p className="text-xs text-blue-300/80 leading-relaxed">{doc.exam}</p>
               </div>
             </div>
           )}
@@ -494,34 +497,17 @@ export default function McpScaffold() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div>
-        <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20
-            flex items-center justify-center shrink-0">
-            <Server size={20} className="text-emerald-400" />
-          </div>
-          <div>
-            <p className="page-eyebrow">Developer Tools</p>
-            <h1 className="text-2xl font-bold tracking-tight">MCP <span className="heading-gradient">Scaffold</span></h1>
-            <p className="text-slate-400 text-sm mt-1">
-              Generate MCP server boilerplate from a config spec. Zero setup — just copy and run.
-            </p>
-          </div>
-        </div>
-      </div>
-
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
 
         {/* ── Left: Builder ─────────────────────────────────────────────── */}
         <div className="space-y-4">
 
           {/* Server config */}
-          <div className="glass-card rounded-xl border border-slate-800/50 p-4 space-y-3">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Server</p>
+          <div className="ab-panel rounded-xl border border-slate-700/50 p-4 space-y-3">
+            <p className="text-xs font-semibold text-slate-500">Server</p>
             <div className="grid grid-cols-[1fr_120px] gap-3">
               <div className="space-y-1">
-                <label className="text-[10px] text-slate-600 uppercase tracking-wider">Name</label>
+                <label className="text-xs text-slate-600">Name</label>
                 <input
                   type="text"
                   value={config.name}
@@ -529,11 +515,11 @@ export default function McpScaffold() {
                   placeholder="my-mcp-server"
                   className="w-full bg-slate-900/60 border border-slate-700/50 rounded-lg px-3 py-2
                     text-sm text-slate-300 placeholder:text-slate-600 font-mono
-                    focus:outline-none focus:border-emerald-500/50"
+                    focus:outline-none focus:border-violet-500/50"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] text-slate-600 uppercase tracking-wider">Version</label>
+                <label className="text-xs text-slate-600">Version</label>
                 <input
                   type="text"
                   value={config.version}
@@ -541,12 +527,12 @@ export default function McpScaffold() {
                   placeholder="1.0.0"
                   className="w-full bg-slate-900/60 border border-slate-700/50 rounded-lg px-3 py-2
                     text-sm text-slate-300 placeholder:text-slate-600 font-mono
-                    focus:outline-none focus:border-emerald-500/50"
+                    focus:outline-none focus:border-violet-500/50"
                 />
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-[10px] text-slate-600 uppercase tracking-wider">Description</label>
+              <label className="text-xs text-slate-600">Description</label>
               <input
                 type="text"
                 value={config.description}
@@ -554,7 +540,7 @@ export default function McpScaffold() {
                 placeholder="What does your server do?"
                 className="w-full bg-slate-900/60 border border-slate-700/50 rounded-lg px-3 py-2
                   text-sm text-slate-300 placeholder:text-slate-600
-                  focus:outline-none focus:border-emerald-500/50"
+                  focus:outline-none focus:border-violet-500/50"
               />
             </div>
           </div>
@@ -563,10 +549,10 @@ export default function McpScaffold() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <p className="text-xs font-semibold text-slate-500">
                   Tools
                 </p>
-                <span className="text-slate-700 text-xs font-normal">({tools.length})</span>
+                <span className="text-slate-600 text-xs">({tools.length})</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -578,8 +564,8 @@ export default function McpScaffold() {
                 <button
                   onClick={addTool}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs
-                    bg-emerald-500/10 border border-emerald-500/20 text-emerald-400
-                    hover:bg-emerald-500/15 transition-all duration-150"
+                    bg-violet-500/10 border border-violet-500/20 text-violet-400
+                    hover:bg-violet-500/15 transition-all duration-150"
                 >
                   <Plus size={12} />
                   Add Tool
@@ -598,7 +584,7 @@ export default function McpScaffold() {
             ))}
 
             {tools.length === 0 && (
-              <div className="text-center py-8 text-slate-600 text-sm border border-dashed border-slate-800/60 rounded-xl">
+              <div className="text-center py-8 text-slate-600 text-sm border border-dashed border-slate-700/60 rounded-xl">
                 No tools defined — add at least one tool
               </div>
             )}
@@ -606,10 +592,10 @@ export default function McpScaffold() {
         </div>
 
         {/* ── Right: Output + Docs tabs ─────────────────────────────────── */}
-        <div className="glass-card rounded-xl border border-slate-800/50 overflow-hidden">
+        <div className="ab-panel rounded-xl border border-slate-700/50 overflow-hidden">
 
           {/* Tab bar */}
-          <div className="flex items-center border-b border-slate-800/50 bg-slate-900/20 overflow-x-auto">
+          <div className="flex flex-wrap items-center border-b border-slate-700/50 bg-slate-900/20">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -618,7 +604,7 @@ export default function McpScaffold() {
                 className={`flex items-center gap-1.5 px-4 py-3 text-xs font-medium
                   border-b-2 shrink-0 transition-all duration-150 ${
                   activeTab === id
-                    ? 'border-emerald-400 text-emerald-300 bg-emerald-500/5'
+                    ? 'border-violet-400 text-violet-300 bg-violet-500/5'
                     : 'border-transparent text-slate-500 hover:text-slate-400 hover:bg-slate-800/30'
                 }`}
               >
@@ -637,7 +623,7 @@ export default function McpScaffold() {
 
           {/* Tab content */}
           {(activeTab === 'index' || activeTab === 'package') && (
-            <pre className="p-4 text-[11px] leading-relaxed text-slate-300 font-mono
+            <pre className="p-4 text-xs leading-relaxed text-slate-300 font-mono
               overflow-x-auto max-h-[640px] overflow-y-auto">
               <code>{activeTab === 'index' ? generatedIndex : generatedPackage}</code>
             </pre>
@@ -655,13 +641,13 @@ export default function McpScaffold() {
                   { step: '3', title: 'Dev mode (skip build)', code: 'npm run dev' },
                 ].map(({ step, title, code }) => (
                   <div key={step} className="flex items-start gap-3">
-                    <span className="text-[10px] font-bold text-emerald-500/70 w-4 shrink-0 mt-0.5">
+                    <span className="text-xs font-semibold text-violet-500/70 w-4 shrink-0 mt-0.5">
                       {step}.
                     </span>
                     <div className="space-y-1 flex-1">
                       <p className="text-xs text-slate-400 font-medium">{title}</p>
-                      <code className="block bg-slate-900/70 border border-slate-800/60 rounded-lg
-                        px-3 py-1.5 text-[11px] font-mono text-emerald-300">
+                      <code className="block bg-slate-900/70 border border-slate-700/60 rounded-lg
+                        px-3 py-1.5 text-xs font-mono text-violet-300">
                         {code}
                       </code>
                     </div>
@@ -669,16 +655,16 @@ export default function McpScaffold() {
                 ))}
               </div>
 
-              <div className="pt-2 border-t border-slate-800/50 space-y-2">
+              <div className="pt-2 border-t border-slate-700/50 space-y-2">
                 <p className="text-xs font-medium text-slate-400">
                   4. Add to Claude Desktop config
                 </p>
-                <p className="text-[10px] text-slate-600">
+                <p className="text-xs text-slate-600">
                   macOS: <code className="font-mono">~/Library/Application Support/Claude/claude_desktop_config.json</code><br />
                   Windows: <code className="font-mono">%APPDATA%\Claude\claude_desktop_config.json</code>
                 </p>
-                <pre className="bg-slate-900/70 border border-slate-800/60 rounded-lg p-3
-                  text-[11px] font-mono text-slate-300 overflow-x-auto">
+                <pre className="bg-slate-900/70 border border-slate-700/60 rounded-lg p-3
+                  text-xs font-mono text-slate-300 overflow-x-auto">
 {`{
   "mcpServers": {
     "${sanitizeName(config.name)}": {
@@ -688,7 +674,7 @@ export default function McpScaffold() {
   }
 }`}
                 </pre>
-                <p className="text-[10px] text-slate-600">
+                <p className="text-xs text-slate-600">
                   Restart Claude Desktop after saving the config.
                 </p>
               </div>

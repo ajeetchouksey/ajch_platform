@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Terminal, Copy, Check, ChevronDown } from 'lucide-react';
+import { Copy, Check, ChevronDown } from 'lucide-react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -81,7 +81,7 @@ function CopyBtn({ text, label }: { text: string; label?: string }) {
     <button
       onClick={copy}
       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all
-        bg-slate-700/60 hover:bg-slate-700 border border-slate-600/40 text-slate-300 hover:text-white"
+        bg-slate-700/60 hover:bg-slate-700 border border-slate-600/40 text-slate-300 hover:text-slate-200"
     >
       {copied
         ? <><Check size={12} className="text-emerald-400" /> Copied</>
@@ -100,7 +100,7 @@ function SelectField({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{label}</label>
+      <label className="text-xs font-semibold text-slate-500">{label}</label>
       <div className="relative">
         <select
           value={value}
@@ -167,25 +167,11 @@ export default function PromptTester() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-start gap-4">
-        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.30)' }}>
-          <Terminal size={20} style={{ color: '#a78bfa' }} />
-        </div>
-        <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Prompt Tester</h1>
-          <p className="text-sm text-slate-400 mt-0.5">
-            Compose your prompt and instantly get a ready-to-run API payload for Claude or OpenAI — copy, curl, or use with your own key.
-          </p>
-        </div>
-      </div>
-
       <div className="grid lg:grid-cols-[1fr_1fr] gap-6 items-start">
         {/* Left — prompt inputs */}
         <div className="space-y-4">
           <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
+            <label className="text-xs font-semibold text-slate-500 mb-2 block">
               System Prompt
             </label>
             <textarea
@@ -199,7 +185,7 @@ export default function PromptTester() {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
+            <label className="text-xs font-semibold text-slate-500 mb-2 block">
               User Message
             </label>
             <textarea
@@ -213,8 +199,8 @@ export default function PromptTester() {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
-              Assistant Prefill <span className="normal-case font-normal text-slate-600">(optional)</span>
+            <label className="text-xs font-semibold text-slate-500 mb-2 block">
+              Assistant Prefill <span className="text-slate-600">(optional)</span>
             </label>
             <textarea
               value={assistantMsg}
@@ -228,22 +214,22 @@ export default function PromptTester() {
 
           {/* Settings */}
           <div className="rounded-2xl p-4 space-y-4"
-            style={{ background: 'rgba(15,23,42,0.95)', border: '1px solid rgba(71,85,105,0.25)' }}>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Parameters</p>
+            style={{ background: 'var(--aa-soft)', border: '1px solid var(--aa-line)' }}>
+            <p className="text-xs font-semibold text-slate-400">Parameters</p>
 
             {/* Format toggle */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">API Format</label>
+              <label className="text-xs font-semibold text-slate-500">API Format</label>
               <div className="flex gap-2">
                 {(['claude', 'openai'] as ApiFormat[]).map(f => (
                   <button
                     key={f}
                     onClick={() => setFormat(f)}
-                    className="flex-1 py-2 rounded-xl text-xs font-bold transition-all"
+                    className="flex-1 py-2 rounded-xl text-xs font-semibold transition-all"
                     style={
                       format === f
-                        ? { background: 'rgba(139,92,246,0.20)', border: '1px solid rgba(139,92,246,0.40)', color: '#c4b5fd' }
-                        : { background: 'rgba(30,41,59,0.5)',    border: '1px solid rgba(71,85,105,0.25)', color: '#64748b' }
+                        ? { background: 'var(--t-on)', border: '1px solid var(--t-main)', color: 'var(--t-main-ink)' }
+                        : { background: 'var(--aa-paper)', border: '1px solid var(--aa-control)', color: 'var(--aa-ink-2)' }
                     }
                   >
                     {f === 'claude' ? 'Anthropic' : 'OpenAI'}
@@ -261,7 +247,7 @@ export default function PromptTester() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs text-slate-400">Max tokens</label>
-                <span className="text-xs font-mono font-bold text-violet-300">{maxTokens.toLocaleString()}</span>
+                <span className="text-xs font-mono font-semibold text-violet-300">{maxTokens.toLocaleString()}</span>
               </div>
               <input
                 type="range" min={64} max={8192} step={64}
@@ -276,7 +262,7 @@ export default function PromptTester() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs text-slate-400">Temperature</label>
-                <span className="text-xs font-mono font-bold text-violet-300">{temperature.toFixed(2)}</span>
+                <span className="text-xs font-mono font-semibold text-violet-300">{temperature.toFixed(2)}</span>
               </div>
               <input
                 type="range" min={0} max={1} step={0.05}
@@ -285,7 +271,7 @@ export default function PromptTester() {
                 className="w-full accent-violet-500"
                 aria-label="Temperature"
               />
-              <div className="flex justify-between text-[9px] text-slate-600">
+              <div className="flex justify-between text-xs text-slate-600">
                 <span>0 — deterministic</span><span>1 — creative</span>
               </div>
             </div>
@@ -296,45 +282,45 @@ export default function PromptTester() {
         <div className="space-y-4">
           {/* JSON payload */}
           <div className="rounded-2xl overflow-hidden"
-            style={{ border: '1px solid rgba(71,85,105,0.30)' }}>
+            style={{ border: '1px solid var(--aa-line)' }}>
             <div className="flex items-center justify-between px-4 py-2.5"
-              style={{ background: 'rgba(15,23,42,0.98)', borderBottom: '1px solid rgba(71,85,105,0.20)' }}>
+              style={{ background: 'var(--aa-soft)', borderBottom: '1px solid var(--aa-line)' }}>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="text-xs font-mono font-bold text-slate-400">
+                <span className="text-xs font-mono font-semibold text-slate-400">
                   {format === 'claude' ? 'anthropic messages api' : 'openai chat completions api'}
                 </span>
               </div>
               <CopyBtn text={activeJson} label="Copy JSON" />
             </div>
             <pre className="p-4 text-xs font-mono text-slate-300 overflow-x-auto max-h-[400px] overflow-y-auto leading-relaxed"
-              style={{ background: 'rgba(8,14,28,0.95)' }}>
+              style={{ background: 'var(--aa-soft)' }}>
               {activeJson}
             </pre>
           </div>
 
           {/* cURL command */}
           <div className="rounded-2xl overflow-hidden"
-            style={{ border: '1px solid rgba(71,85,105,0.30)' }}>
+            style={{ border: '1px solid var(--aa-line)' }}>
             <div className="flex items-center justify-between px-4 py-2.5"
-              style={{ background: 'rgba(15,23,42,0.98)', borderBottom: '1px solid rgba(71,85,105,0.20)' }}>
+              style={{ background: 'var(--aa-soft)', borderBottom: '1px solid var(--aa-line)' }}>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-violet-500" />
-                <span className="text-xs font-mono font-bold text-slate-400">curl</span>
+                <span className="text-xs font-mono font-semibold text-slate-400">curl</span>
               </div>
               <CopyBtn text={curlCmd} label="Copy cURL" />
             </div>
             <pre className="p-4 text-xs font-mono text-slate-400 overflow-x-auto leading-relaxed whitespace-pre-wrap"
-              style={{ background: 'rgba(8,14,28,0.95)' }}>
+              style={{ background: 'var(--aa-soft)' }}>
               {curlCmd}
             </pre>
           </div>
 
           {/* Note */}
           <div className="rounded-xl px-4 py-3"
-            style={{ background: 'rgba(245,158,11,0.06)', border: '1px solid rgba(245,158,11,0.18)' }}>
-            <p className="text-[10px] text-amber-400/80 leading-relaxed">
-              <span className="font-bold">BYOK</span> — Run these calls from your terminal with your own API key in
+            style={{ background: 'var(--aa-soft)' }}>
+            <p className="text-xs text-amber-400/80 leading-relaxed">
+              <span className="font-semibold">BYOK</span> — Run these calls from your terminal with your own API key in
               <code className="mx-1 font-mono text-amber-300">$ANTHROPIC_API_KEY</code> or
               <code className="mx-1 font-mono text-amber-300">$OPENAI_API_KEY</code>.
               No requests are made from this browser.
