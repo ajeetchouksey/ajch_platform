@@ -56,6 +56,10 @@ Surfaces that take a colour get it through one variable (`--oc`, `--acc` or `--d
 
 The exam home shows **Today's session**: up to three tasks (read the next topic, test it, then review the pile, or refresh one flagged topic when nothing is due) fixed for the day and stored with the learner's progress. A task is ticked only when the learner actually does it, and each tick confirms with a toast. Readiness rings fill from the last value the learner saw and count up; result rings count up from zero. Answers pop or shake, and lists arrive in sequence. All motion is off under `prefers-reduced-motion`. Nothing shows invented activity (no "N learners online"). While the assets load, `SkillUpHost.tsx` shows a placeholder shaped like the catalog.
 
+## When an exam's syllabus is renumbered
+
+Lesson progress is saved by lesson number ("2.4"). If a rebuild gives those numbers to different lessons, set or change `"syllabus"` in that exam's `index.json` (for example the exam guide version, `"1.1"`). A learner's saved lesson progress for that exam then starts again, with a one-line message; their plan and question review pile stay. Don't change it for edits that keep the numbering.
+
 ## Review pile and streak
 
 Every question the learner misses or guesses goes into that exam's **review pile** (`rq` in its stored state), due the next day. A confident right answer moves it on to 4 days, then 10, then out of the pile; a miss or a guess starts it again tomorrow. Practice exams add their wrong answers. A review session takes up to 10 due questions, and result pages state what really comes back and when. The pile uses the Flagged state (★, lilac).
