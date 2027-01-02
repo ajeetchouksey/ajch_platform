@@ -378,7 +378,7 @@ export default {
 
     // Route by path
     if (pathname === '/api/signal') return handleSignalPost(request, env, origin);
-    // The site posts sign-ups to the bare host; /subscribe is the documented path.
+    // Site versions before January 2027 post sign-ups to the bare host.
     if (pathname !== '/' && pathname !== '/subscribe') return new Response('Not Found', { status: 404 });
 
     // Per-IP rate limiting (5 req / 15 min)
