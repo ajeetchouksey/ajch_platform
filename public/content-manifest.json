@@ -8,10 +8,10 @@
   },
   "skillup": {
     "repo": "ajeetchouksey/ajch_skillup",
-    "sha": "54d178b10a16d13ac8861b821c4ce29b3895948b",
+    "sha": "0a718303f3d7b2ec557ba32accdebfbeb70cd7e2",
     "baseUrl": "https://cdn.jsdelivr.net/gh",
     "schemaVersion": 1,
-    "promotedAt": "2027-01-02T15:12:33Z"
+    "promotedAt": "2027-01-02T21:07:14Z"
   },
   "usecases": {
     "repo": "ajeetchouksey/ajch_ai_usecases",
