@@ -38,8 +38,12 @@ const cache=new Map(); // Map, not an object: ids can come from the URL hash (no
 function load(id){if(typeof id!=="string"||!Object.prototype.hasOwnProperty.call(window.SKILLUP.exams,id))return false;
  if(!cache.has(id))cache.set(id,window.SKILLUP.exams[id]);
  D=cache.get(id);M=D.meta;TOP=D.topics;QS=D.qs;ORDER=D.domains.flatMap(d=>d.tasks);Q2T={};ORDER.forEach(t=>(TOP[t].qids||[]).forEach(q=>{Q2T[q]=Q2T[q]||t}));
- S=Object.assign({step:0,goal:null,exp:null,date:lday(new Date(TODAY.getTime()+28*864e5)),mins:20,progress:{},review:{},rq:{},open:{},setupDone:false,missed:false},store.get("skillup:"+id)||{});if(!S.rq||typeof S.rq!=="object")S.rq={};
- S.topic=null;S.dom=null;S.test=null;S.mid=null;D.domains.forEach(d=>{if(S.open[d.id]==null)S.open[d.id]=d.id===D.domains[0].id});G.exam=id;return true}
+ /* Progress is kept by lesson number. When an exam's index.json declares a new syllabus, the numbers mean different
+    lessons, so lesson progress starts again; the plan and the question review pile stay. */
+ const saved=store.get("skillup:"+id)||{},moved=(saved.syllabus||"")!==(M.syllabus||""),had=moved&&Object.keys(saved.progress||{}).length>0;
+ if(moved){saved.progress={};saved.review={};delete saved.day;saved.syllabus=M.syllabus||""}
+ S=Object.assign({step:0,goal:null,exp:null,date:lday(new Date(TODAY.getTime()+28*864e5)),mins:20,progress:{},review:{},rq:{},open:{},setupDone:false,missed:false},saved);if(!S.rq||typeof S.rq!=="object")S.rq={};
+ S.topic=null;S.dom=null;S.test=null;S.mid=null;D.domains.forEach(d=>{if(S.open[d.id]==null)S.open[d.id]=d.id===D.domains[0].id});G.exam=id;if(had){save();setTimeout(()=>toast(`${M.code} has a new syllabus, so its lessons start again`),400)}return true}
 /* Exam data is inline (standalone build) or one script per exam (embed build: catalog entry .src),
    fetched the first time the learner opens or hovers that exam, then kept for the visit. */
 const fetching=new Map(),has=id=>Object.prototype.hasOwnProperty.call(window.SKILLUP.exams,id);
@@ -53,7 +57,7 @@ function enter(id,route){if(!CAT.exams.some(x=>x.id===id))return false;if(load(i
  fetchExam(id).then(ok=>{if(G.wait!==id)return;G.wait=null;if(ok&&load(id)){route();return}
   G.view="catalog";render();toast("That exam didn't load. Check your connection and try again.")})}
 function save(){if(!S)return;const{topic,dom,test,mid,...keep}=S;store.set("skillup:"+G.exam,keep)}
-const progressOf=id=>{const s=store.get("skillup:"+id);if(!s||!s.progress)return null;const done=Object.values(s.progress).filter(v=>v==="done").length;return{done,started:Object.keys(s.progress).length>0}};
+const progressOf=id=>{const s=store.get("skillup:"+id);if(!s||!s.progress||(s.syllabus||"")!==(CAT.exams.find(e=>e.id===id)?.syllabus||""))return null;const done=Object.values(s.progress).filter(v=>v==="done").length;return{done,started:Object.keys(s.progress).length>0}};
 
 /* ---------- derived ---------- */
 const daysTo=()=>Math.max(1,Math.round((new Date(S.date+"T00:00:00")-TODAY)/864e5));

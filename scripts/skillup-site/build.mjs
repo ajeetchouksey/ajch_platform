@@ -152,7 +152,7 @@ function buildEntry(entry) {
   const ts2 = tryJSON(idx.taskStatementsFile || `${base}/task-statements.json`);
   const meta = {
     examId: id, kind, mode, code: idx.examCode || idx.shortTitle || id.toUpperCase(), title: idx.title, short: idx.shortTitle, provider: idx.provider || '', level: idx.contentLevel || '',
-    description: idx.description || '', version: idx.contentVersion || '', updated: idx.contentUpdatedAt || '', asOf, duration: idx.duration || '', pass: idx.passScore || '',
+    description: idx.description || '', version: idx.contentVersion || '', ...(idx.syllabus ? { syllabus: String(idx.syllabus) } : {}), updated: idx.contentUpdatedAt || '', asOf, duration: idx.duration || '', pass: idx.passScore || '',
     passThreshold: idx.passThreshold || 70, questions: Object.keys(qs).length, studyGuide: ts2?.sourceUrl || (idx.resources || [])[0]?.url || '',
     changelog: (idx.changelog || []).slice(-4).reverse(), palette: idx.palette || null
   };
@@ -191,7 +191,7 @@ for (const e of entries) {
     writeFileSync(join(OUT, 'exams', `${e.id}.js`), line);
     src = `${ASSET_BASE}exams/${e.id}.js?v=${createHash('sha256').update(line).digest('hex').slice(0, 12)}`;
   }
-  list.push({ id: e.id, code: m.code, title: m.title, provider: m.provider, level: m.level, kind: m.kind, mode: m.mode, version: m.version, updated: m.updated, description: m.description,
+  list.push({ id: e.id, code: m.code, title: m.title, provider: m.provider, level: m.level, kind: m.kind, mode: m.mode, version: m.version, ...(m.syllabus ? { syllabus: m.syllabus } : {}), updated: m.updated, description: m.description,
     topics: Object.keys(data.topics).length, questions: m.questions, cases: data.cases.length, diagrams: images.size, ...(src ? { src } : {}) });
   console.log(`  ${e.id.padEnd(17)} ${m.mode.padEnd(8)} v${m.version.padEnd(7)} ${String(Object.keys(data.topics).length).padStart(3)} topics ${String(m.questions).padStart(4)} q ${String(data.cases.length).padStart(2)} cases ${String(images.size).padStart(3)} img`);
 }
