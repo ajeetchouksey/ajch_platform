@@ -483,3 +483,5 @@ details.case summary b{display:block;font-family:var(--h);font-size:18px;font-we
 .pxo .right{border-color:var(--green);background:var(--green-soft)}.pxo .wrong{border-color:var(--rose);background:var(--rose-soft)}
 .pxo .tag{display:block;font-size:13px;font-weight:600;color:var(--green)}.pxo .wrong .tag{color:var(--rose)}
 .pxlinks{display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:15px}
+.qsrc{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 0;font-size:14px}
+.qsrc span{flex-basis:100%}
