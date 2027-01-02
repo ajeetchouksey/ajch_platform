@@ -38,7 +38,7 @@
   "dependencies": {
     "@aaryaai/brand": "github:ajeetchouksey/ajch_brand#0e7f9da9629ad0460aa6cc4d196e196567b087b9",
     "lucide-react": "^1.28.0",
-    "mermaid": "^11.16.1",
+    "mermaid": "^13.0.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.8",
     "react-markdown": "^10.1.0",
