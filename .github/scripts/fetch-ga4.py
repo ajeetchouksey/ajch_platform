@@ -200,7 +200,7 @@ def main() -> None:
         print(f"✓ {stats_path} updated (local fallback).")
         return
 
-    # Read existing gist to preserve subscriber counts
+    # Read the existing gist so values survive a failed GA4 call
     gist_url = f"https://api.github.com/gists/{gist_id}"
     gist_headers = {
         "Authorization": f"Bearer {gist_token}",
@@ -218,7 +218,11 @@ def main() -> None:
         print(f"✗ Failed to read gist: {type(exc).__name__} — aborting.")
         sys.exit(1)
 
-    # Merge GA4 data into gist content (preserve email_count, gh_count)
+    # Subscriber counts are not public: drop the ones an earlier version stored here
+    for key in ("email_count", "gh_count"):
+        existing_content.pop(key, None)
+
+    # Merge GA4 data into gist content
     existing_content["users_today"] = users_today if ga4_ok else existing_content.get("users_today")
     existing_content["users_28d"]   = users_28d   if ga4_ok else existing_content.get("users_28d")
     if ga4_ok and page_views:

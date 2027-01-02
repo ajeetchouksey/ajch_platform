@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-**Aarya — My AI Learning Hub** (`ajch_platform`, v3.5.0) — a React 19 + TypeScript + Vite 6 SPA (Tailwind CSS v4) deployed on Cloudflare Pages, plus a small Cloudflare Worker backend (`workers/subscribe.ts`, D1-backed) for the subscriber list and "helpful" votes (its sign-in and profile routes are no longer used by the site). Content (blog posts, exam questions, study notes, interview packs) is static JSON/Markdown — there is no application database for the content layer.
+**Aarya — My AI Learning Hub** (`ajch_platform`, v3.5.0) — a React 19 + TypeScript + Vite 6 SPA (Tailwind CSS v4) deployed on Cloudflare Pages, plus a small Cloudflare Worker backend (`workers/subscribe.ts`, D1-backed) for the subscriber list and "helpful" votes. Content (blog posts, exam questions, study notes, interview packs) is static JSON/Markdown — there is no application database for the content layer.
 
 The distinguishing feature of this repo: every feature ships through a **33-subagent** system running natively on Claude Code, defined under `.claude/agents/*.md` and `.claude/skills/*/SKILL.md`. If you are Claude Code operating here, you likely *are* one of these subagents (or the orchestrator) — read `.claude/agents/staff-engineer.md` first if routing/delegation is in scope for your task.
 

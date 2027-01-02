@@ -4,8 +4,8 @@ description: Build, run, and drive ajch_platform (the Aarya — My AI Learning H
 ---
 
 ajch_platform is a Vite + React 19 SPA (frontend) plus a Cloudflare
-Worker at `workers/subscribe.ts` (backend: newsletter subscribe,
-GitHub and Google OAuth, helpful votes, profile sync). Drive the frontend via
+Worker at `workers/subscribe.ts` (backend: newsletter subscribe
+and helpful votes). Drive the frontend via
 the Playwright REPL at `.claude/skills/run-ajch-platform/driver.mjs`;
 smoke-test the Worker via `wrangler dev` + `curl`. All paths below are
 relative to the repo root.
@@ -194,10 +194,8 @@ right now.
 
 - **`wrangler dev` without secrets set still starts fine.** `/subscribe`
   actually succeeds locally with no secrets at all now — the subscriber
-  write goes to D1 (local simulated storage, no secret needed), and the
-  only place `GIST_TOKEN` is still used (updating the public aggregate-stats
-  gist) is a non-fatal step *after* the D1 write, so its absence just logs
-  `stats-update-failed` without affecting the `201 subscribed` response.
+  write goes to D1 (local simulated storage, no secret needed). `GIST_TOKEN`
+  is only used for the "helpful" votes, so without it `/api/signal` returns 503.
   The `RATE_LIMITER` KV binding works out of the box under
   `wrangler dev` (local simulated storage) — hitting `/subscribe` 5 times
   rapidly correctly returns `429` on the 6th.

@@ -130,7 +130,7 @@ npm run health
 
 ## Content Model
 
-All content is static JSON/Markdown served from `public/content/` (or, for promoted verticals, fetched from a pinned CDN URL — see `docs/content-architecture.md`). No database, no backend, for the content layer specifically. (The platform does have a small backend elsewhere — the `aarya-subscribe` Cloudflare Worker, backed by a D1 database, handles newsletter subscription, the AI mentor proxy, and OAuth. See `workers/`.)
+All content is static JSON/Markdown served from `public/content/` (or, for promoted verticals, fetched from a pinned CDN URL — see `docs/content-architecture.md`). No database, no backend, for the content layer specifically. (The platform does have a small backend elsewhere — the `aarya-subscribe` Cloudflare Worker, backed by a D1 database, handles newsletter subscription and "helpful" votes. See `workers/`.)
 
 - **Blog posts**: `public/content/blog/*.md` + `index.json` manifest
 - **Exam questions**: `public/content/questions/<exam>/<domain>.json`
