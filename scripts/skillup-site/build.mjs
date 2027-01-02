@@ -207,7 +207,17 @@ const ccVars = [
   ...Object.entries(CC.providers).map(([k, v]) => [`pv-${k.toLowerCase().replace(/[^a-z0-9]+/g, '')}`, v]),
 ];
 for (const [k, v] of ccVars) if (!/^#[0-9A-Fa-f]{6}$/.test(v)) throw new Error(`colour-code.json: ${k} is not a #RRGGBB colour`);
-const tokensCss = `/* generated from colour-code.json v${CC.version} */\n.skillup-host{${ccVars.map(([k, v]) => `--${k}:${v.toLowerCase()}`).join(';')}}\n`;
+// The page is light or dark with the visitor's setting. The hues are chosen for dark; on light, each one is
+// darkened in its own hue until it reads as text (4.5 to 1 on the light panel colour #f3f5fa).
+const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const luminance = (rgb) => rgb.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+function onLight(hex) {
+  let rgb = channels(hex);
+  while ((luminance(channels('#f3f5fa')) + 0.05) / (luminance(rgb) + 0.05) < 4.5) rgb = rgb.map((c) => Math.floor(c * 0.97));
+  return '#' + rgb.map((c) => c.toString(16).padStart(2, '0')).join('');
+}
+const tokensCss = `/* generated from colour-code.json v${CC.version} */\n.skillup-host{${ccVars.map(([k, v]) => `--${k}:light-dark(${onLight(v)},${v.toLowerCase()})`).join(';')}}\n`;
 const app = readFileSync(join(HERE, 'app.js'), 'utf-8');
 const catalogJs = `var SKILLUP={exams:{},catalog:${jsSafe(JSON.stringify({ built: new Date().toISOString().slice(0, 10), exams: list }))}};`;
 
