@@ -1,13 +1,10 @@
-import { Suspense, useEffect, useRef } from 'react';
+import { Suspense, useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import AppRoutes from '@/app/router';
 import { renderLanding } from '@/features/landing/load';
 import { landingPath } from '@/features/landing/paths';
-import { AuthProvider, useAuth } from '@/lib/auth';
 import { trackPageView } from '@/lib/analytics';
 import { setCanonical } from '@/lib/canonical';
-import { mergeAnonymousProgress } from '@/lib/storage';
-import { useProgressSync } from '@/lib/useProgressSync';
 
 function GATracker() {
   const { pathname, search } = useLocation();
@@ -27,21 +24,6 @@ function CanonicalTracker() {
   return null;
 }
 
-// On first login, promote anonymous quiz sessions to the newly authenticated user
-// and immediately trigger a Gist pull so progress from other devices is restored.
-function AuthMerger() {
-  const { user } = useAuth();
-  const prevLogin = useRef<string | null>(null);
-  useProgressSync(); // fires Gist pull whenever token appears (global — not profile-only)
-  useEffect(() => {
-    if (user && prevLogin.current === null) {
-      mergeAnonymousProgress(user.login);
-    }
-    prevLogin.current = user?.login ?? null;
-  }, [user]);
-  return null;
-}
-
 function Site() {
   const { pathname } = useLocation();
   return <Suspense fallback={null}>{landingPath(pathname) ? renderLanding() : <AppRoutes />}</Suspense>;
@@ -49,13 +31,10 @@ function Site() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <GATracker />
-        <CanonicalTracker />
-        <AuthMerger />
-        <Site />
-      </BrowserRouter>
-    </AuthProvider>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <GATracker />
+      <CanonicalTracker />
+      <Site />
+    </BrowserRouter>
   );
 }

@@ -10,7 +10,7 @@ AaryaAI is a set of plain files turned into web pages. There is no database behi
 | Labs | One JSON file for each lab | [ajch_hol_labs](https://github.com/ajeetchouksey/ajch_hol_labs) |
 | Exams | Lessons, questions and case studies for each exam | [ajch_skillup](https://github.com/ajeetchouksey/ajch_skillup) |
 | Design | Colours, type and shared page parts | [ajch_brand](https://github.com/ajeetchouksey/ajch_brand) |
-| A small service | Sign-in, the subscriber list and "helpful" votes, on Cloudflare Workers | `workers/` in ajch_platform |
+| A small service | The subscriber list and "helpful" votes, on Cloudflare Workers | `workers/` in ajch_platform |
 
 Role Prep is a separate app with its own repository and address, [roleprep.aaryaai.dev](https://roleprep.aaryaai.dev/).
 
@@ -54,7 +54,7 @@ When the daily visit finds a problem, it opens an issue on GitHub or updates the
 
 Your exam progress stays in your browser. The site counts page views with Google Analytics and Cloudflare Web Analytics. If you subscribe, your email address or GitHub username is stored by the service above. A “Did this help?” answer adds one to a count, without your name.
 
-You don’t need an account. Signing in was made for the quizzes the site had before the current exams: their results are saved with your account, so you can see them on another device.
+There are no accounts. Until January 2027 you could sign in to save results from earlier quizzes. Results in your browser are still on [Your progress](/profile). If you signed in with GitHub, a copy is in a private gist in your own GitHub account.
 
 ## Who does the work
 
