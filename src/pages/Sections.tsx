@@ -1,5 +1,7 @@
+import { useNavigate } from 'react-router-dom';
 import { Rows, Strip } from '@aaryaai/brand/ui';
 import sections from '@/data/sections.json';
+import { SearchBox } from '@/features/site/SearchBox';
 import { SiteShell } from '@/features/site/SiteShell';
 import { useMeta } from '@/lib/useMeta';
 import { useResume } from '@/lib/useResume';
@@ -8,11 +10,18 @@ import { useResume } from '@/lib/useResume';
 export default function Sections() {
   useMeta({ title: sections.title, description: sections.lead });
   const resume = useResume();
+  const navigate = useNavigate();
   return (
     <SiteShell section="/home">
-      <div className="aa-wrap ab-head ab-head-plain">
+      <div className="aa-wrap ab-head">
         <h1>{sections.title}</h1>
-        <p className="aa-lead">{sections.lead}</p>
+        <div>
+          <p className="aa-lead">{sections.lead}</p>
+          <SearchBox onSubmit={(e) => {
+            const q = String(new FormData(e.currentTarget).get('q') ?? '').trim();
+            navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
+          }} />
+        </div>
       </div>
       {resume && <Strip lead="Welcome back" href={`/skillup/${resume.id}`}>Carry on with {resume.name}</Strip>}
       <div className="aa-wrap ab-topics">

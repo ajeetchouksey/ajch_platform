@@ -1,9 +1,12 @@
-import { useEffect, useMemo } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { useDeferredValue, useEffect, useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Art, Rows, Section, Strip } from '@aaryaai/brand/ui';
 import { articleDate, groupByTopic, minutes, readSlugs, splitArticles } from '@/lib/articles';
-import { searchArticles, searchTerms, termPattern } from '@/lib/article-search';
+import { searchArticles } from '@/lib/article-search';
+import { searchTerms, termPattern } from '@/lib/text-search';
+import { Marked } from '@/features/site/Marked';
 import { useMeta } from '@/lib/useMeta';
+import { useSearchText } from '@/lib/useSearchText';
 import type { BlogManifest, BlogPostMeta } from '@/types/content';
 import { BlogMessage, BlogShell } from '../BlogShell';
 import { useArticles, useArticleTexts } from '../useArticles';
@@ -43,18 +46,6 @@ function Lead({ post }: { post: BlogPostMeta }) {
   );
 }
 
-/** Marks the search words without ever treating article text as HTML. */
-function Marked({ text, pattern }: { text: string; pattern: RegExp | null }) {
-  if (!pattern) return <>{text}</>;
-  const parts: React.ReactNode[] = [];
-  let at = 0;
-  for (const m of text.matchAll(pattern)) {
-    parts.push(text.slice(at, m.index), <mark key={m.index}>{m[0]}</mark>);
-    at = m.index + m[0].length;
-  }
-  return <>{parts}{text.slice(at)}</>;
-}
-
 function Results({ manifest, query, read }: { manifest: BlogManifest; query: string; read: Set<string> }) {
   const texts = useArticleTexts(true);
   const hits = useMemo(() => searchArticles(manifest.posts, texts, query), [manifest, texts, query]);
@@ -62,7 +53,8 @@ function Results({ manifest, query, read }: { manifest: BlogManifest; query: str
   return (
     <section className="aa-wrap ab-results" aria-label="Search results">
       <p className="ab-count" role="status">
-        {hits.length === 0 ? `Nothing found for “${query.trim()}”. Try fewer or shorter words.` : `${hits.length} ${hits.length === 1 ? 'article' : 'articles'} for “${query.trim()}”`}
+        {hits.length === 0 ? `No article found for “${query.trim()}”. Try fewer or shorter words.` : `${hits.length} ${hits.length === 1 ? 'article' : 'articles'} for “${query.trim()}”`}
+        {' '}<Link to={`/search?q=${encodeURIComponent(query.trim())}`}>Search the whole site</Link>
       </p>
       <ul>
         {hits.map(({ post, snippet }) => (
@@ -108,19 +100,19 @@ function Topics({ manifest, read }: { manifest: BlogManifest; read: Set<string> 
   );
 }
 
+/** ?tag= is how older links to this page filtered it. */
+const queryOf = (params: URLSearchParams) => params.get('q') ?? params.get('tag') ?? '';
+
 export default function Blog() {
   const { manifest, failed } = useArticles();
-  const [params, setParams] = useSearchParams();
-  // ?tag= is how older links to this page filtered it.
-  const query = params.get('q') ?? params.get('tag') ?? '';
+  const [typed, type] = useSearchText([], queryOf);
+  const query = useDeferredValue(typed);
   const read = useMemo(() => readSlugs(), []);
 
   useMeta({
     title: 'Articles on building AI agents',
     description: 'Each article answers one question about building AI agents on Azure and beyond, with the short answer first.',
   });
-
-  const search = (q: string) => setParams(q ? { q } : {}, { replace: true, preventScrollReset: true });
 
   return (
     <BlogShell>
@@ -134,7 +126,7 @@ export default function Blog() {
               <p className="aa-lead">Each article takes one question from real work and gives you the short answer first.</p>
               <form role="search" onSubmit={(e) => e.preventDefault()}>
                 <label htmlFor="ab-search">Search all articles</label>
-                <input id="ab-search" type="search" value={query} onChange={(e) => search(e.target.value)} placeholder="For example: token cost" autoComplete="off" enterKeyHint="search" />
+                <input id="ab-search" type="search" value={typed} onChange={(e) => type(e.target.value)} placeholder="For example: token cost" autoComplete="off" enterKeyHint="search" />
               </form>
             </div>
           </div>

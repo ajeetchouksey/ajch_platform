@@ -184,8 +184,8 @@ function buildToolDocs() {
 
 // Flatten every currently-integrated vertical into the {id, type, title, url,
 // taxonomyIds, updatedAt} shape relationship scoring needs. Ids/urls mirror
-// src/lib/search.ts's scheme exactly (blog/{slug}, exam/{id}, usecase/{id},
-// lab/{id}) so relationships.json's keys line up with the SPA's doc ids.
+// the ids the pages ask useRelationships for (blog/{slug}, exam/{id}, usecase/{id},
+// lab/{id}).
 // Skillup only has an exam-level entry here (no domain-level breakdown) since
 // exams don't carry taxonomyIds yet (Phase 4) — nothing is lost by keeping
 // this minimal until that phase actually needs the finer granularity.
@@ -198,10 +198,8 @@ export function collectRelDocs({ blogIndex, skillupCatalog, sourceIntel, holLabs
   }
 
   // Domain-level, not exam-level — an exam covers many subtopics (see this
-  // file's header), so relationship scoring needs the finer grain. Id/url
-  // scheme matches src/lib/search.ts's buildExamDocs domain entries exactly
-  // (id: exam/{examId}/domain-{domainId}, url: /exams/{examId}/notes) so a
-  // relationship edge and a search result for the same domain agree.
+  // file's header), so relationship scoring needs the finer grain
+  // (id: exam/{examId}/domain-{domainId}, url: /exams/{examId}/notes).
   //
   // Skill tracks (IDEA-0016, kind: "skill-track") have modules[] instead of
   // domains[] and no per-domain notes route — every lesson renders inline on

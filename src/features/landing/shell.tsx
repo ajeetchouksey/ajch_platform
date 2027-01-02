@@ -8,6 +8,7 @@ const LINKS = [
   { label: 'Labs', href: '/start/labs' },
   { label: 'Exams', href: '/start/exams' },
   { label: 'Tools', href: '/tools' },
+  { label: 'Search', href: '/search' },
 ];
 
 const FOOTER_LINKS = [

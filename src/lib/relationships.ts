@@ -1,18 +1,18 @@
 // ── Cross-Vertical Relationship Scoring ─────────────────────────────────────
-// Pure TypeScript — no DOM, no React, no external deps (see search.ts's
-// header for the same rationale). This is the reference implementation and
-// the thing scripts/build-content-intelligence.mjs's scorer is ported from
+// Pure TypeScript — no DOM, no React, no external deps, so it can be tested alone.
+// This is the reference implementation and the thing
+// scripts/build-content-intelligence.mjs's scorer is ported from
 // and tested against — CI pins Node 22 without --experimental-strip-types,
 // so that Node script can't import this .ts file directly and reimplements
 // the same formula in plain JS. If you change the formula here, update the
 // port there too (search for "relationships.ts" in that file).
 // ──────────────────────────────────────────────────────────────────────────
 
-import type { SearchDocType } from './search';
+import type { ContentKind } from './content-types';
 
 export interface RelationshipDoc {
   id: string;           // e.g. "lab/deploy-first-prompt-flow-azure-ai-foundry"
-  type: SearchDocType;
+  type: ContentKind;
   title: string;
   url: string;
   taxonomyIds: string[];
@@ -21,7 +21,7 @@ export interface RelationshipDoc {
 
 export interface RelationshipEdge {
   id: string;
-  type: SearchDocType;
+  type: ContentKind;
   title: string;
   url: string;
   score: number;
@@ -104,7 +104,7 @@ export function computeRelationshipEdges(
 
 /** Shape of public/content/relationships.json. Runtime loader lives in
  * content-loader.ts (loadRelationshipsFor), alongside stats.json's loader —
- * this file stays fetch/DOM-free, matching search.ts's charter. */
+ * this file stays fetch/DOM-free. */
 export interface RelationshipsFile {
   schemaVersion: number;
   generated: string;

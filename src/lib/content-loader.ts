@@ -441,7 +441,7 @@ async function loadRelationshipsFile(): Promise<RelationshipsFile> {
   return _relationshipsCache;
 }
 
-/** Precomputed related content for one doc id (e.g. "blog/my-post", "lab/some-lab") — see src/lib/search.ts for the id scheme. */
+/** Precomputed related content for one doc id (e.g. "blog/my-post", "lab/some-lab"). Ids are made in scripts/build-content-intelligence.mjs. */
 export async function loadRelationshipsFor(docId: string): Promise<RelationshipEdge[]> {
   const file = await loadRelationshipsFile();
   return file.edges[docId] ?? [];

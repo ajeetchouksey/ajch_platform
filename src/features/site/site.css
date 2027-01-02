@@ -65,6 +65,7 @@
 /* List: search results */
 .ab-results { min-height: 60vh; padding-bottom: 96px; }
 .aa-page .ab-count { padding-bottom: 18px; border-bottom: 1px solid var(--aa-line); color: var(--aa-ink-2); }
+.ab-kinds { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 20px; }
 .ab-hit { max-width: 800px; padding: 26px 0; }
 .aa-page .ab-hit h2 { font-size: 24px; line-height: 1.2; }
 .aa-page .ab-hit h2 + p { margin: 6px 0 8px; color: var(--aa-ink-2); }

@@ -23,14 +23,18 @@ const ToolPage = lazy(() => import('@/features/tools/pages/ToolPage'));
 const Team = lazy(() => import('@/features/profile/pages/Team'));
 const Contribute = lazy(() => import('@/features/community/pages/Contribute'));
 const Sections = lazy(() => import('@/pages/Sections'));
+const Search = lazy(() => import('@/pages/Search'));
 const Subscribe = lazy(() => import('@/pages/Subscribe'));
 const SkillUpHost = lazy(() => import('@/features/skillup/SkillUpHost'));
 
 function GATracker() {
-  const location = useLocation();
-  useEffect(() => {
-    trackPageView(location.pathname + location.search);
-  }, [location]);
+  const { pathname, search } = useLocation();
+  // What people type in a search box stays out of the page view, and typing it is not a new view.
+  const params = new URLSearchParams(search);
+  params.delete('q');
+  params.delete('in');
+  const page = params.size ? `${pathname}?${params}` : pathname;
+  useEffect(() => { trackPageView(page); }, [page]);
   return null;
 }
 
@@ -56,7 +60,7 @@ function AuthMerger() {
   return null;
 }
 
-const CONTENT_PAGE = /^\/(?:(?:blog|skillup)(?:\/.*)?|(?:hol-labs|usecases|tools)(?:\/[^/]*)?|home|team|contribute|subscribe)\/?$/;
+const CONTENT_PAGE = /^\/(?:(?:blog|skillup)(?:\/.*)?|(?:hol-labs|usecases|tools)(?:\/[^/]*)?|home|search|team|contribute|subscribe)\/?$/;
 
 /** Landing pages and content pages fill the window; every other address keeps the old site layout. */
 function Site() {
@@ -78,6 +82,7 @@ function Site() {
           <Route path="/tools" element={<Tools />} />
           <Route path="/tools/:id" element={<ToolPage />} />
           <Route path="/home" element={<Sections />} />
+          <Route path="/search" element={<Search />} />
           <Route path="/team" element={<Team />} />
           <Route path="/contribute" element={<Contribute />} />
           <Route path="/subscribe" element={<Subscribe />} />
