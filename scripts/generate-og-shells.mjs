@@ -20,6 +20,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { loadBlogIndex, loadBlogPostText, blogAssetUrl, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
 import { AUTHOR, BRAND, SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
+import sections from '../src/data/sections.json' with { type: 'json' };
 import toolGroups from '../src/data/tools.json' with { type: 'json' };
 import maintainer from '../src/data/maintainer.json' with { type: 'json' };
 import { articleText } from './lib/article-text.mjs';
@@ -113,6 +114,7 @@ for (const route of STATIC_ROUTES.filter(r => r.title)) {
 }
 
 fillPage('/maintainer', authorBody(maintainer));
+fillListPage('/home', sections.groups.flatMap((g) => g.pages).map(({ href, title, text }) => ({ href, title, text })), { look: 'site' });
 fillListPage('/tools', toolGroups.flatMap((g) => g.tools).map((t) => ({ href: `/tools/${t.id}`, title: t.title, text: t.description })), { look: 'site' });
 
 // ── blog posts ────────────────────────────────────────────────────────────────

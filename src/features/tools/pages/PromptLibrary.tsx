@@ -21,7 +21,6 @@ interface PromptTemplate {
   outputFormat: string;
   tone: string;
   chainOfThought?: boolean;
-  prefill?: string;
   examples: Example[];
 }
 
@@ -70,11 +69,7 @@ function assemblePrompt(t: PromptTemplate): string {
     parts.push(`<examples>\n${exBlocks}\n</examples>`);
   }
 
-  let result = parts.join('\n\n');
-  if (t.prefill?.trim()) {
-    result += `\n\n${'─'.repeat(56)}\nPREFILL — start your first assistant turn with this text:\n${t.prefill.trim()}`;
-  }
-  return result || '(no content — all fields are empty)';
+  return parts.join('\n\n') || '(no content — all fields are empty)';
 }
 
 function ToneBadge({ tone }: { tone: string }) {
@@ -152,11 +147,6 @@ function TemplateModal({ tpl, onClose }: { tpl: PromptTemplate; onClose: () => v
             {tpl.chainOfThought && (
               <span className="px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/20 text-violet-300 font-semibold">
                 Chain-of-Thought
-              </span>
-            )}
-            {tpl.prefill && (
-              <span className="px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-300 font-semibold">
-                Prefill: {tpl.prefill.slice(0, 20)}{tpl.prefill.length > 20 ? '…' : ''}
               </span>
             )}
             {tpl.examples?.length > 0 && (
@@ -275,9 +265,6 @@ export default function PromptLibrary() {
                   <div className="flex flex-wrap gap-1.5">
                     {tpl.chainOfThought && (
                       <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-violet-500/10 border border-violet-500/20 text-violet-400">CoT</span>
-                    )}
-                    {tpl.prefill && (
-                      <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-blue-500/10 border border-blue-500/20 text-blue-400">prefill</span>
                     )}
                     {tpl.examples?.length > 0 && (
                       <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">

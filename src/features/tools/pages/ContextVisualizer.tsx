@@ -5,9 +5,8 @@ import {
   countTokens,
   getBudgetLevel,
   formatNumber,
-  MODELS,
-  DEFAULT_MODEL_ID,
 } from '@/lib/tokenizer';
+import { DEFAULT_MODEL_ID, MODELS } from '@/lib/model-pricing';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -40,7 +39,7 @@ const ROLE_CONFIG: Record<Role, {
     bg: 'bg-sky-500/10',
     border: 'border-sky-500/30',
     barColor: 'bg-sky-500',
-    placeholder: 'What is the maximum context window for Claude 3.5 Sonnet?',
+    placeholder: 'What is the maximum context window for Claude Sonnet 5.6?',
   },
   assistant: {
     label: 'Assistant',
@@ -48,7 +47,7 @@ const ROLE_CONFIG: Record<Role, {
     bg: 'bg-emerald-500/10',
     border: 'border-emerald-500/30',
     barColor: 'bg-emerald-500',
-    placeholder: 'Claude 3.5 Sonnet supports up to 200,000 tokens…',
+    placeholder: 'Claude Sonnet 5.6 accepts up to 1,000,000 tokens…',
   },
 };
 

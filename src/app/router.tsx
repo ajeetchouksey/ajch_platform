@@ -1,8 +1,5 @@
 import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { lazy } from 'react';
-// ── Home ──────────────────────────────────────────────────────────────────────
-const HomeV2 = lazy(() => import('@/features/home/pages/HomeV2'));
-
 // ── Role Prep ────────────────────────────────────────────────────────────
 const RolePrepRedirect = lazy(() => import('@/features/roleprep/pages/RolePrepRedirect'));
 
@@ -32,7 +29,6 @@ export default function AppRoutes() {
   return (
     <Routes>
       {/* "/" and /start/* are landing pages, rendered outside the site layout (src/App.tsx) */}
-      <Route path="/home" element={<HomeV2 />} />
       <Route path="/start/*" element={<Navigate to="/" replace />} />
 
       {/* /exams → /skillup backward-compat redirects */}

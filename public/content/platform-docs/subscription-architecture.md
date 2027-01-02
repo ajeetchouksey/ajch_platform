@@ -110,17 +110,6 @@ graph TD
 
 ## Frontend Integration
 
-### Activity Strip — `HomeV2.tsx`
-
-Four live data sources:
-
-| Signal | Source | Refresh |
-|---|---|---|
-| 👁 Page views | `stats.json` → GA4 | Every 2h via `analytics-sync.yml` |
-| ⭐ GitHub stars | `fetchGitHubRepo().stars` | Live (5-min `sessionStorage` cache) |
-| 👀 GitHub watchers | `fetchGitHubRepo().watchers` | Live (5-min `sessionStorage` cache) |
-| 👥 Subscriber count | Public Gist raw URL | Live (updates on each subscribe) |
-
 ### SubscribeForm — `src/components/SubscribeForm.tsx`
 
 - **Tab 1 — Email**: validates email, `POST {type:"email", value}` to Worker

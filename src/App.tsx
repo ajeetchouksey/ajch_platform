@@ -22,6 +22,7 @@ const Tools = lazy(() => import('@/features/tools/pages/Tools'));
 const ToolPage = lazy(() => import('@/features/tools/pages/ToolPage'));
 const Team = lazy(() => import('@/features/profile/pages/Team'));
 const Contribute = lazy(() => import('@/features/community/pages/Contribute'));
+const Sections = lazy(() => import('@/pages/Sections'));
 const Subscribe = lazy(() => import('@/pages/Subscribe'));
 const SkillUpHost = lazy(() => import('@/features/skillup/SkillUpHost'));
 
@@ -55,7 +56,7 @@ function AuthMerger() {
   return null;
 }
 
-const CONTENT_PAGE = /^\/(?:(?:blog|skillup)(?:\/.*)?|(?:hol-labs|usecases|tools)(?:\/[^/]*)?|team|contribute|subscribe)\/?$/;
+const CONTENT_PAGE = /^\/(?:(?:blog|skillup)(?:\/.*)?|(?:hol-labs|usecases|tools)(?:\/[^/]*)?|home|team|contribute|subscribe)\/?$/;
 
 /** Landing pages and content pages fill the window; every other address keeps the old site layout. */
 function Site() {
@@ -76,6 +77,7 @@ function Site() {
           <Route path="/usecases/:id" element={<UseCaseDetail />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/tools/:id" element={<ToolPage />} />
+          <Route path="/home" element={<Sections />} />
           <Route path="/team" element={<Team />} />
           <Route path="/contribute" element={<Contribute />} />
           <Route path="/subscribe" element={<Subscribe />} />

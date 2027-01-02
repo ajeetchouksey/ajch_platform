@@ -21,7 +21,6 @@ export const OLD_LOOK = [
   'src/components/',
   'src/features/analytics/',
   'src/features/docs/',
-  'src/features/home/',
   'src/features/profile/pages/Profile.tsx',
   'src/features/roleprep/',
   'src/pages/AuthCallback.tsx',

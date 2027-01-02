@@ -123,7 +123,7 @@ graph LR
 - `src/app/router.tsx` → tool sub-route count (regex match on `/tools/*`)
 - `relationships.json`: every cross-type doc pair scored by shared `taxonomyIds` (see `public/content/taxonomy.json`), weighted by recency
 
-The home page (`HomeV2.tsx`) loads `stats.json` on mount and uses the values to populate the proof-bar stat cards dynamically. Regeneration is automatic — a `repository_dispatch` from each vertical repo's own CI (near-real-time) plus a 6-hourly scheduled safety net (`content-intelligence-sync.yml`), and inline as part of every promotion (`promote-content.yml`).
+Regeneration is automatic — a `repository_dispatch` from each vertical repo's own CI (near-real-time) plus a 6-hourly scheduled safety net (`content-intelligence-sync.yml`), and inline as part of every promotion (`promote-content.yml`).
 
 Run manually:
 
