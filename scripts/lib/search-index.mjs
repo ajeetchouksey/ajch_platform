@@ -46,3 +46,28 @@ export const labEntry = (summary, lab) => ({
   text: plain(lab?.problemStatement, lab?.approachRationale, lab?.learningObjectives, lab?.prerequisites,
     (lab?.steps ?? []).flatMap((s) => [s.title, s.instructions, s.code?.snippet, s.expectedResult, s.whyItMatters]), lab?.validationChecklist, lab?.cleanup),
 });
+
+const KINDS = new Set(['article', 'usecase', 'lab', 'exam', 'tool', 'page']);
+const FIELDS = new Set(['kind', 'href', 'title', 'about', 'tags', 'text', 'date']);
+// A page of this site, or Role Prep, which is on its own address.
+const HREF = /^(?:\/[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)?|https:\/\/roleprep\.aaryaai\.dev\/)$/i;
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i;
+const isText = (v) => typeof v === 'string' && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
+
+/**
+ * Both search files are made from content fetched over the network, so the exact text to be
+ * written is checked first: only the fields, kinds and addresses the search page knows.
+ */
+export function isValidSearchIndex(json) {
+  const entries = JSON.parse(json);
+  return Array.isArray(entries) && entries.length > 0 && entries.every((e) =>
+    Object.entries(e).every(([key, value]) => FIELDS.has(key) && isText(value))
+    && KINDS.has(e.kind) && HREF.test(e.href) && Boolean(e.title) && isText(e.about)
+    && (e.date === undefined || /^\d{4}-\d{2}-\d{2}/.test(e.date)));
+}
+
+/** The full text of each article, by slug. */
+export function isValidArticleTexts(json) {
+  const texts = Object.entries(JSON.parse(json));
+  return texts.length > 0 && texts.every(([slug, text]) => SLUG.test(slug) && isText(text));
+}
