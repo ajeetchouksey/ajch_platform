@@ -73,7 +73,9 @@ function buildEntry(entry) {
   const qFiles = kind === 'skill-track' ? (idx.practiceBank?.questionFiles || []) : (idx.questionFiles || []);
   const bank = qFiles.flatMap(f => tryJSON(f) || []);
   const qs = {};
-  const addQ = (q, extra = {}) => { qs[q.id] = { id: q.id, s: q.scenario || '', q: q.question || q.stem, o: (q.options || []).map(o => String(o).replace(/^[A-D]:\s*/, '')), c: q.correct, e: q.explanation || '', d: q.difficulty || 'medium', dom: q.domain, ...extra }; };
+  /* where the answer comes from (q.src) and who checked it (q.by); left out when the question has neither */
+  const credit = q => ({ ...(q.source ? { src: { t: q.source.title, u: q.source.url, on: q.source.checked } } : {}), ...(q.reviewedBy ? { by: q.reviewedBy } : {}), ...(q.suggestedBy ? { from: q.suggestedBy } : {}) });
+  const addQ = (q, extra = {}) => { qs[q.id] = { id: q.id, s: q.scenario || '', q: q.question || q.stem, o: (q.options || []).map(o => String(o).replace(/^[A-D]:\s*/, '')), c: q.correct, e: q.explanation || '', d: q.difficulty || 'medium', dom: q.domain, ...credit(q), ...extra }; };
   bank.forEach(q => addQ(q));
   const topics = {}, domainPages = {}, domains = [];
   let mode = 'classic', asOf = '';
@@ -153,7 +155,7 @@ function buildEntry(entry) {
   // check and search never show them in advance.
   const practiceExams = (idx.practiceExams || []).map(x => ({ id: x.id, title: x.title, minutes: x.minutes, qs: (tryJSON(x.file) || []).map(q => ({
     id: q.id, s: q.scenario || '', q: q.question, o: q.options, c: q.correct, e: q.explanation || '', on: q.optionNotes || [], d: q.difficulty || 'medium', dom: q.domain, t: q.taskId || '',
-    src: q.source ? { t: q.source.title, u: q.source.url, on: q.source.checked } : null, by: q.reviewedBy || '', from: q.suggestedBy || '' })) })).filter(x => x.qs.length);
+    ...credit(q) })) })).filter(x => x.qs.length);
   const ts2 = tryJSON(idx.taskStatementsFile || `${base}/task-statements.json`);
   const meta = {
     examId: id, kind, mode, code: idx.examCode || idx.shortTitle || id.toUpperCase(), title: idx.title, short: idx.shortTitle, provider: idx.provider || '', level: idx.contentLevel || '',
