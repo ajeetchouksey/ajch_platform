@@ -223,36 +223,12 @@ export interface ScenarioQuestion {
   explanation: string;
 }
 
+/** A finished quiz from before SkillUp, as an earlier version of the site saved it in the browser. */
 export interface QuizSession {
-  id: string;
-  skillId: string;         // which skill this session belongs to
-  startedAt: number;
+  skillId: string; // the exam
   finishedAt?: number;
-  domainFilter: number | null; // null = all domains
-  answers: Record<string, number>; // questionId → chosen index
   score: number;
   total: number;
-  userId?: string;         // GitHub user ID — set on login, undefined for anonymous
-  /** How the attempt was run; absent on sessions saved before modes existed (= 'review'). */
-  mode?: QuizMode;
-}
-
-/** review = answers shown as you go · timed = exam simulation, answers at the end ·
- *  missed = wrong-last-time + flagged · objective = one official objective. */
-export type QuizMode = 'review' | 'timed' | 'missed' | 'objective';
-
-/** An in-progress, unfinished quiz attempt — autosaved so closing the tab
- *  mid-quiz doesn't silently lose it. Kept separate from `QuizSession`
- *  (the finished-session history `getSessions()` reads) rather than reusing
- *  it, since pages like Progress already filter that array by `finishedAt`. */
-export interface QuizDraft {
-  domainFilter: number | null;
-  questions: Question[];
-  current: number;
-  answers: Record<string, number>;
-  chosen: number | null;
-  revealed: boolean;
-  savedAt: number;
 }
 
 export interface BlogPostMeta {
@@ -287,54 +263,3 @@ export interface BlogManifest {
   topics?: BlogTopic[];
   posts: BlogPostMeta[];
 }
-
-// ── 2-Loop Prep ────────────────────────────────────────────────────────────
-
-/** One question answered in a prep loop session. */
-export interface QuestionAttempt {
-  questionId: string;
-  examId: string;
-  domain: number;
-  chosenIndex: number;
-  correct: boolean;
-  timeSpentMs: number;
-  attemptedAt: number; // Unix ms
-  loop: 1 | 2;
-  /** Loop 2 only: student's free-text reasoning before answer reveal. */
-  reasoning?: string;
-  /** How sure the learner said they were before checking (quiz confidence picker). */
-  confidence?: 'guess' | 'unsure' | 'sure';
-}
-
-export interface DomainReadiness {
-  domainId: number;
-  score: number;                              // 0–100 weighted accuracy
-  attempts: number;
-  confidence: 'low' | 'medium' | 'high';     // <10 attempts / 10–25 / >25
-  trend: 'improving' | 'stable' | 'declining';
-}
-
-export interface ReadinessReport {
-  examId: string;
-  generatedAt: string;
-  overallScore: number;                       // weighted across domains
-  domains: DomainReadiness[];
-  predictedPassProbability: number;           // 0–1
-  recommendedFocusDomain: number | null;
-  totalAttempts: number;
-}
-
-/** A single Loop 1 or Loop 2 prep session. */
-export interface PrepLoop {
-  id: string;
-  examId: string;
-  startedAt: string;
-  lastActiveAt: string;
-  targetDate: string;
-  loop: 1 | 2;
-  attempts: QuestionAttempt[];
-  report: ReadinessReport | null;
-  /** Loop 2: critique returned by the secondary AI model. */
-  aiValidation?: string;
-  completed: boolean;
-}
