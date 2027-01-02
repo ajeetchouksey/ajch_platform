@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generated": "2027-01-02T15:12:52.931Z",
+  "generated": "2027-01-02T21:07:33.599Z",
   "edges": {
     "blog/the-degradation-ladder": [
       {
@@ -8,7 +8,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "degradation-ladder"
         ],
@@ -19,7 +19,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Tool Design & MCP Integration",
         "url": "/exams/ccaf/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "degradation-ladder"
         ],
@@ -30,7 +30,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Guardrails and Accountability",
         "url": "/exams/gh600/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "domain-boundary"
         ],
@@ -76,7 +76,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 1.95451078521058,
+        "score": 1.9508067024147202,
         "sharedTaxonomyIds": [
           "observability",
           "code-review"
@@ -88,7 +88,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 1.9098696971807636,
+        "score": 1.9062502157528836,
         "sharedTaxonomyIds": [
           "multi-agent",
           "observability"
@@ -100,7 +100,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "latency"
         ],
@@ -111,7 +111,7 @@
         "type": "blog",
         "title": "Your Retry Loop Is Not a Fallback Strategy",
         "url": "/blog/the-degradation-ladder",
-        "score": 1.8141939462783245,
+        "score": 1.810755784342555,
         "sharedTaxonomyIds": [
           "degradation-ladder"
         ],
@@ -122,7 +122,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 1.7061375161119061,
+        "score": 1.7029041368598592,
         "sharedTaxonomyIds": [
           "context-budget-rule",
           "code-review"
@@ -134,7 +134,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 1.0554942041683677,
+        "score": 1.0534938888197019,
         "sharedTaxonomyIds": [
           "architecture",
           "human-in-the-loop"
@@ -146,7 +146,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -183,7 +183,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "latency"
         ],
@@ -194,7 +194,7 @@
         "type": "blog",
         "title": "Your Retry Loop Is Not a Fallback Strategy",
         "url": "/blog/the-degradation-ladder",
-        "score": 1.8141939462783245,
+        "score": 1.810755784342555,
         "sharedTaxonomyIds": [
           "degradation-ladder"
         ],
@@ -205,7 +205,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 1.0663359475699412,
+        "score": 1.064315085537412,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -216,7 +216,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -227,7 +227,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -238,7 +238,7 @@
         "type": "blog",
         "title": "Securing Azure Network - 101",
         "url": "/blog/secnwaz",
-        "score": 6.587431044814926e-9,
+        "score": 6.57494690290759e-9,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -249,7 +249,7 @@
         "type": "blog",
         "title": "IaC: ARM Templates Fundamentals",
         "url": "/blog/armtemplates101",
-        "score": 7.919998954217524e-12,
+        "score": 7.904989401908323e-12,
         "sharedTaxonomyIds": [
           "json-schema"
         ],
@@ -262,7 +262,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 7.779205522515225,
+        "score": 7.7644627942788595,
         "sharedTaxonomyIds": [
           "domain-boundary",
           "responsible-ai"
@@ -274,7 +274,7 @@
         "type": "blog",
         "title": "Your Retry Loop Is Not a Fallback Strategy",
         "url": "/blog/the-degradation-ladder",
-        "score": 1.8141939462783245,
+        "score": 1.810755784342555,
         "sharedTaxonomyIds": [
           "domain-boundary"
         ],
@@ -285,7 +285,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 1.6287589876754835,
+        "score": 1.6256722520122668,
         "sharedTaxonomyIds": [
           "domain-boundary"
         ],
@@ -296,7 +296,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 1.5915580809839698,
+        "score": 1.5885418464607362,
         "sharedTaxonomyIds": [
           "domain-boundary"
         ],
@@ -307,7 +307,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -318,7 +318,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -329,7 +329,7 @@
         "type": "blog",
         "title": "When Your Burger Bot Goes Rogue: A Production Wake-Up Call",
         "url": "/blog/order-bot-domain-boundary",
-        "score": 1.0581549608784298,
+        "score": 1.0561496030080093,
         "sharedTaxonomyIds": [
           "domain-boundary"
         ],
@@ -340,7 +340,7 @@
         "type": "blog",
         "title": "Guardrails Are Not Constraints — They Are the Operating Model",
         "url": "/blog/guardrails-are-not-constraints",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -351,7 +351,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -364,7 +364,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Guardrails and Accountability",
         "url": "/exams/gh600/notes",
-        "score": 7.961035832219211,
+        "score": 7.94594850904531,
         "sharedTaxonomyIds": [
           "domain-boundary",
           "responsible-ai"
@@ -376,7 +376,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "azure-openai",
           "responsible-ai"
@@ -388,7 +388,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "azure-openai"
@@ -400,7 +400,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "responsible-ai"
@@ -467,7 +467,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -480,7 +480,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 4.3868339083191,
+        "score": 4.378520218708864,
         "sharedTaxonomyIds": [
           "rag",
           "enterprise-ai",
@@ -495,7 +495,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 3.7613537339926246,
+        "score": 3.754225420472614,
         "sharedTaxonomyIds": [
           "rag",
           "knowledge-base"
@@ -573,7 +573,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -584,7 +584,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 2.227918463567805,
+        "score": 2.2236962333739756,
         "sharedTaxonomyIds": [
           "responsible-ai",
           "content-safety"
@@ -598,7 +598,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 7.522707467985249,
+        "score": 7.508450840945228,
         "sharedTaxonomyIds": [
           "hallucination",
           "evaluation-metrics",
@@ -612,7 +612,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 5.834404141886418,
+        "score": 5.823347095709145,
         "sharedTaxonomyIds": [
           "azure-openai",
           "responsible-ai"
@@ -646,7 +646,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 2.227918463567805,
+        "score": 2.2236962333739756,
         "sharedTaxonomyIds": [
           "content-safety",
           "responsible-ai"
@@ -658,7 +658,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -669,7 +669,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-openai"
         ],
@@ -680,7 +680,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "evaluation"
         ],
@@ -691,7 +691,7 @@
         "type": "blog",
         "title": "What is a Vector Database? The Memory Layer Behind Modern AI",
         "url": "/blog/what-is-a-vector-database",
-        "score": 0.8909857185030323,
+        "score": 0.8892971707107987,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -702,7 +702,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -715,7 +715,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -726,7 +726,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 2.227918463567805,
+        "score": 2.2236962333739756,
         "sharedTaxonomyIds": [
           "responsible-ai",
           "content-safety"
@@ -738,7 +738,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "evaluation-metrics"
         ],
@@ -749,7 +749,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -760,7 +760,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "copilot-studio"
         ],
@@ -771,7 +771,7 @@
         "type": "blog",
         "title": "Guardrails Are Not Constraints — They Are the Operating Model",
         "url": "/blog/guardrails-are-not-constraints",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -782,7 +782,7 @@
         "type": "blog",
         "title": "GitHub Governance Isn't a Settings Page — It's a System",
         "url": "/blog/github-governance-best-practices",
-        "score": 0.0452315803108294,
+        "score": 0.045145859873916644,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -793,7 +793,7 @@
         "type": "blog",
         "title": "Securing Azure Network - 101",
         "url": "/blog/secnwaz",
-        "score": 6.587431044814926e-9,
+        "score": 6.57494690290759e-9,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -804,7 +804,7 @@
         "type": "blog",
         "title": "Azure VNET provisioning using CLI",
         "url": "/blog/azurevnetusingcli",
-        "score": 7.446752200268973e-12,
+        "score": 7.432639519531297e-12,
         "sharedTaxonomyIds": [
           "vnet"
         ],
@@ -815,7 +815,7 @@
         "type": "blog",
         "title": "IaC - 101 - VNET",
         "url": "/blog/iac-vnet",
-        "score": 9.824045370804206e-13,
+        "score": 9.805427373032564e-13,
         "sharedTaxonomyIds": [
           "vnet"
         ],
@@ -828,7 +828,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 5.642030600988937,
+        "score": 5.6313381307089205,
         "sharedTaxonomyIds": [
           "hallucination",
           "rag",
@@ -885,7 +885,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -896,7 +896,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 2.33964475110352,
+        "score": 2.3352107833113944,
         "sharedTaxonomyIds": [
           "rag",
           "agentic-execution-layer"
@@ -908,7 +908,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -919,7 +919,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -930,7 +930,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -943,7 +943,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -954,7 +954,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -965,7 +965,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -976,7 +976,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "privacy"
         ],
@@ -987,7 +987,7 @@
         "type": "blog",
         "title": "Guardrails Are Not Constraints — They Are the Operating Model",
         "url": "/blog/guardrails-are-not-constraints",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -998,7 +998,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -1009,7 +1009,7 @@
         "type": "blog",
         "title": "GitHub Governance Isn't a Settings Page — It's a System",
         "url": "/blog/github-governance-best-practices",
-        "score": 0.0452315803108294,
+        "score": 0.045145859873916644,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -1022,7 +1022,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 5.834404141886418,
+        "score": 5.823347095709145,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "azure-openai"
@@ -1034,7 +1034,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 3.341877695351707,
+        "score": 3.335544350060964,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "azure-openai",
@@ -1113,7 +1113,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 2.227918463567805,
+        "score": 2.2236962333739756,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "prompt-flow"
@@ -1125,7 +1125,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -1138,7 +1138,7 @@
         "type": "lab",
         "title": "Build Your First Agent with Azure AI Foundry Agent Service",
         "url": "/hol-labs/build-first-agent-foundry-agent-service",
-        "score": 6.20392000902304,
+        "score": 6.192162676422886,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "agent-service",
@@ -1208,7 +1208,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -1219,7 +1219,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -1230,7 +1230,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -1241,7 +1241,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -1254,7 +1254,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 5.834404141886418,
+        "score": 5.823347095709145,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "responsible-ai"
@@ -1266,7 +1266,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 3.341877695351707,
+        "score": 3.335544350060964,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "content-safety",
@@ -1323,7 +1323,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 1.95451078521058,
+        "score": 1.9508067024147202,
         "sharedTaxonomyIds": [
           "evaluation",
           "observability"
@@ -1335,7 +1335,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "evaluation-metrics"
         ],
@@ -1346,7 +1346,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1357,7 +1357,7 @@
         "type": "lab",
         "title": "Build Your First Agent with Azure AI Foundry Agent Service",
         "url": "/hol-labs/build-first-agent-foundry-agent-service",
-        "score": 1.2407840018046081,
+        "score": 1.2384325352845773,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -1403,7 +1403,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1414,7 +1414,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1425,7 +1425,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1436,7 +1436,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1447,7 +1447,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -1458,7 +1458,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "privacy"
         ],
@@ -1469,7 +1469,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1482,7 +1482,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1493,7 +1493,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1504,7 +1504,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1515,7 +1515,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1526,7 +1526,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "privacy"
         ],
@@ -1537,7 +1537,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1548,7 +1548,7 @@
         "type": "blog",
         "title": "Guardrails Are Not Constraints — They Are the Operating Model",
         "url": "/blog/guardrails-are-not-constraints",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1559,7 +1559,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 5.473490068096169e-11,
+        "score": 5.463117006689738e-11,
         "sharedTaxonomyIds": [
           "ide-integration"
         ],
@@ -1570,7 +1570,7 @@
         "type": "blog",
         "title": "My First Docker Container",
         "url": "/blog/docker-3",
-        "score": 3.421628801007814e-11,
+        "score": 3.4151443157486276e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -1581,7 +1581,7 @@
         "type": "blog",
         "title": "Manage Azure Virtual Machine in VS Code",
         "url": "/blog/vscode-tips",
-        "score": 3.0956423712409864e-11,
+        "score": 3.089775677776719e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -1594,7 +1594,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1605,7 +1605,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1616,7 +1616,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1627,7 +1627,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1638,7 +1638,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "privacy"
         ],
@@ -1649,7 +1649,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1660,7 +1660,7 @@
         "type": "blog",
         "title": "Guardrails Are Not Constraints — They Are the Operating Model",
         "url": "/blog/guardrails-are-not-constraints",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1671,7 +1671,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 5.473490068096169e-11,
+        "score": 5.463117006689738e-11,
         "sharedTaxonomyIds": [
           "ide-integration"
         ],
@@ -1682,7 +1682,7 @@
         "type": "blog",
         "title": "My First Docker Container",
         "url": "/blog/docker-3",
-        "score": 3.421628801007814e-11,
+        "score": 3.4151443157486276e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -1693,7 +1693,7 @@
         "type": "blog",
         "title": "Manage Azure Virtual Machine in VS Code",
         "url": "/blog/vscode-tips",
-        "score": 3.0956423712409864e-11,
+        "score": 3.089775677776719e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -1750,7 +1750,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1761,7 +1761,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "hallucination"
         ],
@@ -1772,7 +1772,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1783,7 +1783,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1794,7 +1794,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -1805,7 +1805,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 0.6398015685419648,
+        "score": 0.6385890513224473,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -1818,7 +1818,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1829,7 +1829,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1840,7 +1840,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1851,7 +1851,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1862,7 +1862,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "privacy"
         ],
@@ -1873,7 +1873,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1884,7 +1884,7 @@
         "type": "blog",
         "title": "Guardrails Are Not Constraints — They Are the Operating Model",
         "url": "/blog/guardrails-are-not-constraints",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1895,7 +1895,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 5.473490068096169e-11,
+        "score": 5.463117006689738e-11,
         "sharedTaxonomyIds": [
           "ide-integration"
         ],
@@ -1906,7 +1906,7 @@
         "type": "blog",
         "title": "My First Docker Container",
         "url": "/blog/docker-3",
-        "score": 3.421628801007814e-11,
+        "score": 3.4151443157486276e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -1917,7 +1917,7 @@
         "type": "blog",
         "title": "Manage Azure Virtual Machine in VS Code",
         "url": "/blog/vscode-tips",
-        "score": 3.0956423712409864e-11,
+        "score": 3.089775677776719e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -1963,7 +1963,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1974,7 +1974,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -1985,7 +1985,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -1996,7 +1996,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2007,7 +2007,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -2018,7 +2018,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "privacy"
         ],
@@ -2029,7 +2029,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -2042,7 +2042,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2053,7 +2053,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -2064,7 +2064,7 @@
         "type": "lab",
         "title": "Build the AI Council Governance Gate: From Pilot to Production",
         "url": "/hol-labs/build-the-ai-council-governance-gate",
-        "score": 1.2503769610412945,
+        "score": 1.2480073144653954,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2075,7 +2075,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2086,7 +2086,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "privacy"
         ],
@@ -2097,7 +2097,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "knowledge-base"
         ],
@@ -2108,7 +2108,7 @@
         "type": "blog",
         "title": "Guardrails Are Not Constraints — They Are the Operating Model",
         "url": "/blog/guardrails-are-not-constraints",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2119,7 +2119,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 5.473490068096169e-11,
+        "score": 5.463117006689738e-11,
         "sharedTaxonomyIds": [
           "ide-integration"
         ],
@@ -2130,7 +2130,7 @@
         "type": "blog",
         "title": "My First Docker Container",
         "url": "/blog/docker-3",
-        "score": 3.421628801007814e-11,
+        "score": 3.4151443157486276e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -2141,7 +2141,7 @@
         "type": "blog",
         "title": "Manage Azure Virtual Machine in VS Code",
         "url": "/blog/vscode-tips",
-        "score": 3.0956423712409864e-11,
+        "score": 3.089775677776719e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -2154,7 +2154,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2165,7 +2165,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Building & Orchestrating AI Agents",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2176,7 +2176,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2187,7 +2187,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2198,7 +2198,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -2209,7 +2209,7 @@
         "type": "lab",
         "title": "Build Your First Agent with Azure AI Foundry Agent Service",
         "url": "/hol-labs/build-first-agent-foundry-agent-service",
-        "score": 1.2407840018046081,
+        "score": 1.2384325352845773,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2220,7 +2220,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2231,7 +2231,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2244,7 +2244,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2255,7 +2255,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Building & Orchestrating AI Agents",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2266,7 +2266,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2277,7 +2277,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2288,7 +2288,7 @@
         "type": "lab",
         "title": "Build Your First Agent with Azure AI Foundry Agent Service",
         "url": "/hol-labs/build-first-agent-foundry-agent-service",
-        "score": 1.2407840018046081,
+        "score": 1.2384325352845773,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2299,7 +2299,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2310,7 +2310,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2323,7 +2323,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2334,7 +2334,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Building & Orchestrating AI Agents",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2345,7 +2345,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2356,7 +2356,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2367,7 +2367,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -2378,7 +2378,7 @@
         "type": "lab",
         "title": "Build Your First Agent with Azure AI Foundry Agent Service",
         "url": "/hol-labs/build-first-agent-foundry-agent-service",
-        "score": 1.2407840018046081,
+        "score": 1.2384325352845773,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2389,7 +2389,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2400,7 +2400,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2413,7 +2413,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2424,7 +2424,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Building & Orchestrating AI Agents",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2435,7 +2435,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2446,7 +2446,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2457,7 +2457,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -2468,7 +2468,7 @@
         "type": "lab",
         "title": "Build Your First Agent with Azure AI Foundry Agent Service",
         "url": "/hol-labs/build-first-agent-foundry-agent-service",
-        "score": 1.2407840018046081,
+        "score": 1.2384325352845773,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2479,7 +2479,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2490,7 +2490,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2503,7 +2503,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-openai"
         ],
@@ -2514,7 +2514,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-openai"
         ],
@@ -2525,7 +2525,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "azure-openai"
         ],
@@ -2536,7 +2536,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "azure-openai"
         ],
@@ -2549,7 +2549,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 8.956165311246613,
+        "score": 8.939192072675974,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "azure-openai",
@@ -2562,7 +2562,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 5.834404141886418,
+        "score": 5.823347095709145,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "azure-openai"
@@ -2629,7 +2629,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-flow"
         ],
@@ -2640,7 +2640,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-openai"
         ],
@@ -2651,7 +2651,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Building & Orchestrating AI Agents",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2664,7 +2664,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 8.956165311246613,
+        "score": 8.939192072675974,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "content-safety",
@@ -2677,7 +2677,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "responsible-ai",
           "content-safety"
@@ -2689,7 +2689,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "content-safety",
           "responsible-ai"
@@ -2701,7 +2701,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Responsible AI & Lifecycle Governance",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "responsible-ai",
           "content-safety"
@@ -2713,7 +2713,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "prompt-flow"
@@ -2725,7 +2725,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 5.834404141886418,
+        "score": 5.823347095709145,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "responsible-ai"
@@ -2783,7 +2783,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Building & Orchestrating AI Agents",
         "url": "/skillup/azure-ai-foundry",
-        "score": 14.92694218541102,
+        "score": 14.898653454459957,
         "sharedTaxonomyIds": [
           "azure-ai-foundry",
           "agent-service",
@@ -2842,7 +2842,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2853,7 +2853,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2864,7 +2864,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "azure-ai-foundry"
         ],
@@ -2877,7 +2877,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2888,7 +2888,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2899,7 +2899,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Responsible AI & Lifecycle Governance",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2910,7 +2910,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2921,7 +2921,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Guardrails and Accountability",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2932,7 +2932,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Responsibly",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2943,7 +2943,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Understand GitHub Copilot Data and Architecture",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2954,7 +2954,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Apply Prompt Engineering and Context Crafting",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2965,7 +2965,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Configure Privacy, Content Exclusions, and Safeguards",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2976,7 +2976,7 @@
         "type": "blog",
         "title": "Microsoft Foundry Has Two Boundaries. Most Teams Only Use One.",
         "url": "/blog/microsoft-foundry-two-boundary-model",
-        "score": 2.917202070943209,
+        "score": 2.9116735478545723,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -2989,7 +2989,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "evaluation",
           "observability"
@@ -3001,7 +3001,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "observability",
           "code-review"
@@ -3013,7 +3013,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Prepare Agent Architecture and SDLC Processes",
         "url": "/exams/gh600/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "evaluation",
           "observability"
@@ -3025,7 +3025,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Guardrails and Accountability",
         "url": "/exams/gh600/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "domain-boundary"
         ],
@@ -3069,7 +3069,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3080,7 +3080,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "evaluation"
         ],
@@ -3091,7 +3091,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3192,7 +3192,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "latency"
         ],
@@ -3203,7 +3203,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 1.0663359475699412,
+        "score": 1.064315085537412,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -3216,7 +3216,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 3.7613537339926246,
+        "score": 3.754225420472614,
         "sharedTaxonomyIds": [
           "hallucination",
           "latency"
@@ -3261,7 +3261,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 1.0663359475699412,
+        "score": 1.064315085537412,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -3272,7 +3272,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3283,7 +3283,7 @@
         "type": "blog",
         "title": "Securing Azure Network - 101",
         "url": "/blog/secnwaz",
-        "score": 6.587431044814926e-9,
+        "score": 6.57494690290759e-9,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -3294,7 +3294,7 @@
         "type": "blog",
         "title": "IaC: ARM Templates Fundamentals",
         "url": "/blog/armtemplates101",
-        "score": 7.919998954217524e-12,
+        "score": 7.904989401908323e-12,
         "sharedTaxonomyIds": [
           "json-schema"
         ],
@@ -3307,7 +3307,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 1.95451078521058,
+        "score": 1.9508067024147202,
         "sharedTaxonomyIds": [
           "evaluation",
           "observability"
@@ -3319,7 +3319,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 1.0554942041683677,
+        "score": 1.0534938888197019,
         "sharedTaxonomyIds": [
           "architecture",
           "human-in-the-loop"
@@ -3331,7 +3331,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "observability"
         ],
@@ -3342,7 +3342,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -3353,7 +3353,7 @@
         "type": "blog",
         "title": "Observability for LLMs: Logs, Traces, and the Token Meter",
         "url": "/blog/llm-observability",
-        "score": 0.8123317165434152,
+        "score": 0.8107922295482308,
         "sharedTaxonomyIds": [
           "observability"
         ],
@@ -3364,7 +3364,7 @@
         "type": "blog",
         "title": "GitHub Governance Isn't a Settings Page — It's a System",
         "url": "/blog/github-governance-best-practices",
-        "score": 0.0452315803108294,
+        "score": 0.045145859873916644,
         "sharedTaxonomyIds": [
           "branch-protection"
         ],
@@ -3375,7 +3375,7 @@
         "type": "blog",
         "title": "Securing Azure Network - 101",
         "url": "/blog/secnwaz",
-        "score": 6.587431044814926e-9,
+        "score": 6.57494690290759e-9,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -3388,7 +3388,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "evaluation"
         ],
@@ -3399,7 +3399,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "multi-agent"
         ],
@@ -3410,7 +3410,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -3421,7 +3421,7 @@
         "type": "blog",
         "title": "GitHub Governance Isn't a Settings Page — It's a System",
         "url": "/blog/github-governance-best-practices",
-        "score": 0.0452315803108294,
+        "score": 0.045145859873916644,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -3434,7 +3434,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3445,7 +3445,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 0.6398015685419648,
+        "score": 0.6385890513224473,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3456,7 +3456,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 5.473490068096169e-11,
+        "score": 5.463117006689738e-11,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3469,7 +3469,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 1.9098696971807636,
+        "score": 1.9062502157528836,
         "sharedTaxonomyIds": [
           "multi-agent",
           "observability"
@@ -3481,7 +3481,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "observability"
         ],
@@ -3492,7 +3492,7 @@
         "type": "blog",
         "title": "Observability for LLMs: Logs, Traces, and the Token Meter",
         "url": "/blog/llm-observability",
-        "score": 0.8123317165434152,
+        "score": 0.8107922295482308,
         "sharedTaxonomyIds": [
           "observability"
         ],
@@ -3503,7 +3503,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -3516,7 +3516,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3527,7 +3527,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 0.6398015685419648,
+        "score": 0.6385890513224473,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3538,7 +3538,7 @@
         "type": "blog",
         "title": "GitHub Governance Isn't a Settings Page — It's a System",
         "url": "/blog/github-governance-best-practices",
-        "score": 0.0452315803108294,
+        "score": 0.045145859873916644,
         "sharedTaxonomyIds": [
           "branch-protection"
         ],
@@ -3549,7 +3549,7 @@
         "type": "blog",
         "title": "Securing Azure Network - 101",
         "url": "/blog/secnwaz",
-        "score": 6.587431044814926e-9,
+        "score": 6.57494690290759e-9,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -3560,7 +3560,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 5.473490068096169e-11,
+        "score": 5.463117006689738e-11,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3573,7 +3573,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3584,7 +3584,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 0.6398015685419648,
+        "score": 0.6385890513224473,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3595,7 +3595,7 @@
         "type": "blog",
         "title": "GitHub Governance Isn't a Settings Page — It's a System",
         "url": "/blog/github-governance-best-practices",
-        "score": 0.0904631606216588,
+        "score": 0.09029171974783329,
         "sharedTaxonomyIds": [
           "governance",
           "branch-protection"
@@ -3607,7 +3607,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 5.473490068096169e-11,
+        "score": 5.463117006689738e-11,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3664,7 +3664,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3675,7 +3675,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 0.6398015685419648,
+        "score": 0.6385890513224473,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3686,7 +3686,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 1.0946980136192338e-10,
+        "score": 1.0926234013379476e-10,
         "sharedTaxonomyIds": [
           "code-review",
           "ide-integration"
@@ -3698,7 +3698,7 @@
         "type": "blog",
         "title": "My First Docker Container",
         "url": "/blog/docker-3",
-        "score": 3.421628801007814e-11,
+        "score": 3.4151443157486276e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -3709,7 +3709,7 @@
         "type": "blog",
         "title": "Manage Azure Virtual Machine in VS Code",
         "url": "/blog/vscode-tips",
-        "score": 3.0956423712409864e-11,
+        "score": 3.089775677776719e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -3766,7 +3766,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3777,7 +3777,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 0.6398015685419648,
+        "score": 0.6385890513224473,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -3788,7 +3788,7 @@
         "type": "blog",
         "title": "Securing Azure Network - 101",
         "url": "/blog/secnwaz",
-        "score": 6.587431044814926e-9,
+        "score": 6.57494690290759e-9,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -3799,7 +3799,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 1.6420470204288507e-10,
+        "score": 1.6389351020069212e-10,
         "sharedTaxonomyIds": [
           "code-review",
           "ide-integration",
@@ -3814,7 +3814,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3825,7 +3825,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3836,7 +3836,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Prompt Engineering & Structured Output",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3847,7 +3847,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Apply Prompt Engineering and Context Crafting",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3858,7 +3858,7 @@
         "type": "exam",
         "title": "Microsoft Certified: AI Transformation Leader — Business Value of Generative AI",
         "url": "/exams/ab731/notes",
-        "score": 1.8236230449159818,
+        "score": 1.8201670134640606,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3869,7 +3869,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — Prompt Engineering & Copilot Chat",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3880,7 +3880,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3891,7 +3891,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -3902,7 +3902,7 @@
         "type": "blog",
         "title": "What is a Vector Database? The Memory Layer Behind Modern AI",
         "url": "/blog/what-is-a-vector-database",
-        "score": 0.8909857185030323,
+        "score": 0.8892971707107987,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -3913,7 +3913,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -3926,7 +3926,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3937,7 +3937,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3948,7 +3948,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Prompt Engineering & Structured Output",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3959,7 +3959,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Responsibly",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "testing"
         ],
@@ -3970,7 +3970,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Features",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "testing"
         ],
@@ -3981,7 +3981,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Apply Prompt Engineering and Context Crafting",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -3992,7 +3992,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Improve Developer Productivity with GitHub Copilot",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "testing"
         ],
@@ -4003,7 +4003,7 @@
         "type": "exam",
         "title": "Microsoft Certified: AI Transformation Leader — Business Value of Generative AI",
         "url": "/exams/ab731/notes",
-        "score": 1.8236230449159818,
+        "score": 1.8201670134640606,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4014,7 +4014,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — Prompt Engineering & Copilot Chat",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4025,7 +4025,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4038,7 +4038,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4049,7 +4049,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4060,7 +4060,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Prompt Engineering & Structured Output",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4071,7 +4071,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Apply Prompt Engineering and Context Crafting",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4082,7 +4082,7 @@
         "type": "exam",
         "title": "Microsoft Certified: AI Transformation Leader — Business Value of Generative AI",
         "url": "/exams/ab731/notes",
-        "score": 1.8236230449159818,
+        "score": 1.8201670134640606,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4093,7 +4093,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — Prompt Engineering & Copilot Chat",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4104,7 +4104,7 @@
         "type": "blog",
         "title": "The ADLC: A Software Engineering Discipline for AI Agents",
         "url": "/blog/adlc-engineering-discipline-for-ai-agents",
-        "score": 0.97725539260529,
+        "score": 0.9754033512073601,
         "sharedTaxonomyIds": [
           "prompt-engineering"
         ],
@@ -4117,7 +4117,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "multi-agent",
           "observability"
@@ -4129,7 +4129,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Orchestrate Multi-Agent Coordination",
         "url": "/exams/gh600/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "multi-agent",
           "observability"
@@ -4141,7 +4141,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Guardrails and Accountability",
         "url": "/exams/gh600/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "domain-boundary"
         ],
@@ -4207,7 +4207,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "multi-agent"
         ],
@@ -4218,7 +4218,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "multi-agent"
         ],
@@ -4255,7 +4255,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 4.09437831443116,
+        "score": 4.08661887079494,
         "sharedTaxonomyIds": [
           "rag",
           "agentic-execution-layer",
@@ -4269,7 +4269,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 3.7613537339926246,
+        "score": 3.754225420472614,
         "sharedTaxonomyIds": [
           "rag",
           "knowledge-base"
@@ -4292,7 +4292,7 @@
         "type": "lab",
         "title": "Deploy Your First Prompt Flow in Azure AI Foundry",
         "url": "/hol-labs/deploy-first-prompt-flow-azure-ai-foundry",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "prompt-flow"
         ],
@@ -4303,7 +4303,7 @@
         "type": "lab",
         "title": "Wire Azure AI Content Safety into a Foundry-Hosted Endpoint",
         "url": "/hol-labs/wire-content-safety-foundry-endpoint",
-        "score": 1.1139592317839024,
+        "score": 1.1118481166869878,
         "sharedTaxonomyIds": [
           "prompt-flow"
         ],
@@ -4314,7 +4314,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 1.0663359475699412,
+        "score": 1.064315085537412,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -4325,7 +4325,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "multi-agent"
         ],
@@ -4336,7 +4336,7 @@
         "type": "blog",
         "title": "What is a Vector Database? The Memory Layer Behind Modern AI",
         "url": "/blog/what-is-a-vector-database",
-        "score": 0.8909857185030323,
+        "score": 0.8892971707107987,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4349,7 +4349,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4360,7 +4360,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4371,7 +4371,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Context Management & Reliability",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4382,7 +4382,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Responsibly",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4393,7 +4393,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Features",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4404,7 +4404,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Improve Developer Productivity with GitHub Copilot",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4415,7 +4415,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -4426,7 +4426,7 @@
         "type": "blog",
         "title": "What is a Vector Database? The Memory Layer Behind Modern AI",
         "url": "/blog/what-is-a-vector-database",
-        "score": 0.8909857185030323,
+        "score": 0.8892971707107987,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -4437,7 +4437,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -4450,7 +4450,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4461,7 +4461,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4472,7 +4472,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Context Management & Reliability",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4483,7 +4483,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Responsibly",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4494,7 +4494,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Features",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4505,7 +4505,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Improve Developer Productivity with GitHub Copilot",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4516,7 +4516,7 @@
         "type": "blog",
         "title": "The AI Architecture Blueprint: Designing Production-Ready, Multi-Agent, Privacy-First Systems",
         "url": "/blog/ai-architecture-blueprint-multi-agent-privacy-first",
-        "score": 0.9549348485903818,
+        "score": 0.9531251078764418,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -4527,7 +4527,7 @@
         "type": "blog",
         "title": "What is a Vector Database? The Memory Layer Behind Modern AI",
         "url": "/blog/what-is-a-vector-database",
-        "score": 0.8909857185030323,
+        "score": 0.8892971707107987,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -4538,7 +4538,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 0.87736678166382,
+        "score": 0.8757040437417729,
         "sharedTaxonomyIds": [
           "llm"
         ],
@@ -4551,7 +4551,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4562,7 +4562,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4573,7 +4573,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4584,7 +4584,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4595,7 +4595,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Building & Orchestrating AI Agents",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4606,7 +4606,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4617,7 +4617,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4628,7 +4628,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Context Management & Reliability",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4639,7 +4639,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Responsibly",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4650,7 +4650,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Features",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "context"
         ],
@@ -4675,7 +4675,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "rag",
           "enterprise-ai"
@@ -4731,7 +4731,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4742,7 +4742,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4753,7 +4753,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Platform & Model Catalog",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4764,7 +4764,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Building & Orchestrating AI Agents",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4788,7 +4788,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4799,7 +4799,7 @@
         "type": "blog",
         "title": "RAG vs Agentic RAG: From Search & Answer to Reason & Act",
         "url": "/blog/rag-vs-agentic-rag",
-        "score": 1.75473356332764,
+        "score": 1.7514080874835458,
         "sharedTaxonomyIds": [
           "rag",
           "copilot-studio"
@@ -4811,7 +4811,7 @@
         "type": "blog",
         "title": "What is a Vector Database? The Memory Layer Behind Modern AI",
         "url": "/blog/what-is-a-vector-database",
-        "score": 0.8909857185030323,
+        "score": 0.8892971707107987,
         "sharedTaxonomyIds": [
           "rag"
         ],
@@ -4822,7 +4822,7 @@
         "type": "blog",
         "title": "GitHub Governance Isn't a Settings Page — It's a System",
         "url": "/blog/github-governance-best-practices",
-        "score": 0.0452315803108294,
+        "score": 0.045145859873916644,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -4833,7 +4833,7 @@
         "type": "blog",
         "title": "Securing Azure Network - 101",
         "url": "/blog/secnwaz",
-        "score": 6.587431044814926e-9,
+        "score": 6.57494690290759e-9,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -4846,7 +4846,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 11.941553748328817,
+        "score": 11.918922763567966,
         "sharedTaxonomyIds": [
           "hallucination",
           "evaluation-metrics",
@@ -4860,7 +4860,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "rag",
           "knowledge-base"
@@ -4872,7 +4872,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "rag",
           "knowledge-base"
@@ -4884,7 +4884,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Prompt Engineering & Structured Output",
         "url": "/exams/ccaf/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "hallucination",
           "latency"
@@ -4896,7 +4896,7 @@
         "type": "exam",
         "title": "Microsoft Certified: AI Transformation Leader — Business Value of Generative AI",
         "url": "/exams/ab731/notes",
-        "score": 5.470869134747946,
+        "score": 5.460501040392182,
         "sharedTaxonomyIds": [
           "hallucination",
           "rag",
@@ -4966,7 +4966,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 14.92694218541102,
+        "score": 14.898653454459957,
         "sharedTaxonomyIds": [
           "rag",
           "enterprise-ai",
@@ -4981,7 +4981,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 13.931812706383619,
+        "score": 13.905409890829294,
         "sharedTaxonomyIds": [
           "rag",
           "agentic-execution-layer",
@@ -5007,7 +5007,7 @@
         "type": "exam",
         "title": "Microsoft Certified: AI Transformation Leader — Business Value of Generative AI",
         "url": "/exams/ab731/notes",
-        "score": 4.862994786442618,
+        "score": 4.853778702570828,
         "sharedTaxonomyIds": [
           "rag",
           "agentic-execution-layer"
@@ -5019,7 +5019,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 3.7613537339926246,
+        "score": 3.754225420472614,
         "sharedTaxonomyIds": [
           "rag",
           "knowledge-base"
@@ -5031,7 +5031,7 @@
         "type": "exam",
         "title": "Microsoft Certified: AI Transformation Leader — Microsoft AI Apps & Services",
         "url": "/exams/ab731/notes",
-        "score": 3.6472460898319636,
+        "score": 3.6403340269281212,
         "sharedTaxonomyIds": [
           "rag",
           "copilot-studio"
@@ -5089,7 +5089,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "observability"
         ],
@@ -5100,7 +5100,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "observability"
         ],
@@ -5111,7 +5111,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Prepare Agent Architecture and SDLC Processes",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "observability"
         ],
@@ -5122,7 +5122,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Orchestrate Multi-Agent Coordination",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "observability"
         ],
@@ -5135,7 +5135,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 7.961035832219211,
+        "score": 7.94594850904531,
         "sharedTaxonomyIds": [
           "context-budget-rule",
           "code-review"
@@ -5147,7 +5147,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -5158,7 +5158,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -5169,7 +5169,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Prompt Engineering & Structured Output",
         "url": "/exams/ccaf/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -5180,7 +5180,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Tool Design & MCP Integration",
         "url": "/exams/ccaf/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -5191,7 +5191,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Context Management & Reliability",
         "url": "/exams/ccaf/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -5202,7 +5202,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Manage Memory, State, and Execution",
         "url": "/exams/gh600/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -5213,7 +5213,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Perform Evaluation, Error Analysis, and Tuning",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -5224,7 +5224,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — Branch Management & Protection",
         "url": "/exams/ghbp/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -5235,7 +5235,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — Repository Security & Governance",
         "url": "/exams/ghbp/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -5281,7 +5281,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "latency"
         ],
@@ -5292,7 +5292,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 1.0663359475699412,
+        "score": 1.064315085537412,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -5303,7 +5303,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -5338,7 +5338,7 @@
         "type": "blog",
         "title": "You're Wasting 60% of Your Context Window",
         "url": "/blog/context-budget-rule",
-        "score": 1.0663359475699412,
+        "score": 1.064315085537412,
         "sharedTaxonomyIds": [
           "context-budget-rule"
         ],
@@ -5349,7 +5349,7 @@
         "type": "blog",
         "title": "Agents Aren't a Feature — They're a New Execution Layer",
         "url": "/blog/agents-are-a-new-execution-layer",
-        "score": 0.5277471020841839,
+        "score": 0.5267469444098509,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -5362,7 +5362,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Guardrails and Accountability",
         "url": "/exams/gh600/notes",
-        "score": 4.975647395137007,
+        "score": 4.966217818153319,
         "sharedTaxonomyIds": [
           "domain-boundary"
         ],
@@ -5375,7 +5375,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — Repository Security & Governance",
         "url": "/exams/ghbp/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "governance",
           "branch-protection"
@@ -5387,7 +5387,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -5398,7 +5398,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -5409,7 +5409,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -5420,7 +5420,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Responsible AI & Lifecycle Governance",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -5431,7 +5431,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -5442,7 +5442,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Prepare Agent Architecture and SDLC Processes",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "branch-protection"
         ],
@@ -5453,7 +5453,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Tool Use and Environment Interaction",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "governance"
         ],
@@ -5464,7 +5464,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — Branch Management & Protection",
         "url": "/exams/ghbp/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "branch-protection"
         ],
@@ -5475,7 +5475,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — GitHub Actions & CI/CD",
         "url": "/exams/ghbp/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "branch-protection"
         ],
@@ -5488,7 +5488,7 @@
         "type": "blog",
         "title": "GitHub Governance Isn't a Settings Page — It's a System",
         "url": "/blog/github-governance-best-practices",
-        "score": 0.0452315803108294,
+        "score": 0.045145859873916644,
         "sharedTaxonomyIds": [
           "branch-protection"
         ],
@@ -5499,7 +5499,7 @@
         "type": "blog",
         "title": "Securing Azure Network - 101",
         "url": "/blog/secnwaz",
-        "score": 6.587431044814926e-9,
+        "score": 6.57494690290759e-9,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -5510,7 +5510,7 @@
         "type": "blog",
         "title": "PowerShell DSC - Part 2",
         "url": "/blog/dscconfiguration101",
-        "score": 1.421803865238346e-12,
+        "score": 1.4191093396945829e-12,
         "sharedTaxonomyIds": [
           "configuration-management"
         ],
@@ -5521,7 +5521,7 @@
         "type": "blog",
         "title": "PowerShell DSC - Part 1",
         "url": "/blog/psdsc",
-        "score": 5.305277939028466e-13,
+        "score": 5.295223664122496e-13,
         "sharedTaxonomyIds": [
           "configuration-management"
         ],
@@ -5534,7 +5534,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5545,7 +5545,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5556,7 +5556,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Responsible AI & Lifecycle Governance",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5567,7 +5567,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5578,7 +5578,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Guardrails and Accountability",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5589,7 +5589,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Responsibly",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5600,7 +5600,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Understand GitHub Copilot Data and Architecture",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5611,7 +5611,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Apply Prompt Engineering and Context Crafting",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5622,7 +5622,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Configure Privacy, Content Exclusions, and Safeguards",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5633,7 +5633,7 @@
         "type": "exam",
         "title": "Microsoft Certified: AI Transformation Leader — Business Value of Generative AI",
         "url": "/exams/ab731/notes",
-        "score": 1.8236230449159818,
+        "score": 1.8201670134640606,
         "sharedTaxonomyIds": [
           "responsible-ai"
         ],
@@ -5646,7 +5646,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "architecture",
           "human-in-the-loop"
@@ -5658,7 +5658,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "architecture",
           "human-in-the-loop"
@@ -5670,7 +5670,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Prepare Agent Architecture and SDLC Processes",
         "url": "/exams/gh600/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "architecture",
           "human-in-the-loop"
@@ -5682,7 +5682,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -5693,7 +5693,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Tool Design & MCP Integration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -5704,7 +5704,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Context Management & Reliability",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -5715,7 +5715,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Tool Use and Environment Interaction",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -5726,7 +5726,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Manage Memory, State, and Execution",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -5737,7 +5737,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Orchestrate Multi-Agent Coordination",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -5748,7 +5748,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Implement Guardrails and Accountability",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "human-in-the-loop"
         ],
@@ -5761,7 +5761,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -5772,7 +5772,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -5783,7 +5783,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Deploy AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -5794,7 +5794,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Responsible AI & Lifecycle Governance",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -5805,7 +5805,7 @@
         "type": "exam",
         "title": "Microsoft Foundry Practitioner — Responsible AI, Security & Operations",
         "url": "/skillup/azure-ai-foundry",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -5816,7 +5816,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -5827,7 +5827,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -5838,7 +5838,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Prompt Engineering & Structured Output",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "security"
         ],
@@ -5849,7 +5849,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Tool Design & MCP Integration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -5860,7 +5860,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Prepare Agent Architecture and SDLC Processes",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "architecture"
         ],
@@ -5873,7 +5873,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Improve Developer Productivity with GitHub Copilot",
         "url": "/exams/ghc/notes",
-        "score": 8.956165311246613,
+        "score": 8.939192072675974,
         "sharedTaxonomyIds": [
           "code-review",
           "ide-integration",
@@ -5886,7 +5886,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Responsibly",
         "url": "/exams/ghc/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "code-review",
           "ide-integration"
@@ -5898,7 +5898,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Features",
         "url": "/exams/ghc/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "code-review",
           "ide-integration"
@@ -5910,7 +5910,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Agentic Architecture & Orchestration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -5921,7 +5921,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Perform Evaluation, Error Analysis, and Tuning",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -5932,7 +5932,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — Branch Management & Protection",
         "url": "/exams/ghbp/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -5943,7 +5943,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — Repository Security & Governance",
         "url": "/exams/ghbp/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "code-review"
         ],
@@ -5954,7 +5954,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Understand GitHub Copilot Data and Architecture",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "ide-integration"
         ],
@@ -5965,7 +5965,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Apply Prompt Engineering and Context Crafting",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "ide-integration"
         ],
@@ -5976,7 +5976,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Configure Privacy, Content Exclusions, and Safeguards",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "ide-integration"
         ],
@@ -5989,7 +5989,7 @@
         "type": "blog",
         "title": "DevOps SonarQube Assessment - 2",
         "url": "/blog/3pdevops-5",
-        "score": 5.473490068096169e-11,
+        "score": 5.463117006689738e-11,
         "sharedTaxonomyIds": [
           "ide-integration"
         ],
@@ -6000,7 +6000,7 @@
         "type": "blog",
         "title": "My First Docker Container",
         "url": "/blog/docker-3",
-        "score": 3.421628801007814e-11,
+        "score": 3.4151443157486276e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6011,7 +6011,7 @@
         "type": "blog",
         "title": "Manage Azure Virtual Machine in VS Code",
         "url": "/blog/vscode-tips",
-        "score": 3.0956423712409864e-11,
+        "score": 3.089775677776719e-11,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6024,7 +6024,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Features",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6035,7 +6035,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Understand GitHub Copilot Data and Architecture",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6046,7 +6046,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Apply Prompt Engineering and Context Crafting",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6057,7 +6057,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Configure Privacy, Content Exclusions, and Safeguards",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6068,7 +6068,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — Prompt Engineering & Copilot Chat",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6079,7 +6079,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — AI Model, Data Pipeline & Core Concepts",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6090,7 +6090,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — Privacy, Security & Trust Center",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6101,7 +6101,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — IDE Integration & Developer Tools",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6114,7 +6114,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Use GitHub Copilot Features",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6125,7 +6125,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Understand GitHub Copilot Data and Architecture",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6136,7 +6136,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Apply Prompt Engineering and Context Crafting",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6147,7 +6147,7 @@
         "type": "exam",
         "title": "GitHub Copilot — Configure Privacy, Content Exclusions, and Safeguards",
         "url": "/exams/ghc/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6158,7 +6158,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — Prompt Engineering & Copilot Chat",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6169,7 +6169,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — AI Model, Data Pipeline & Core Concepts",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6180,7 +6180,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — Privacy, Security & Trust Center",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6191,7 +6191,7 @@
         "type": "exam",
         "title": "GitHub Copilot Fundamentals — IDE Integration & Developer Tools",
         "url": "/exams/gh300/notes",
-        "score": 1.7683000563834537,
+        "score": 1.7649488700577862,
         "sharedTaxonomyIds": [
           "vscode"
         ],
@@ -6204,7 +6204,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "json-schema"
         ],
@@ -6215,7 +6215,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Prompt Engineering & Structured Output",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "json-schema"
         ],
@@ -6226,7 +6226,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Tool Design & MCP Integration",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "json-schema"
         ],
@@ -6239,7 +6239,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Responsible AI & Lifecycle Governance",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vnet"
         ],
@@ -6252,7 +6252,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — GitHub Actions & CI/CD",
         "url": "/exams/ghbp/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "configuration-management"
         ],
@@ -6265,7 +6265,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Responsible AI & Lifecycle Governance",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "vnet"
         ],
@@ -6278,7 +6278,7 @@
         "type": "exam",
         "title": "GitHub Engineering Best Practices — GitHub Actions & CI/CD",
         "url": "/exams/ghbp/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "configuration-management"
         ],
@@ -6291,7 +6291,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "tool-design",
           "mcp"
@@ -6303,7 +6303,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Tool Design & MCP Integration",
         "url": "/exams/ccaf/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "tool-design",
           "mcp"
@@ -6315,7 +6315,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "tool-design"
         ],
@@ -6326,7 +6326,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "mcp"
         ],
@@ -6337,7 +6337,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Manage Memory, State, and Execution",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "mcp"
         ],
@@ -6350,7 +6350,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Design AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "tool-design",
           "mcp"
@@ -6362,7 +6362,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Tool Design & MCP Integration",
         "url": "/exams/ccaf/notes",
-        "score": 5.970776874164408,
+        "score": 5.959461381783983,
         "sharedTaxonomyIds": [
           "tool-design",
           "mcp"
@@ -6374,7 +6374,7 @@
         "type": "exam",
         "title": "Agentic AI Business Solutions Architect Expert — Plan AI-Powered Business Solutions",
         "url": "/exams/ab100/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "tool-design"
         ],
@@ -6385,7 +6385,7 @@
         "type": "exam",
         "title": "Claude Certified Architect – Foundations — Claude Code Configuration & Workflows",
         "url": "/exams/ccaf/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "mcp"
         ],
@@ -6396,7 +6396,7 @@
         "type": "exam",
         "title": "GitHub Certified: Agentic AI Developer — Manage Memory, State, and Execution",
         "url": "/exams/gh600/notes",
-        "score": 2.985388437082204,
+        "score": 2.9797306908919916,
         "sharedTaxonomyIds": [
           "mcp"
         ],
@@ -6409,7 +6409,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6422,7 +6422,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6435,7 +6435,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6448,7 +6448,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6461,7 +6461,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6474,7 +6474,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6487,7 +6487,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6500,7 +6500,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6513,7 +6513,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6526,7 +6526,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6539,7 +6539,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6552,7 +6552,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6565,7 +6565,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6578,7 +6578,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6591,7 +6591,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6604,7 +6604,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6617,7 +6617,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6630,7 +6630,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
@@ -6643,7 +6643,7 @@
         "type": "interview",
         "title": "Hybrid search & reranking: interview practice",
         "url": "https://roleprep.aaryaai.dev/topics/rag/hybrid-search-reranking",
-        "score": 1.8806768669963123,
+        "score": 1.877112710236307,
         "sharedTaxonomyIds": [
           "document-rag"
         ],
