@@ -113,31 +113,6 @@ def _run_page_views_report(
     return {"total": total_views, "avgEngagementDurationSecs": avg_secs, "byPath": by_path}
 
 
-def _write_summary(stats: dict) -> None:
-    """Show the figures on the run's page on GitHub, so they can be read without opening the gist."""
-    path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if not path:
-        return
-
-    def show(value: object) -> str:
-        return f"{value:,}" if isinstance(value, int) else "not available"
-
-    views = stats.get("page_views") or {}
-    rows = [
-        ("Visitors today", stats.get("users_today")),
-        ("Visitors in 28 days", stats.get("users_28d")),
-        (f"Page views since {views.get('date_from', 'the start')}", views.get("total")),
-        ("Subscribers by email", stats.get("email_count")),
-        ("Subscribers by GitHub", stats.get("gh_count")),
-    ]
-    pages = sorted((views.get("by_path") or {}).items(), key=lambda p: -p[1])[:15]
-    lines = ["## Site figures", "", "| | |", "|---|---:|", *(f"| {name} | {show(n)} |" for name, n in rows)]
-    if pages:
-        lines += ["", "## Most opened pages", "", "| Page | Views |", "|---|---:|", *(f"| `{p}` | {show(n)} |" for p, n in pages)]
-    with open(path, "a", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-
-
 # ── main ───────────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -254,7 +229,6 @@ def main() -> None:
             "by_path":              page_views["byPath"],
         }
     existing_content["synced_at"] = synced_at
-    _write_summary(existing_content)
 
     # Write back to gist
     patch_payload = json.dumps({
