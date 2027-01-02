@@ -10,6 +10,7 @@ const SECTIONS = [
   { label: 'Labs', list: '/hol-labs', start: '/start/labs' },
   { label: 'Exams', list: '/skillup', start: '/start/exams' },
   { label: 'Tools', list: '/tools', start: '/tools' },
+  { label: 'Search', list: '/search', start: '/search' },
 ];
 
 interface Props {

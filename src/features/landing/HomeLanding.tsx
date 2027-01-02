@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
 import {
   AgentRun, Chooser, Closing, Family, Faq, FlowLinks, Hero, Page, PriceList, Quiz, QuoteTile, Rows, Section, Strip, Tile, Tiles,
   type ChooserOption,
 } from '@aaryaai/brand/ui';
 import { trackEvent } from '@/lib/analytics';
-import { loadExamRegistry } from '@/lib/content-loader';
-import { readSkillUpResume } from '@/lib/skillup-resume';
+import { useResume } from '@/lib/useResume';
 import { FLOWS, LABS, SAMPLE_QUESTION } from './content';
 import { MostVisited } from './MostVisited';
 import { LandingFooter, LandingHeader } from './shell';
@@ -17,22 +15,6 @@ const NEEDS: ChooserOption[] = [
   { id: 'exams', vertical: 'exams', label: 'Pass an AI exam', kicker: 'Practice, no account needed', title: 'Practise for exams from Microsoft, GitHub and Anthropic', text: 'Short lessons, practice questions and a plan for your week.', art: 'exams', action: { label: 'Choose your exam', href: '/start/exams' } },
   { id: 'roleprep', vertical: 'roleprep', label: 'Prepare for an AI interview', kicker: 'Role Prep', title: 'One question, answered at three levels', text: 'See what a strong answer sounds like for Tech, Tech Lead and Leadership.', art: 'articles', action: { label: 'Try a question', href: 'https://roleprep.aaryaai.dev' } },
 ];
-
-/** The exam this browser is part-way through, if any. */
-function useResume() {
-  const [resume, setResume] = useState<{ id: string; name: string } | null>(null);
-  useEffect(() => {
-    const found = readSkillUpResume();
-    if (!found) return;
-    loadExamRegistry()
-      .then((r) => {
-        const exam = r.exams.find((e) => e.id === found.id);
-        if (exam) setResume({ id: found.id, name: exam.shortTitle || exam.title });
-      })
-      .catch(() => {});
-  }, []);
-  return resume;
-}
 
 export function HomeLanding() {
   const resume = useResume();

@@ -18,11 +18,13 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { loadBlogIndex, loadBlogPostText, blogAssetUrl, loadSkillupCatalog, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
+import { loadBlogIndex, loadBlogPostText, blogAssetUrl, loadSkillupCatalog, loadSkillupQuestionFile as loadSkillupJson, loadUsecasesSourceIntel, listUsecasesCaseFileIds, loadUsecaseCaseFile, loadHolLabsIndex, loadHolLabFile } from './lib/content-sources.mjs';
 import { AUTHOR, BRAND, SITE, STATIC_ROUTES, renderShell, shellFile, splitUseCases } from './lib/page-meta.mjs';
+import sections from '../src/data/sections.json' with { type: 'json' };
 import toolGroups from '../src/data/tools.json' with { type: 'json' };
 import maintainer from '../src/data/maintainer.json' with { type: 'json' };
 import { articleText } from './lib/article-text.mjs';
+import { articleEntries, examEntry, labEntry, pageEntries, toolEntries, useCaseEntry } from './lib/search-index.mjs';
 import { addPageBody, articleBody, authorBody, labBody, listBody, useCaseBody } from './lib/page-body.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -112,7 +114,13 @@ for (const route of STATIC_ROUTES.filter(r => r.title)) {
   count++;
 }
 
+// The search page has nothing of its own to list in a search engine.
+writeShell('search', renderShell(template, { url: `${SITE}/search`, title: `Search | ${BRAND.name}`, description: 'Search the articles, use cases, labs, exams and tools on AaryaAI.', type: 'website', noindex: true }));
+count++;
+const found = [...pageEntries(sections), ...toolEntries(toolGroups)];
+
 fillPage('/maintainer', authorBody(maintainer));
+fillListPage('/home', sections.groups.flatMap((g) => g.pages).map(({ href, title, text }) => ({ href, title, text })), { look: 'site' });
 fillListPage('/tools', toolGroups.flatMap((g) => g.tools).map((t) => ({ href: `/tools/${t.id}`, title: t.title, text: t.description })), { look: 'site' });
 
 // ── blog posts ────────────────────────────────────────────────────────────────
@@ -134,7 +142,8 @@ fillListPage('/blog', [
 ], { look: 'articles' });
 fillListPage('/blog/archive', archive.map(postItem), { look: 'articles' });
 
-// Full text for the search box on /blog.
+found.push(...articleEntries(posts));
+// Full text for the search box on /blog, and for /search.
 writeFileSync(join(distDir, 'blog-search.json'), JSON.stringify(Object.fromEntries(posts.map((p) => [p.slug, articleText(texts.get(p.slug))]))), 'utf-8');
 
 for (const post of posts) {
@@ -159,6 +168,7 @@ if (skillupCatalog) {
   const exams = (skillupCatalog.exams || []).filter(e => e.available && !e.deprecatedAt);
 
   for (const exam of exams) {
+    found.push(examEntry(exam, exam.taskStatementsFile ? await loadSkillupJson(exam.taskStatementsFile) : null));
     const url = `${SITE}/skillup/${exam.id}`;
     const title = `${exam.title} (${exam.shortTitle}) | ${BRAND.name}`;
     const description = exam.description || `Practitioner-built certification prep for ${exam.shortTitle} on ${BRAND.name}.`;
@@ -182,6 +192,7 @@ if (usecasesIntel) {
     // The case file is what the app shows; the summary file is the fallback, as in the app.
     const full = (await loadUsecaseCaseFile(useCase.id)) ?? useCase;
     const problem = useCase.problem ?? full.problem;
+    found.push(useCaseEntry(full, problem ?? ''));
     items.push({ href: `/usecases/${useCase.id}`, title: useCase.title, text: problem });
     const html = renderShell(template, {
       url:         `${SITE}/usecases/${useCase.id}`,
@@ -214,6 +225,7 @@ for (const summary of holLabsIndex?.labs ?? []) {
   const url = `${SITE}/hol-labs/${summary.id}`;
   const lab = await loadHolLabFile(summary.id);
   const description = lab?.problemStatement || summary.tagline;
+  found.push(labEntry(summary, lab));
   const html = renderShell(template, { url, title: `${summary.title} | ${BRAND.name}`, description, type: 'article' });
   writeShell(`hol-labs/${summary.id}`, injectJsonLd(lab ? addPageBody(html, labBody(lab), { look: 'site' }) : html, learningResourceJsonLd({
     url, title: summary.title, description, level: summary.difficulty,
@@ -222,5 +234,7 @@ for (const summary of holLabsIndex?.labs ?? []) {
 }
 
 fillListPage('/hol-labs', (holLabsIndex?.labs ?? []).map((l) => ({ href: `/hol-labs/${l.id}`, title: l.title, text: l.tagline })), { look: 'site' });
+
+writeFileSync(join(distDir, 'site-search.json'), JSON.stringify(found), 'utf-8');
 
 console.log(`✓ generate-og-shells: wrote ${count} OG shell files into dist/`);

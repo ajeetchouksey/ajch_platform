@@ -6,10 +6,8 @@ import {
   estimateInputCost,
   getBudgetLevel,
   formatNumber,
-  MODELS,
-  DEFAULT_MODEL_ID,
-  type ModelConfig,
 } from '@/lib/tokenizer';
+import { DEFAULT_MODEL_ID, MODELS, priceFor, type Model } from '@/lib/model-pricing';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -32,14 +30,14 @@ const SECTIONS: Section[] = [
   {
     id: 'user',
     label: 'User Message',
-    placeholder: 'What is the maximum context window for Claude 3.5 Sonnet?',
+    placeholder: 'What is the maximum context window for Claude Sonnet 5.6?',
     color: 'text-blue-400',
     borderColor: 'border-blue-500/30 focus:border-blue-400/60',
   },
   {
     id: 'assistant',
     label: 'Assistant Reply',
-    placeholder: 'Claude 3.5 Sonnet supports up to 200,000 tokens...',
+    placeholder: 'Claude Sonnet 5.6 accepts up to 1,000,000 tokens…',
     color: 'text-emerald-400',
     borderColor: 'border-emerald-500/30 focus:border-emerald-400/60',
   },
@@ -47,7 +45,7 @@ const SECTIONS: Section[] = [
 
 // ─── Budget bar ───────────────────────────────────────────────────────────────
 
-function BudgetBar({ tokens, model }: { tokens: number; model: ModelConfig }) {
+function BudgetBar({ tokens, model }: { tokens: number; model: Model }) {
   const pct = Math.min((tokens / model.contextWindow) * 100, 100);
   const level = getBudgetLevel(tokens, model.contextWindow);
 
@@ -190,7 +188,7 @@ export default function TokenCounter() {
               {estimateInputCost(totalTokens, selectedModel)}
             </span>
             &nbsp;at {selectedModel.label} list price
-            (${selectedModel.inputPricePer1M.toFixed(2)}/M tokens)
+            (${priceFor(selectedModel, totalTokens).inputPer1M.toFixed(2)}/M tokens)
           </span>
         </div>
       </div>
@@ -235,12 +233,12 @@ export default function TokenCounter() {
         <Info size={13} className="shrink-0 mt-0.5 text-slate-600" />
         <p>
           <span className="text-slate-400 font-medium">CCA-F Domain 5 — Context Management:</span>
-          {' '}Counts use a cl100k_base approximation (±5% for English prose).
-          Claude's tokenizer is proprietary; GPT-4o averages ~4 chars/token.
+          {' '}Counts are an estimate, at about four characters per token.
+          Claude 4.7 and later count about 30% more tokens than earlier Claude models for the same text, so leave room.
           For exact counts use{' '}
-          <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer"
+          <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" target="_blank" rel="noopener noreferrer"
             className="text-violet-400 hover:text-violet-300 underline underline-offset-2">
-            Anthropic Console
+            Claude’s token counting
           </a>{' '}or the{' '}
           <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener noreferrer"
             className="text-violet-400 hover:text-violet-300 underline underline-offset-2">
@@ -280,8 +278,8 @@ const DOCS: { q: string; a: string; exam?: string }[] = [
   },
   {
     q: 'What is a context window?',
-    a: "The context window is the maximum number of tokens a model can process in a single request — including the system prompt, conversation history, and the current message. Claude 3.5 Sonnet: 200K tokens. GPT-4o: 128K tokens. Once the limit is reached, the model cannot \"see\" earlier parts of the conversation.",
-    exam: "Exam trap: Claude's 200K context window is for INPUT tokens. The output limit (max new tokens generated) is separate — typically 8K–8,192 for most models.",
+    a: "The context window is the maximum number of tokens a model can process in a single request — including the system prompt, conversation history, and the current message. Claude Sonnet 5.6 takes 1M tokens and Claude Haiku 4.5 takes 200K. What you leave out of a request, the model cannot \"see\".",
+    exam: "Exam trap: the output limit is separate from the context window. Claude Sonnet 5.6 takes 1M tokens, but writes at most 128K in one answer.",
   },
   {
     q: 'How does truncation work when the context is full?',
@@ -290,13 +288,13 @@ const DOCS: { q: string; a: string; exam?: string }[] = [
   },
   {
     q: 'How is API cost calculated?',
-    a: 'Cost = (input tokens × input price) + (output tokens × output price). Prices are per million tokens. Example: 10,000 input tokens on Claude 3.5 Sonnet ($3/M) = $0.03. Output tokens cost 5× more than input tokens on most models, so minimizing output length reduces cost significantly.',
-    exam: 'Formula to memorize: cost = (tokens / 1,000,000) × price_per_M. With Claude 3.5 Sonnet at $3/M input, 1K tokens ≈ $0.003.',
+    a: 'Cost = (input tokens × input price) + (output tokens × output price). Prices are per million tokens. Example: 10,000 input tokens on Claude Sonnet 5.6 ($2/M) = $0.02. Output tokens cost about 5× more than input tokens on most models, so minimizing output length reduces cost significantly.',
+    exam: 'Formula to memorize: cost = (tokens / 1,000,000) × price_per_M. With Claude Sonnet 5.6 at $2/M input, 1K tokens = $0.002.',
   },
   {
     q: 'Why do different models give different token counts for the same text?',
-    a: 'Each model family uses a different tokenizer vocabulary. GPT models use cl100k_base (~100K vocab). Claude uses a proprietary tokenizer. The same English sentence can tokenize to slightly different counts — typically within 5–10% of each other for English prose, but the difference widens for code, special characters, and non-English text.',
-    exam: 'When comparing model costs, always use the target model\'s actual tokenizer. Using GPT token counts to estimate Claude costs introduces ~5% pricing error.',
+    a: 'Each model family has its own tokenizer, and it can change between versions: Claude 4.7 and later count about 30% more tokens for the same text than earlier Claude models. Code, special characters and languages other than English can differ more.',
+    exam: 'When comparing model costs, always use the target model\'s actual tokenizer. GPT token counts are not a safe way to estimate Claude costs.',
   },
 ];
 

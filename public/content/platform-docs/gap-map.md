@@ -73,8 +73,8 @@ Aarya — My AI Learning Hub is a functional v1 platform. This document maps the
 
 - **Severity**: High
 - **Category**: Discovery
-- **Current state**: No search across questions, blog posts, or notes.
-- **Target state**: Build-time search index (`scripts/build-search-index.mjs`) producing `public/content/search-index.json`. Runtime fuzzy search via `src/lib/search.ts`. Search bar in Layout header.
+- **Current state**: Done. `/search` covers articles, use cases, labs, exams, tools and pages. The index is written at build time (`scripts/lib/search-index.mjs`) and matched in `src/lib/site-search.ts`. Exam questions and lesson text are not in it.
+- **Target state**: Reached; lesson text could be added once lessons have their own address.
 - **Effort estimate**: M (2 days)
 - **Sprint**: Sprint 4
 - **Owner agent(s)**: Platform Dev Expert (MODULE-4) + Platform Architect (header UI)

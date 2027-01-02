@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { BlogManifest, BlogPostMeta } from '@/types/content';
 import { groupByTopic, groupByYear, markAsRead, nextStep, readSlugs, splitArticles } from './articles';
-import { searchArticles, searchTerms } from './article-search';
+import { searchArticles } from './article-search';
+import { searchTerms } from './text-search';
 
 const post = (slug: string, date: string, more: Partial<BlogPostMeta> = {}) =>
   ({ slug, date, title: slug, excerpt: '', author: 'A', tags: [], category: 'Azure', readingTime: 1, featured: false, draft: false, ...more }) as BlogPostMeta;

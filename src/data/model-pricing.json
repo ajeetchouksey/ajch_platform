@@ -1,66 +1,22 @@
 {
-  "lastUpdated": "2026-05-28",
+  "lastUpdated": "2027-01-02",
   "sources": {
-    "Anthropic": "https://www.anthropic.com/pricing",
-    "OpenAI": "https://openai.com/api/pricing",
-    "Google": "https://ai.google.dev/pricing"
+    "Anthropic": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "OpenAI": "https://developers.openai.com/api/docs/pricing",
+    "Google": "https://ai.google.dev/gemini-api/docs/pricing"
   },
   "models": [
-    {
-      "id": "claude-3-5-sonnet",
-      "label": "Claude 3.5 Sonnet",
-      "provider": "Anthropic",
-      "contextWindow": 200000,
-      "inputPer1M": 3.00,
-      "outputPer1M": 15.00
-    },
-    {
-      "id": "claude-3-5-haiku",
-      "label": "Claude 3.5 Haiku",
-      "provider": "Anthropic",
-      "contextWindow": 200000,
-      "inputPer1M": 0.80,
-      "outputPer1M": 4.00
-    },
-    {
-      "id": "claude-3-opus",
-      "label": "Claude 3 Opus",
-      "provider": "Anthropic",
-      "contextWindow": 200000,
-      "inputPer1M": 15.00,
-      "outputPer1M": 75.00
-    },
-    {
-      "id": "gpt-4o",
-      "label": "GPT-4o",
-      "provider": "OpenAI",
-      "contextWindow": 128000,
-      "inputPer1M": 2.50,
-      "outputPer1M": 10.00
-    },
-    {
-      "id": "gpt-4o-mini",
-      "label": "GPT-4o mini",
-      "provider": "OpenAI",
-      "contextWindow": 128000,
-      "inputPer1M": 0.15,
-      "outputPer1M": 0.60
-    },
-    {
-      "id": "gemini-1-5-pro",
-      "label": "Gemini 1.5 Pro",
-      "provider": "Google",
-      "contextWindow": 2000000,
-      "inputPer1M": 1.25,
-      "outputPer1M": 5.00
-    },
-    {
-      "id": "gemini-1-5-flash",
-      "label": "Gemini 1.5 Flash",
-      "provider": "Google",
-      "contextWindow": 1000000,
-      "inputPer1M": 0.075,
-      "outputPer1M": 0.30
-    }
+    { "id": "claude-fable-5-2", "label": "Claude Fable 5.2", "provider": "Anthropic", "contextWindow": 1000000, "inputPer1M": 8, "outputPer1M": 40 },
+    { "id": "claude-opus-5-6", "label": "Claude Opus 5.6", "provider": "Anthropic", "contextWindow": 1000000, "inputPer1M": 4, "outputPer1M": 20 },
+    { "id": "claude-sonnet-5-6", "label": "Claude Sonnet 5.6", "provider": "Anthropic", "contextWindow": 1000000, "inputPer1M": 2, "outputPer1M": 10 },
+    { "id": "claude-haiku-5-5", "label": "Claude Haiku 5.5", "provider": "Anthropic", "contextWindow": 1000000, "inputPer1M": 0.1, "outputPer1M": 0.5, "longPrompt": { "over": 100000, "inputPer1M": 0.5, "outputPer1M": 2.5 } },
+    { "id": "gpt-6.3-astra", "label": "GPT-6.3 Astra", "provider": "OpenAI", "contextWindow": 1050000, "inputPer1M": 8, "outputPer1M": 40, "longPrompt": { "over": 272000, "inputPer1M": 16, "outputPer1M": 60 } },
+    { "id": "gpt-6.2-sol", "label": "GPT-6.2 Sol", "provider": "OpenAI", "contextWindow": 1050000, "inputPer1M": 2, "outputPer1M": 10, "longPrompt": { "over": 272000, "inputPer1M": 4, "outputPer1M": 15 } },
+    { "id": "gpt-6.1-terra", "label": "GPT-6.1 Terra", "provider": "OpenAI", "contextWindow": 1050000, "inputPer1M": 1, "outputPer1M": 5, "longPrompt": { "over": 272000, "inputPer1M": 2, "outputPer1M": 7.5 } },
+    { "id": "gpt-6-luna", "label": "GPT-6 Luna", "provider": "OpenAI", "contextWindow": 1050000, "inputPer1M": 0.1, "outputPer1M": 0.5, "longPrompt": { "over": 272000, "inputPer1M": 0.2, "outputPer1M": 0.75 } },
+    { "id": "gemini-4-carbon", "label": "Gemini 4 Carbon", "provider": "Google", "contextWindow": 1048576, "inputPer1M": 4, "outputPer1M": 20 },
+    { "id": "gemini-4-neon", "label": "Gemini 4 Neon", "provider": "Google", "contextWindow": 1048576, "inputPer1M": 3, "outputPer1M": 15 },
+    { "id": "gemini-3.8-flash", "label": "Gemini 3.8 Flash", "provider": "Google", "contextWindow": 1048576, "inputPer1M": 1.5, "outputPer1M": 7.5 },
+    { "id": "gemini-3.5-flash-lite", "label": "Gemini 3.5 Flash-Lite", "provider": "Google", "contextWindow": 1048576, "inputPer1M": 0.3, "outputPer1M": 2.5 }
   ]
 }

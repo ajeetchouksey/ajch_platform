@@ -1,0 +1,42 @@
+{
+  "title": "All sections",
+  "lead": "Every part of AaryaAI on one page, with what you can do there.",
+  "groups": [
+    {
+      "title": "Read and build",
+      "text": "How agents work in real companies, and how to build them.",
+      "pages": [
+        { "title": "Articles", "text": "Each one answers a question about building AI agents, with the short answer first.", "href": "/blog" },
+        { "title": "Use cases", "text": "Worked agent designs: the steps, who decides, and where it fails.", "href": "/usecases" },
+        { "title": "Labs", "text": "Guided builds on Microsoft Foundry and AI governance. You see the time and the Azure cost before you start.", "href": "/hol-labs" },
+        { "title": "Tools", "text": "Nine small tools for prompts, context, tool definitions and model cost. They run in your browser.", "href": "/tools" }
+      ]
+    },
+    {
+      "title": "Practise",
+      "text": "For an exam, or for an interview.",
+      "pages": [
+        { "title": "Exams", "text": "Lessons and practice questions for Microsoft, GitHub and Claude exams, with the reason behind every answer.", "href": "/skillup" },
+        { "title": "Role Prep", "text": "Interview practice for AI roles, on its own site.", "href": "https://roleprep.aaryaai.dev/" }
+      ]
+    },
+    {
+      "title": "Behind the site",
+      "text": "Who makes it, how, and how to take part.",
+      "pages": [
+        { "title": "Ajeet Chouksey", "text": "Who writes AaryaAI: background, projects and how to get in touch.", "href": "/maintainer" },
+        { "title": "Team", "text": "How one person and a team of agents make the site, and who decides.", "href": "/team" },
+        { "title": "How the site is built", "text": "The architecture, and how content gets onto the site.", "href": "/docs" },
+        { "title": "Contribute", "text": "Suggest an article, a question, a tool or a new exam.", "href": "/contribute" },
+        { "title": "Subscribe", "text": "Leave your email or GitHub username to hear about new work.", "href": "/subscribe" }
+      ]
+    },
+    {
+      "title": "Your account",
+      "text": "Only if you want one.",
+      "pages": [
+        { "title": "Your profile", "text": "Sign in with GitHub or Google. You can read and practise without an account.", "href": "/profile" }
+      ]
+    }
+  ]
+}

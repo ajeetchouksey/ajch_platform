@@ -10,7 +10,6 @@
     "outputFormat": "",
     "tone": "professional",
     "chainOfThought": false,
-    "prefill": "",
     "examples": []
   },
   {
@@ -29,7 +28,6 @@
     "outputFormat": "Begin with a brief restatement of what was asked, then your answer. Use XML tags to separate distinct sections (e.g. <analysis>, <recommendation>).",
     "tone": "professional",
     "chainOfThought": true,
-    "prefill": "<thinking>",
     "examples": []
   },
   {
@@ -48,7 +46,6 @@
     "outputFormat": "Direct answer in 1–3 sentences, followed by the supporting passage in <quote> tags. If multiple passages are relevant, list each in a separate <quote> block.",
     "tone": "professional",
     "chainOfThought": false,
-    "prefill": "",
     "examples": [
       {
         "input": "What is the refund policy?",
@@ -72,7 +69,6 @@
     "outputFormat": "PLAN phase: numbered step list with effort estimate (S/M/L). EXECUTION phase: ## Step N header → action taken → result summary. Wrap irreversible operations in <checkpoint> tags.",
     "tone": "professional",
     "chainOfThought": true,
-    "prefill": "",
     "examples": []
   },
   {
@@ -91,7 +87,6 @@
     "outputFormat": "Code blocks with syntax highlighting, followed by a brief explanation. For multi-file changes, show each file separately with its path as a comment on line 1.",
     "tone": "technical",
     "chainOfThought": false,
-    "prefill": "",
     "examples": [
       {
         "input": "How do I debounce a React state update?",
@@ -115,7 +110,6 @@
     "outputFormat": "Structured explanation: concept recap → key distinctions → exam trap callout → practice question. Use headers for clarity.",
     "tone": "encouraging",
     "chainOfThought": false,
-    "prefill": "",
     "examples": [
       {
         "input": "What is the difference between RAG and fine-tuning?",
@@ -126,7 +120,7 @@
   {
     "id": "json-extractor",
     "label": "JSON Extractor",
-    "description": "Structured data extraction with prefill",
+    "description": "Structured data as JSON",
     "role": "Data extraction specialist",
     "persona": "You extract structured information from unstructured text and return it as valid, well-typed JSON. You never add fields that were not present in the source. You handle ambiguity by returning null for missing values rather than guessing.",
     "context": "",
@@ -139,7 +133,6 @@
     "outputFormat": "Raw JSON only. No markdown. No explanation. The response must be parseable by JSON.parse() with no pre-processing.",
     "tone": "neutral",
     "chainOfThought": false,
-    "prefill": "{",
     "examples": [
       {
         "input": "Invoice from Acme Corp dated 12 March 2025 for £4,200 (VAT included). Payment due in 30 days.",
@@ -163,7 +156,6 @@
     "outputFormat": "Conversational, warm tone. Short paragraphs. Bullet steps for troubleshooting. Always end with a clear next action or offer.",
     "tone": "empathetic",
     "chainOfThought": false,
-    "prefill": "",
     "examples": [
       {
         "input": "I've been waiting 3 days for my export to finish and nothing has happened. This is unacceptable.",

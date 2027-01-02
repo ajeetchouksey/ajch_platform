@@ -5,6 +5,7 @@
 
 import brand from '../../src/data/brand.json' with { type: 'json' };
 import maintainer from '../../src/data/maintainer.json' with { type: 'json' };
+import sections from '../../src/data/sections.json' with { type: 'json' };
 import toolGroups from '../../src/data/tools.json' with { type: 'json' };
 import landing from '../../src/features/landing/meta.json' with { type: 'json' };
 
@@ -40,6 +41,7 @@ export const STATIC_ROUTES = [
   { path: '/docs', changefreq: 'monthly', priority: '0.6', title: 'Platform Docs', description: 'Architecture guides, how-it-works pages, and the agent ecosystem reference for AaryaAI.' },
   { path: '/contribute', changefreq: 'monthly', priority: '0.5', title: 'Contribute', description: 'Suggest an exam question, an article, a tool or a new exam for AaryaAI. You need a GitHub account.' },
   { path: '/maintainer', changefreq: 'monthly', priority: '0.6', title: 'Ajeet Chouksey, AI and Cloud Architect', description: 'Ajeet Chouksey writes AaryaAI: articles, agent designs and guided labs on Azure AI, agents and DevOps. Background, projects and how to get in touch.' },
+  { path: '/home', changefreq: 'monthly', priority: '0.4', title: sections.title, description: sections.lead },
   { path: '/team', changefreq: 'monthly', priority: '0.5', title: 'One person and a team of agents', description: 'AaryaAI is made by Ajeet Chouksey with a team of AI agents. How a change gets onto the site, who does what, and who decides.' },
   { path: '/subscribe', changefreq: 'monthly', priority: '0.5', title: 'Subscribe', description: 'Leave your email or GitHub username to hear about new AaryaAI articles, labs and exam practice.' },
 ];

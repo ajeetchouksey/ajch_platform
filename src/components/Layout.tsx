@@ -1,10 +1,9 @@
 import { NavLink, useLocation, Link } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { BookOpen, Brain, Layers, BarChart2, Home, Menu, X, GraduationCap, Newspaper, Wrench, Users, Search, GitPullRequest, CalendarDays, ChevronDown, User, Briefcase, Building2, FlaskConical } from 'lucide-react';
-import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
+import { useState, useEffect, useRef, type ReactNode } from 'react';
 import { LoginWidget } from './LoginWidget';
 import { StarRepo } from './StarRepo';
-import SearchModal from './SearchModal';
 import { Breadcrumb, Badge, VersionTag, type BreadcrumbItem } from './ui';
 import { loadExamRegistry } from '@/lib/content-loader';
 import type { ExamConfig } from '@/types/content';
@@ -140,7 +139,6 @@ export default function Layout({ children }: { children: ReactNode }) {
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(() => {
     try { return localStorage.getItem('sidebar_desktop_open') === '1'; } catch { return false; }
   });
-  const [searchOpen, setSearchOpen] = useState(false);
   const [openNavGroup, setOpenNavGroup] = useState<NavGroupKey | null>(null);
   const [navDropdownPos, setNavDropdownPos] = useState<{ top: number; left: number } | null>(null);
   const navGroupsRef = useRef<HTMLDivElement>(null);
@@ -214,20 +212,6 @@ export default function Layout({ children }: { children: ReactNode }) {
     }
   }, [currentExamId, isInExam]);
 
-
-
-  const handleSearchKey = useCallback((e: KeyboardEvent) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-      e.preventDefault();
-      setSearchOpen((o) => !o);
-    }
-  }, []);
-
-  useEffect(() => {
-    document.addEventListener('keydown', handleSearchKey);
-    return () => document.removeEventListener('keydown', handleSearchKey);
-  }, [handleSearchKey]);
-
   return (
     <div className="h-screen overflow-hidden flex flex-col text-slate-100">
       <a
@@ -236,7 +220,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
       {/* Navigation progress bar — restarts on every route change */}
       <div key={`np-${pageKey}`} className="nav-progress" aria-hidden="true" />
       {/* Header */}
@@ -383,15 +366,14 @@ export default function Layout({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => setSearchOpen(true)}
+            <Link
+              to="/search"
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all text-xs"
               aria-label="Search"
             >
               <Search size={14} />
               <span className="hidden sm:block">Search</span>
-              <kbd className="hidden sm:block text-[10px] border border-slate-700 rounded px-1 py-0.5 text-slate-500">⌘K</kbd>
-            </button>
+            </Link>
             <StarRepo />
             <LoginWidget />
           </div>

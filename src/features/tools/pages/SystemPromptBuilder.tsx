@@ -4,7 +4,7 @@ import {
   FileText, Plus, Trash2, Copy, Check, Download, AlertCircle,
   ChevronDown, ChevronRight, Info, BookOpen, Sparkles,
   Hash, LayoutTemplate, Lightbulb, HelpCircle,
-  Brain, Database, CornerDownRight, Tag,
+  Brain, Database, Tag,
 } from 'lucide-react';
 import { countTokens } from '@/lib/tokenizer';
 import rawTemplates from '@/data/prompt-templates.json';
@@ -27,7 +27,6 @@ interface PromptTemplate {
   outputFormat: string;
   tone: string;
   chainOfThought?: boolean;
-  prefill?: string;
   examples: Example[];
 }
 
@@ -70,7 +69,6 @@ function assemblePrompt(
   outputFormat: string,
   tone: string,
   chainOfThought: boolean,
-  prefill: string,
   examples: ExampleItem[],
 ): string {
   const parts: string[] = [];
@@ -116,13 +114,7 @@ function assemblePrompt(
     parts.push(`<examples>\n${exBlocks}\n</examples>`);
   }
 
-  let result = parts.join('\n\n');
-
-  if (prefill.trim()) {
-    result += `\n\n${'─'.repeat(56)}\nPREFILL — start your first assistant turn with this text:\n${prefill.trim()}`;
-  }
-
-  return result;
+  return parts.join('\n\n');
 }
 
 // ─── TokenBadge ───────────────────────────────────────────────────────────────
@@ -314,14 +306,13 @@ export default function SystemPromptBuilder() {
   const [outputFormat, setOutputFormat] = useState('');
   const [tone, setTone] = useState('professional');
   const [chainOfThought, setChainOfThought] = useState(false);
-  const [prefill, setPrefill] = useState('');
   const [examples, setExamples] = useState<ExampleItem[]>([]);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
   const [previewOpen, setPreviewOpen] = useState(true);
 
   const assembled = useMemo(
-    () => assemblePrompt(role, persona, context, constraints, outputFormat, tone, chainOfThought, prefill, examples),
-    [role, persona, context, constraints, outputFormat, tone, chainOfThought, prefill, examples],
+    () => assemblePrompt(role, persona, context, constraints, outputFormat, tone, chainOfThought, examples),
+    [role, persona, context, constraints, outputFormat, tone, chainOfThought, examples],
   );
 
   // ── Template loader ────────────────────────────────────────────────────────
@@ -340,7 +331,6 @@ export default function SystemPromptBuilder() {
     setOutputFormat(t.outputFormat);
     setTone(t.tone);
     setChainOfThought(t.chainOfThought ?? false);
-    setPrefill(t.prefill ?? '');
     setExamples(t.examples.map(e => ({ id: genId(), ...e })));
   }, []);
 
@@ -399,7 +389,6 @@ export default function SystemPromptBuilder() {
       outputFormat,
       tone,
       chainOfThought,
-      prefill,
       examples: examples.map(({ input, output }) => ({ input, output })),
       assembled,
     };
@@ -412,7 +401,7 @@ export default function SystemPromptBuilder() {
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 100);
-  }, [role, persona, context, constraints, outputFormat, tone, chainOfThought, prefill, examples, assembled]);
+  }, [role, persona, context, constraints, outputFormat, tone, chainOfThought, examples, assembled]);
 
   return (
     <div className="space-y-6">
@@ -603,9 +592,7 @@ export default function SystemPromptBuilder() {
             </div>
           </div>
 
-          {/* Chain of Thought + Prefill row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
+          <div>
             {/* Chain of Thought */}
             <div className="ab-panel rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between">
@@ -635,31 +622,6 @@ export default function SystemPromptBuilder() {
                 Adds a <code className="text-violet-400 bg-slate-800 px-1 rounded">&lt;thinking_mode&gt;</code> block instructing
                 Claude to reason step by step before answering. Improves accuracy on complex tasks.
               </p>
-            </div>
-
-            {/* Prefill */}
-            <div className="ab-panel rounded-xl p-4 space-y-2">
-              <label htmlFor="prefill-input" className="flex items-center gap-2 text-xs font-semibold text-violet-400">
-                <CornerDownRight size={12} aria-hidden="true" />
-                Prefill
-                <span className="text-xs px-1.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold">
-                  Claude best practice
-                </span>
-              </label>
-              <p id="prefill-hint" className="text-xs text-slate-500">
-                Text to begin the first assistant turn. Forces output format.
-                e.g. <code className="text-violet-400 bg-slate-800 px-1 rounded">{`{`}</code> for JSON, <code className="text-violet-400 bg-slate-800 px-1 rounded">&lt;thinking&gt;</code> for CoT.
-              </p>
-              <input
-                id="prefill-input"
-                type="text"
-                value={prefill}
-                onChange={e => setPrefill(e.target.value)}
-                placeholder='e.g. { or <thinking> or Here is the analysis:'
-                aria-describedby="prefill-hint"
-                className="w-full bg-slate-800/60 border border-slate-700/50 rounded-lg px-3 py-2.5 text-sm text-slate-300
-                  placeholder-slate-600 focus:outline-none focus:border-violet-500/50 transition-colors font-mono"
-              />
             </div>
           </div>
 
@@ -806,8 +768,8 @@ export default function SystemPromptBuilder() {
                     'Enable Chain of Thought for multi-step reasoning. Claude\'s accuracy on complex tasks increases significantly when forced to think before answering.',
                   ],
                   [
-                    '↵ Prefill',
-                    'Prefilling the assistant turn (e.g. \'{\' for JSON, \'<thinking>\' for CoT) is the most reliable way to enforce output format — more so than instructions alone.',
+                    '↵ Output format',
+                    'Say exactly what the answer should look like. When code reads the answer, use structured outputs in the API. Claude 4.6 and later return an error if you start the answer for them (prefill).',
                   ],
                   [
                     '📏 Token budget',
