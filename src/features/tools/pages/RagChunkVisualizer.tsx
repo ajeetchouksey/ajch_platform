@@ -1,22 +1,14 @@
 import { useState, useMemo } from 'react';
-import { Layers, Copy, Check } from 'lucide-react';
+import { Copy, Check } from 'lucide-react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type Strategy = 'fixed' | 'sentence' | 'paragraph' | 'recursive';
 
-// ─── Chunk colours (8-cycle) ──────────────────────────────────────────────────
+// ─── Chunk colours ────────────────────────────────────────────────────────────
 
-const PALETTE = [
-  { bg: 'rgba(139,92,246,0.18)',  border: 'rgba(139,92,246,0.35)',  text: '#c4b5fd' },
-  { bg: 'rgba(59,130,246,0.18)',  border: 'rgba(59,130,246,0.35)',  text: '#93c5fd' },
-  { bg: 'rgba(16,185,129,0.18)',  border: 'rgba(16,185,129,0.35)',  text: '#6ee7b7' },
-  { bg: 'rgba(245,158,11,0.18)',  border: 'rgba(245,158,11,0.35)',  text: '#fcd34d' },
-  { bg: 'rgba(244,63,94,0.18)',   border: 'rgba(244,63,94,0.35)',   text: '#fda4af' },
-  { bg: 'rgba(6,182,212,0.18)',   border: 'rgba(6,182,212,0.35)',   text: '#67e8f9' },
-  { bg: 'rgba(249,115,22,0.18)',  border: 'rgba(249,115,22,0.35)',  text: '#fdba74' },
-  { bg: 'rgba(168,85,247,0.18)',  border: 'rgba(168,85,247,0.35)', text: '#d8b4fe' },
-];
+// Neighbouring chunks get different section colours, so the borders are easy to see.
+const CHUNK_COLOURS = ['hub', 'labs', 'articles', 'usecases'];
 
 const SAMPLE_TEXT = `Retrieval-Augmented Generation (RAG) is a technique that combines the parametric knowledge of a large language model with non-parametric retrieval from an external knowledge base.
 
@@ -169,25 +161,11 @@ export default function RagChunkVisualizer() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-start gap-4">
-        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.30)' }}>
-          <Layers size={20} style={{ color: '#60a5fa' }} />
-        </div>
-        <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">RAG Chunk Visualizer</h1>
-          <p className="text-sm text-slate-400 mt-0.5">
-            See how chunking strategies split your text — compare fixed-size, sentence, paragraph, and recursive splitting.
-          </p>
-        </div>
-      </div>
-
       <div className="grid lg:grid-cols-[1fr_340px] gap-6 items-start">
         {/* Left — text input */}
         <div className="space-y-4">
           <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
+            <label className="text-xs font-semibold text-slate-500 mb-2 block">
               Input Text
             </label>
             <textarea
@@ -196,9 +174,9 @@ export default function RagChunkVisualizer() {
               rows={10}
               placeholder="Paste your document here…"
               className="w-full rounded-xl bg-slate-800/60 border border-slate-700/50 px-4 py-3 text-sm text-slate-300
-                focus:outline-none focus:border-blue-500/50 transition-colors resize-none font-mono leading-relaxed"
+                focus:outline-none focus:border-violet-500/50 transition-colors resize-none font-mono leading-relaxed"
             />
-            <p className="text-[10px] text-slate-600 mt-1">{text.length.toLocaleString()} characters</p>
+            <p className="text-xs text-slate-600 mt-1">{text.length.toLocaleString()} characters</p>
           </div>
 
           {/* Stats bar */}
@@ -212,9 +190,9 @@ export default function RagChunkVisualizer() {
                 { label: 'Coverage',  value: `${Math.round(chunks.join('').length / stats.total * 100)}%` },
               ].map(s => (
                 <div key={s.label} className="rounded-lg px-3 py-2.5 text-center"
-                  style={{ background: 'rgba(30,41,59,0.7)', border: '1px solid rgba(71,85,105,0.3)' }}>
-                  <p className="text-base font-black text-white">{s.value}</p>
-                  <p className="text-[9px] text-slate-500 uppercase tracking-wide">{s.label}</p>
+                  style={{ background: 'var(--aa-paper)', border: '1px solid var(--aa-line)' }}>
+                  <p className="text-base font-semibold text-slate-200">{s.value}</p>
+                  <p className="text-xs text-slate-500">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -222,21 +200,17 @@ export default function RagChunkVisualizer() {
 
           {/* Chunks */}
           <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
+            <label className="text-xs font-semibold text-slate-500 mb-2 block">
               Chunks ({chunks.length})
             </label>
             {chunks.length === 0 ? (
               <p className="text-sm text-slate-600 italic">Paste text above to see chunks.</p>
             ) : (
               <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
-                {chunks.map((chunk, i) => {
-                  const col = PALETTE[i % PALETTE.length];
-                  return (
-                    <div key={i} className="rounded-xl p-3 group"
-                      style={{ background: col.bg, border: `1px solid ${col.border}` }}>
+                {chunks.map((chunk, i) => (
+                    <div key={i} data-vertical={CHUNK_COLOURS[i % CHUNK_COLOURS.length]} className="ab-chunk rounded-xl p-3">
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-[9px] font-bold uppercase tracking-wider font-mono"
-                          style={{ color: col.text }}>
+                        <span className="text-xs font-semibold font-mono">
                           chunk {i + 1} · {chunk.length}c
                         </span>
                         <CopyBtn text={chunk} />
@@ -245,8 +219,7 @@ export default function RagChunkVisualizer() {
                         {chunk}
                       </p>
                     </div>
-                  );
-                })}
+                ))}
               </div>
             )}
           </div>
@@ -256,8 +229,8 @@ export default function RagChunkVisualizer() {
         <div className="space-y-5 lg:sticky lg:top-4">
           {/* Strategy */}
           <div className="rounded-2xl p-4 space-y-3"
-            style={{ background: 'rgba(15,23,42,0.95)', border: '1px solid rgba(71,85,105,0.25)' }}>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Chunking Strategy</p>
+            style={{ background: 'var(--aa-soft)', border: '1px solid var(--aa-line)' }}>
+            <p className="text-xs font-semibold text-slate-400">Chunking Strategy</p>
             <div className="space-y-2">
               {STRATEGIES.map(s => (
                 <button
@@ -266,14 +239,14 @@ export default function RagChunkVisualizer() {
                   className="w-full text-left rounded-xl px-3 py-2.5 transition-all duration-150"
                   style={
                     strategy === s.value
-                      ? { background: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.35)' }
-                      : { background: 'rgba(30,41,59,0.5)',    border: '1px solid rgba(71,85,105,0.20)' }
+                      ? { background: 'var(--t-on)', border: '1px solid var(--t-main)', color: 'var(--t-main-ink)' }
+                      : { background: 'var(--aa-paper)', border: '1px solid var(--aa-control)', color: 'var(--aa-ink-2)' }
                   }
                 >
-                  <p className={`text-xs font-bold ${strategy === s.value ? 'text-blue-300' : 'text-slate-300'}`}>
+                  <p className={`text-xs font-semibold ${strategy === s.value ? 'text-violet-300' : 'text-slate-300'}`}>
                     {s.label}
                   </p>
-                  <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">{s.desc}</p>
+                  <p className="text-xs text-slate-500 mt-0.5 leading-snug">{s.desc}</p>
                 </button>
               ))}
             </div>
@@ -281,22 +254,22 @@ export default function RagChunkVisualizer() {
 
           {/* Size slider */}
           <div className="rounded-2xl p-4 space-y-4"
-            style={{ background: 'rgba(15,23,42,0.95)', border: '1px solid rgba(71,85,105,0.25)' }}>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Parameters</p>
+            style={{ background: 'var(--aa-soft)', border: '1px solid var(--aa-line)' }}>
+            <p className="text-xs font-semibold text-slate-400">Parameters</p>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs text-slate-400">Max chunk size</label>
-                <span className="text-xs font-mono font-bold text-blue-300">{size}c</span>
+                <span className="text-xs font-mono font-semibold text-violet-300">{size}c</span>
               </div>
               <input
                 type="range" min={50} max={2000} step={50}
                 value={size}
                 onChange={e => setSize(parseInt(e.target.value))}
-                className="w-full accent-blue-500"
+                className="w-full accent-violet-500"
                 aria-label="Max chunk size"
               />
-              <div className="flex justify-between text-[9px] text-slate-600 font-mono">
+              <div className="flex justify-between text-xs text-slate-600 font-mono">
                 <span>50</span><span>2000</span>
               </div>
             </div>
@@ -306,20 +279,20 @@ export default function RagChunkVisualizer() {
                 <label className="text-xs text-slate-400">
                   Overlap
                   {strategy === 'paragraph' && (
-                    <span className="ml-1 text-[9px] text-slate-600">(N/A for paragraph)</span>
+                    <span className="ml-1 text-xs text-slate-600">(N/A for paragraph)</span>
                   )}
                 </label>
-                <span className="text-xs font-mono font-bold text-blue-300">{overlap}%</span>
+                <span className="text-xs font-mono font-semibold text-violet-300">{overlap}%</span>
               </div>
               <input
                 type="range" min={0} max={50} step={5}
                 value={overlap}
                 disabled={strategy === 'paragraph'}
                 onChange={e => setOverlap(parseInt(e.target.value))}
-                className="w-full accent-blue-500 disabled:opacity-30"
+                className="w-full accent-violet-500 disabled:opacity-30"
                 aria-label="Overlap percentage"
               />
-              <p className="text-[9px] text-slate-600">
+              <p className="text-xs text-slate-600">
                 ≈ {Math.floor(size * overlap / 100)} characters shared between adjacent chunks
               </p>
             </div>
@@ -327,16 +300,16 @@ export default function RagChunkVisualizer() {
 
           {/* Tips */}
           <div className="rounded-xl p-3 space-y-1.5"
-            style={{ background: 'rgba(59,130,246,0.06)', border: '1px solid rgba(59,130,246,0.15)' }}>
-            <p className="text-[9px] font-bold text-blue-400 uppercase tracking-wider">Design tips</p>
+            style={{ background: 'var(--aa-soft)' }}>
+            <p className="text-xs font-semibold text-violet-400">Design tips</p>
             <ul className="space-y-1">
               {[
                 '512–1024 tokens is the typical sweet spot for embedding models',
                 '10–20% overlap prevents answer fragmentation at boundaries',
                 'Use recursive for prose, paragraph for docs, sentence for Q&A',
               ].map(t => (
-                <li key={t} className="flex items-start gap-1.5 text-[10px] text-slate-500 leading-snug">
-                  <span className="text-blue-500 mt-0.5 shrink-0">·</span>{t}
+                <li key={t} className="flex items-start gap-1.5 text-xs text-slate-500 leading-snug">
+                  <span className="text-violet-500 mt-0.5 shrink-0">·</span>{t}
                 </li>
               ))}
             </ul>

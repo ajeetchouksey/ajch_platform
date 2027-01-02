@@ -1,52 +1,47 @@
-import type { BadgeVariant } from '@/components/ui/Badge';
-
 export const VERTICAL_LABEL: Record<string, string> = {
   'insurance':         'Insurance',
   'government':        'Government',
-  'wealth-management': 'Wealth Mgmt',
+  'wealth-management': 'Wealth management',
   'education':         'Education',
-  'private-lending':   'Private Lending',
+  'private-lending':   'Private lending',
   'banking':           'Banking',
   'industrials':       'Industrials',
-  'gtm':               'Go-To-Market',
+  'gtm':               'Sales and marketing',
   'operations':        'Operations',
-  'real-estate':       'Real Estate',
+  'real-estate':       'Real estate',
   'legal':             'Legal',
   'compliance':        'Compliance',
-};
-
-export const VERTICAL_ACCENT: Record<string, BadgeVariant> = {
-  'insurance':         'blue',
-  'government':        'slate',
-  'wealth-management': 'amber',
-  'education':         'violet',
-  'private-lending':   'emerald',
-  'banking':           'blue',
-  'industrials':       'amber',
-  'gtm':               'violet',
-  'operations':        'rose',
-  'real-estate':       'emerald',
-  'legal':             'purple',
-  'compliance':        'rose',
+  'technology':        'Technology',
 };
 
 export const PATTERN_LABEL: Record<string, string> = {
-  'document-rag':                    'Document RAG',
-  'trigger-extract-validate-route':  'Trigger → Route',
-  'research-synthesize-generate':    'Research → Generate',
-  'parallel-subagents':              'Parallel Subagents',
-  'hitl-approval-gate':              'HITL Gate',
-  'document-eval-structured-output': 'Doc Eval',
+  'document-rag':                    'Answers from documents (RAG)',
+  'trigger-extract-validate-route':  'Extract, check and route',
+  'research-synthesize-generate':    'Research, then write',
+  'parallel-subagents':              'Several agents at once',
+  'hitl-approval-gate':              'A person approves',
+  'document-eval-structured-output': 'Document scoring',
 };
 
-export const PATTERN_BADGE: Record<string, BadgeVariant> = {
-  'document-rag':                    'blue',
-  'trigger-extract-validate-route':  'amber',
-  'research-synthesize-generate':    'violet',
-  'parallel-subagents':              'purple',
-  'hitl-approval-gate':              'rose',
-  'document-eval-structured-output': 'emerald',
+/** How an agent uses a system it is connected to. Other values are shown as they are. */
+export const INTEGRATION_LABEL: Record<string, string> = {
+  read: 'Reads', write: 'Writes', 'read/write': 'Reads and writes', trigger: 'Starts the run', hitl: 'A person decides', action: 'Acts', serve: 'Serves', 'action + trigger': 'Acts, and starts the run',
 };
 
-export const ALL_PATTERNS = Object.keys(PATTERN_LABEL);
-export const ALL_VERTICALS = Object.keys(VERTICAL_LABEL);
+/** Workflow steps (counted from 1) in which a person decides. Read from each case in ajch_ai_usecases. */
+export const PERSON_DECIDES: Record<string, number[]> = {
+  'aml-parallel-hitl': [4],
+  'contract-redline-playbook-agent': [8, 9],
+  'employee-onboarding-agent': [3],
+  'incident-postmortem-synthesis': [9],
+  'insurance-claims-triage': [8, 9],
+  'internal-audit-testing': [6],
+  'investment-proposal-drafting': [5],
+  'invoice-ops-hitl': [5],
+  'loan-application-underwriting': [9],
+  'policy-memo-writer': [5],
+  'vendor-onboarding': [4],
+};
+
+/** The steps as the small drawing takes them: true where a person decides. */
+export const flowOf = (u: { id: string; workflowSteps?: string[] }) => (u.workflowSteps ?? []).map((_, i) => (PERSON_DECIDES[u.id] ?? []).includes(i + 1));

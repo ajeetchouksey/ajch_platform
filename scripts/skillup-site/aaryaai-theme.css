@@ -1,146 +1,126 @@
-/* SkillUp inside the AaryaAI site (--embed): AaryaAI's dark navy surface, slate glass cards,
-   brand indigo for actions and lilac for highlights — the same tokens as src/index.css @theme.
-   The site layout supplies header, navigation, footer, background and fonts. */
+/* SkillUp inside the AaryaAI site (--embed): the brand of ajch_brand/docs/BRAND.md. Indigo for every
+   action, white paper (or the visitor's dark setting), Instrument Sans, no gradients, glows or glass.
+   The values are those of @aaryaai/brand ui.css, repeated because the dock (tab bar, side sheet, toast)
+   sits on <body>, outside .aa-page. The page frame supplies header, footer and fonts. */
 .skillup-host{
-  --paper:transparent;
-  --surface:linear-gradient(135deg,rgba(51,65,85,.55),rgba(30,41,59,.78));
-  --raised:rgba(30,41,59,.55);
-  --ink:#e2e8f0; --mute:#a3afc4; --faint:#7d8aa3; --line:rgba(148,163,184,.16);
-  --teal:#8b7cf6; --teal-deep:#a99bff; --teal-soft:rgba(91,75,214,.18); --on-teal:#ffffff;
+  color-scheme:light dark;
+  --paper:light-dark(#ffffff,#0c0f1c); --surface:light-dark(#ffffff,#161a2c); --raised:light-dark(#f3f5fa,#212740);
+  --ink:light-dark(#11152f,#f2f4fb); --mute:light-dark(#3b4159,#c6cbdd); --faint:light-dark(#5a6079,#a3a9c0); --line:light-dark(#dde1eb,#2a3047);
+  --teal:light-dark(#4c3fbd,#b6baff); --teal-deep:light-dark(#4c3fbd,#b6baff); --teal-soft:light-dark(#ebedfe,#2d2b5c); --on-teal:light-dark(#ffffff,#11152f);
   --indigo:#5b4bd6; --on-indigo:#ffffff;
-  --amber:var(--part); --amber-soft:rgba(245,185,74,.12);
-  --green:#2fbf71; --green-soft:rgba(47,191,113,.14);
-  --rose:#fb7185; --rose-soft:rgba(251,113,133,.13);
-  --input:rgba(56,189,248,.10); --input-line:#7dd3fc;
-  --shadow:0 0 0 1px rgba(148,163,184,.05),inset 0 1px 0 rgba(255,255,255,.05),0 8px 32px -10px rgba(0,0,0,.45);
-  --h:'Barlow Condensed',ui-sans-serif,system-ui,sans-serif; --b:'Barlow',ui-sans-serif,system-ui,sans-serif;
-  color:var(--ink); background:transparent; font:16px/1.6 var(--b); color-scheme:dark;
+  --amber:var(--part); --amber-soft:light-dark(#fff1d6,#3a2c10);
+  --green:var(--ok); --green-soft:color-mix(in srgb,var(--ok) 12%,var(--surface));
+  --rose:var(--no); --rose-soft:color-mix(in srgb,var(--no) 12%,var(--surface));
+  --input:light-dark(#ebedfe,#2d2b5c); --input-line:light-dark(#4c3fbd,#b6baff);
+  --shadow:none;
+  --h:"Instrument Sans",system-ui,sans-serif; --b:"Instrument Sans",system-ui,sans-serif;
+  color:var(--ink); background:transparent; font:17px/1.6 var(--b);
 }
-.skillup-host .wrap{padding-block:20px 56px}
-/* Actions: brand indigo fill, lilac on hover; text accents read in lilac on navy */
-.skillup-host .btn.go{background:linear-gradient(135deg,#5b4bd6,#7c6cf0);border-color:transparent;box-shadow:0 6px 20px -8px rgba(91,75,214,.7)}
-.skillup-host .btn.go:hover{background:linear-gradient(135deg,#6a5ae0,#8b7cf6)}
-.skillup-host .btn,.skillup-host .choice,.skillup-host .door,.skillup-host .tile,.skillup-host .ccard,.skillup-host .opt,.skillup-host .mins button{backdrop-filter:blur(10px)}
-.skillup-host .btn:hover,.skillup-host .choice:hover,.skillup-host .door:hover,.skillup-host .tile:hover,.skillup-host .ccard:hover{border-color:rgba(169,155,255,.45);box-shadow:0 0 32px -10px rgba(91,75,214,.45)}
-.skillup-host .ccard::before{background:linear-gradient(90deg,#4c3fbd,#5b4bd6,#a99bff)}
-.skillup-host .cat-hero h1 span,.skillup-host .bignum,.skillup-host .fstats b{background:linear-gradient(135deg,#a99bff,#5b4bd6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.skillup-host .feature,.skillup-host .hero{background:linear-gradient(135deg,rgba(91,75,214,.22),rgba(30,41,59,.7) 60%);border-color:rgba(169,155,255,.22)}
-.skillup-host .path,.skillup-host .preview,.skillup-host .case-card,.skillup-host .card,.skillup-host .welcome,.skillup-host .fb,.skillup-host .fig:not(.img),.skillup-host .tbl,.skillup-host .md .tw,.skillup-host .md>table,.skillup-host .md pre,.skillup-host .links a,.skillup-host .md-more li a,.skillup-host .objective,.skillup-host .objectives,.skillup-host .sched div,.skillup-host .classic-note{background:var(--surface)}
-.skillup-host .people div{background:rgba(15,23,42,.55)}
-.skillup-host .md code{background:rgba(91,75,214,.22);color:#d9d3ff}
-.skillup-host .note-trap,.skillup-host .trap{background:rgba(251,191,36,.10)}
-.skillup-host .fig.img{background:rgba(15,23,42,.55);border:1px solid var(--line);padding:8px}
-.skillup-host .fig.img figcaption{color:var(--mute)}
-/* Things that assumed an opaque page background */
-.skillup-host .mob{background:rgba(14,26,45,.94);backdrop-filter:blur(10px);top:0}
-.skillup-host .drawer{z-index:60;background:rgba(2,6,23,.6)}
-.skillup-host .dpanel{background:#0f1b2e;border-left:1px solid var(--line);padding-top:72px}
-.skillup-host .toast{background:#e2e8f0;color:#0f172a;z-index:70}
-.skillup-host .ring::after{background:#13203a}
-.skillup-host input[type=date],.skillup-host .search{background:rgba(15,23,42,.6);color:var(--ink)}
+.skillup-host .wrap{padding-block:clamp(28px,4vw,56px) 88px;padding-inline:clamp(20px,3.4vw,40px)}
+.skillup-host .wrap.wide{max-width:1240px}
+
+/* Type: sentence case and never smaller than a caption */
+.skillup-host :is(h1,h2,.h,.claim){letter-spacing:-.03em;line-height:1.12}
+.skillup-host .cat-hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1;font-weight:600;letter-spacing:-.045em}
+.skillup-host h1{font-size:clamp(32px,4.4vw,54px)}
+.skillup-host .cat-hero h1 span{color:inherit}
+.skillup-host :is(h3,.eyebrow,.sl,.case .who,.md th,th,.objective span,.su-tour-eyebrow){text-transform:none;letter-spacing:0;font-size:16px}
+.skillup-host :is(.small,.ccard .cd,.tile span,.choice span,.tlist button,.toc a,.kv,.opt code,.fb .why,.objective,.objectives,.sched div,.md table,table,.classic-note,.clog,.note-scribble,.su-tour-body,.chips button,.sit button,.people div,.people p){font-size:16px}
+.skillup-host :is(.tiny,.pill,.sp,.tk,.stats,.ccard .stats,.fstats span,.legend,.pmeta,.plink,.foot,.topic .ts,.mins button small,.soon,.cpeople small,.people span,.su-tour-facts span,.su-tour-hint,.su-tour-link,.days>span){font-size:14px}
+.skillup-host .provider{text-transform:none;font-weight:600;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;color:var(--ink);margin:44px 0 16px}
+
+/* Actions */
+.skillup-host .btn{border-color:light-dark(#737a93,#7f87a3);font-size:17px;letter-spacing:0;border-radius:14px}
+.skillup-host .btn.sm{font-size:16px;min-height:44px;border-radius:12px}
+.skillup-host :is(.btn.go,.su-tour-btn.go){background:var(--indigo);border-color:var(--indigo);color:#fff}
+.skillup-host :is(.btn.go,.su-tour-btn.go):hover{background:#4c3fbd;border-color:#4c3fbd}
+.skillup-host .chips button{min-height:44px;border-radius:12px}
+.skillup-host .chips button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.skillup-host :is(.search,input[type=date]){min-height:52px;border:1px solid light-dark(#737a93,#7f87a3);border-radius:14px;font-size:17px}
+.skillup-host .search:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Panels: a line or a soft ground, never both a tint and a glow */
+.skillup-host :is(.ccard,.tile,.door,.choice,.case-card,.card,.preview,.path,.welcome,.feature,.hero){border-width:1px;border-radius:22px}
+.skillup-host :is(.feature,.hero,.preview){background:var(--raised);border-color:transparent}
+.skillup-host .feature{padding:clamp(24px,3.4vw,44px);border-radius:28px}
+.skillup-host .cgrid{gap:18px}
+.skillup-host .ccard{padding:24px}
+.skillup-host .ccard::before{content:none}
+.skillup-host .ccard .code{font-weight:600;letter-spacing:-.03em}
+.skillup-host :is(.ccard,.tile,.door,.choice):hover{box-shadow:none;transform:none;border-color:var(--teal);background:var(--raised)}
+.skillup-host .fstats div{border:0}
+.skillup-host :is(.fstats b,.bignum){color:var(--ink);font-weight:600;letter-spacing:-.03em}
+.skillup-host .ring::after{background:var(--paper)}
+.skillup-host :is(.feature,.hero,.preview) .ring::after{background:var(--raised)}
+.skillup-host .tile:disabled{opacity:.55;cursor:default}
+.skillup-host .tile:disabled:hover{border-color:var(--line);background:var(--surface)}
 .skillup-host .demo{display:none}
-/* Sticky side rails sit below the site header inside <main>'s scroll area */
-@media (min-width:1040px){.skillup-host .side{top:16px;max-height:calc(100vh - 56px - 32px)}}
-/* Colour code. Indigo stays the only action colour; every other hue has one job.
-   Domains: six equal-lightness hues in fixed order. Lesson parts: concept, real use, choose, trap.
-   Answer states always pair the colour with an icon and words. Readiness is one indigo ramp, never red.
-   The hues come from colour-code.json: build.mjs emits --d1…--d6, --k-*, --ok/--part/--no/--flag
-   and --m1…--m5 ahead of this file. Never hard-code a colour-code hue here. */
-/* Domains: notes list, plan route, side rails, result breakdown */
-.skillup-host .dom[style*="--dc"]{border-top:none;margin-top:10px;padding:0 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--dc) 26%,transparent);border-left:4px solid var(--dc);background:linear-gradient(90deg,color-mix(in srgb,var(--dc) 12%,transparent),rgba(15,23,42,.35) 60%)}
-.skillup-host .dom[style*="--dc"] .eyebrow,.skillup-host .dom[style*="--dc"]>button>.h{color:var(--dc)!important}
+.skillup-host .people div{background:var(--raised);border:0}
+.skillup-host :is(.opt,.why,h2,.check,.fb,.cbody,.case-card,.stack>p,.md) code{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.skillup-host .md pre{background:#11152f;color:#eef0f8;border:0;font-size:15px}
+.skillup-host .md pre code{color:inherit;background:none}
+.skillup-host .fig.img{border:0;border-radius:22px;padding:12px}
+.skillup-host .fig.img:not(:has(img)){background:var(--raised)}
+
+/* Fixed parts: the page header is 72 px high, 64 px on a phone */
+.skillup-host .mob{top:64px;background:var(--paper)}
+@media (min-width:861px){.skillup-host .mob{top:72px}}
+@media (min-width:1040px){.skillup-host .side{top:96px;max-height:calc(100dvh - 120px)}}
+.skillup-host :is(.sec,.md h2,.md h3){scroll-margin-top:136px}
+.skillup-host .drawer{z-index:60;background:#0c0f1ccc}
+.skillup-host .dpanel{background:var(--paper)}
+.skillup-host .toast{z-index:70}
+.skillup-host .tabbar{background:var(--paper);backdrop-filter:none}
+.skillup-host .tabbar button{font-size:13px}
+@media (max-width:760px){.skillup-host.has-tabs .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* Colour code. Indigo stays the only action colour; every other hue has one job and comes from
+   colour-code.json: build.mjs emits --d1…--d6, --k-*, --ok/--part/--no/--flag, --m1…--m5 and --pv-* ahead
+   of this file, each with a darker step for the light page. Never hard-code a colour-code hue here. */
+/* Domains */
+.skillup-host .dom[style*="--dc"]{border-top:0;margin-top:12px;padding:0 20px;border-radius:18px;border:1px solid var(--line)}
+.skillup-host .dom[style*="--dc"] .eyebrow{color:var(--dc)!important}
 .skillup-host .dom[style*="--dc"] .mbar i,.skillup-host [style*="--dc"]>.lane i.k{background:var(--dc)}
 .skillup-host [style*="--dc"]>.lane i{border-color:var(--dc)}
 .skillup-host [style*="--dc"]>.tiny.mute:first-child{color:var(--dc)}
 .skillup-host .tlist[style*="--dc"] .n,.skillup-host .tlist button[style*="--dc"] .n{color:var(--dc)}
-.skillup-host .tlist[style*="--dc"] button.cur,.skillup-host .tlist button.cur[style*="--dc"]{background:color-mix(in srgb,var(--dc) 16%,transparent);box-shadow:inset 3px 0 0 var(--dc)}
-.skillup-host .sched div[style*="--dc"]{border-left:3px solid var(--dc)}.skillup-host .sched div[style*="--dc"] b{color:var(--dc)}
-/* Lesson parts */
+.skillup-host .tlist button.cur{background:var(--teal-soft)}
+.skillup-host .sched div[style*="--dc"] b{color:var(--dc)}
+.skillup-host .topic{grid-template-columns:46px 1fr auto;border-top:1px solid var(--line)}
+.skillup-host .dom[style*="--dc"] .topic:not(.dov) .tid{color:var(--dc);font-size:16px}
+.skillup-host .read[style*="--dc"]>.lhead .eyebrow,.skillup-host .read.dpg[style*="--dc"] .sec>h3{color:var(--dc)}
+/* Lesson parts: the heading carries the colour and a sign */
 .skillup-host .sec.k-key{--kc:var(--k-key)}.skillup-host .sec.k-use{--kc:var(--k-use)}.skillup-host .sec.k-choose{--kc:var(--k-choose)}.skillup-host .sec.k-trap{--kc:var(--k-trap)}
-.skillup-host .sec[class*="k-"]{border-left:3px solid var(--kc);padding-left:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--kc) 8%,transparent),transparent 45%);border-radius:0 12px 12px 0}
 .skillup-host .sec[class*="k-"]>h3{color:var(--kc)}
 .skillup-host .sec.k-key>h3::before{content:"◆ "}.skillup-host .sec.k-use>h3::before{content:"▸ "}.skillup-host .sec.k-choose>h3::before{content:"⇄ "}.skillup-host .sec.k-trap>h3::before{content:"⚠ "}
-/* Answer states */
-.skillup-host .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}.skillup-host .opt.right .l{background:var(--ok);border-color:var(--ok);color:#06281b}
-.skillup-host .opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 13%,transparent)}.skillup-host .opt.wrong .l{background:var(--no);border-color:var(--no);color:#3a0a12}
+.skillup-host .sec.qc>h3::before{content:"✎ "}
+.skillup-host .objective span{color:var(--k-key)}
+.skillup-host :is(.note-trap,.trap,.note-important,.md blockquote){border-left:0;border-radius:18px;padding:18px 22px}
+.skillup-host .check{border:0;border-radius:22px;padding:24px}
+/* Answer states: colour, sign and words together */
+.skillup-host .opt{border-width:1px;border-radius:16px}
+.skillup-host :is(.opt.right .l,.opt.wrong .l,.task.done .bx){color:light-dark(#fff,#11152f)}
 .skillup-host .fb.ok{--fc:var(--ok)}.skillup-host .fb.part{--fc:var(--part)}.skillup-host .fb.no{--fc:var(--no)}
-.skillup-host .fb.ok,.skillup-host .fb.part,.skillup-host .fb.no{border-color:color-mix(in srgb,var(--fc) 45%,transparent);background:color-mix(in srgb,var(--fc) 10%,rgba(15,23,42,.5))}
+.skillup-host .fb[class*=" "]{border-color:var(--fc,var(--line))}
 .skillup-host .fb .si{color:var(--fc);margin-right:8px;font-size:1.1em}
-.skillup-host .ts{font-weight:600}
+.skillup-host .sp.done{--sc:var(--ok)}.skillup-host .sp.weak{--sc:var(--part)}.skillup-host .sp.read{--sc:var(--k-key)}
 /* Readiness: one indigo ramp from New to Exam-ready */
 .skillup-host .ring[data-t="1"]{--rc:var(--m1)}.skillup-host .ring[data-t="2"]{--rc:var(--m2)}.skillup-host .ring[data-t="3"]{--rc:var(--m3)}.skillup-host .ring[data-t="4"]{--rc:var(--m4)}.skillup-host .ring[data-t="5"]{--rc:var(--m5)}
 .skillup-host .ring[data-t]{background:conic-gradient(var(--rc) calc(var(--p)*1%),var(--line) 0)}
-/* Cards v2: each card is tinted with its own hue (provider, part or domain) and lifts on hover.
-   The tint is a surface, never a button: indigo stays the only filled action. */
-.skillup-host .ccard[style*="--acc"]{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 13%,rgba(30,41,59,.85)),rgba(15,23,42,.8) 55%);border-color:color-mix(in srgb,var(--acc) 26%,rgba(148,163,184,.12));box-shadow:0 12px 32px -22px color-mix(in srgb,var(--acc) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.05)}
-.skillup-host .ccard[style*="--acc"]:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent);box-shadow:0 18px 40px -16px color-mix(in srgb,var(--acc) 70%,transparent)}
-.skillup-host .ccard[style*="--acc"]::before{background:var(--acc)}
-.skillup-host .ccard[style*="--acc"] .spread>.eyebrow,.skillup-host .ccard[style*="--acc"] .code{color:var(--acc)}
-.skillup-host .ccard[style*="--acc"] .prog i{background:var(--acc)}
+/* Providers and doors: the colour is on the label and the icon only */
+.skillup-host .ccard[style*="--acc"] .spread>.eyebrow,.skillup-host .pill.feat-pv{color:var(--acc)}
+.skillup-host .pill.feat-pv{background:var(--surface)}
 .skillup-host .tile.t-notes{--tc:var(--k-key)}.skillup-host .tile.t-prac{--tc:var(--k-choose)}.skillup-host .tile.t-cases{--tc:var(--k-use)}
-.skillup-host .tile[class*=" t-"]{background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 13%,rgba(30,41,59,.85)),rgba(15,23,42,.8) 60%);border-color:color-mix(in srgb,var(--tc) 26%,transparent);transition:border-color .2s,transform .2s,box-shadow .2s}
-.skillup-host .tile[class*=" t-"] svg{stroke:var(--tc);width:22px;height:22px;padding:9px;box-sizing:content-box;border-radius:12px;background:color-mix(in srgb,var(--tc) 18%,transparent)}
-.skillup-host .tile[class*=" t-"]:not(:disabled):hover{border-color:color-mix(in srgb,var(--tc) 55%,transparent);transform:translateY(-2px);box-shadow:0 16px 36px -18px color-mix(in srgb,var(--tc) 75%,transparent)}
-.skillup-host .tile:disabled{opacity:.55;cursor:default}
-.skillup-host .topic{grid-template-columns:46px 1fr auto}
-.skillup-host .dom[style*="--dc"] .topic:not(.dov) .tid{color:var(--dc);background:color-mix(in srgb,var(--dc) 14%,transparent);border-radius:8px;text-align:center;font-size:15px;padding:2px 0}
-.skillup-host .sp.done{--sc:var(--ok)}.skillup-host .sp.weak{--sc:var(--part)}.skillup-host .sp.read{--sc:var(--k-key)}
-.skillup-host .case-card[style*="--dc"]{background:linear-gradient(160deg,color-mix(in srgb,var(--dc) 11%,rgba(30,41,59,.85)),rgba(15,23,42,.8) 55%);border-color:color-mix(in srgb,var(--dc) 24%,transparent)}
-.skillup-host .av{background:rgba(169,155,255,.18);color:#d9d3ff}
-/* Today's session: ticks use the Correct state, boxes take the topic's domain */
-.skillup-host .task{background:rgba(15,23,42,.45)}
-.skillup-host .task:hover{border-color:color-mix(in srgb,var(--dc,#a99bff) 50%,transparent)}
-.skillup-host .task.done{border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 8%,rgba(15,23,42,.45))}
-.skillup-host .task.done .bx{background:var(--ok);border-color:var(--ok);color:#06281b}
-.skillup-host .xp{color:var(--ok)}
-/* Review pile uses the Flagged state (★, lilac); studied days use the mastery ramp, never red */
-.skillup-host .pile .pn{color:var(--flag);background:color-mix(in srgb,var(--flag) 15%,transparent);border:1px solid color-mix(in srgb,var(--flag) 30%,transparent)}
-.skillup-host .days>span.on{background:linear-gradient(135deg,var(--m2),var(--m4));color:#fff}
-.skillup-host .days>span.now{box-shadow:0 0 0 2px var(--m4)}
-.skillup-host .task[data-a="review"] .bx{border-color:var(--flag);color:var(--flag)}
-.skillup-host .task.done[data-a="review"] .bx{color:#06281b}
-/* Phone tab bar: site glass; current place in lilac; the Review count uses the Flagged state */
-.skillup-host .tabbar{background:rgba(14,26,45,.94);backdrop-filter:blur(12px);border-top-color:rgba(148,163,184,.14)}
-.skillup-host .tabbar [aria-current="page"]{color:#c9c0ff}.skillup-host .tabbar [aria-current="page"]::before{background:var(--m4)}
-.skillup-host .tabbar .badge{background:var(--flag);color:#17113d}
-.skillup-host .sres{background:rgba(15,23,42,.45)}
-.skillup-host .sres:hover{border-color:rgba(169,155,255,.45)}
-.skillup-host .sres mark{background:rgba(169,155,255,.28);color:#fff}
-/* The dock (tab bar, side sheet, toast) is a body-level .skillup-host; lift the toast above the tab bar */
-@media (max-width:760px){.skillup-host.has-tabs .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
-/* ---- Component sweep: every remaining surface takes its colour-code hue ---- */
-/* Featured exam: provider tint like the cards below it */
-.skillup-host .feature[style*="--acc"]{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,rgba(30,41,59,.85)),rgba(15,23,42,.8) 62%);border-color:color-mix(in srgb,var(--acc) 30%,transparent);box-shadow:0 18px 44px -26px color-mix(in srgb,var(--acc) 75%,transparent)}
-.skillup-host .feature[style*="--acc"] .fstats div{background:color-mix(in srgb,var(--acc) 8%,rgba(15,23,42,.55));border-color:color-mix(in srgb,var(--acc) 24%,transparent)}
-.skillup-host .feature[style*="--acc"] .fstats b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--acc)}
-.skillup-host .pill.feat-pv{color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,transparent)}
-/* Provider filter chips */
-.skillup-host .chips button[style*="--acc"]{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 30%,transparent);background:color-mix(in srgb,var(--acc) 7%,rgba(15,23,42,.5))}
-.skillup-host .chips button[style*="--acc"][aria-pressed="true"]{color:#fff;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 26%,rgba(15,23,42,.5))}
-/* Doors (plan start, practice options) and setup choices: tinted surfaces, never filled — indigo stays the action */
-.skillup-host .door[style*="--oc"],.skillup-host .choice[style*="--oc"]{background:linear-gradient(100deg,color-mix(in srgb,var(--oc) 9%,rgba(30,41,59,.8)),rgba(15,23,42,.6) 55%);border-color:color-mix(in srgb,var(--oc) 22%,rgba(148,163,184,.14))}
-.skillup-host .door[style*="--oc"]:hover,.skillup-host .choice[style*="--oc"]:hover{border-color:color-mix(in srgb,var(--oc) 60%,transparent);box-shadow:0 14px 34px -20px color-mix(in srgb,var(--oc) 75%,transparent)}
-.skillup-host .door.lead[style*="--oc"]{border-color:color-mix(in srgb,var(--oc) 50%,transparent)}
-.skillup-host .choice[style*="--oc"][aria-pressed="true"]{background:color-mix(in srgb,var(--oc) 16%,rgba(15,23,42,.6));border-color:var(--oc)}
-.skillup-host .choice[style*="--oc"][aria-pressed="true"] .ic svg{stroke:#0e1a2d}
-/* Plan preview: concepts on the ramp, build in real-use sky, review as flagged ★ */
-.skillup-host .preview{background:linear-gradient(160deg,rgba(91,75,214,.16),rgba(15,23,42,.75) 60%);border-color:rgba(169,155,255,.22)}
+.skillup-host .tile[class*=" t-"] svg{stroke:var(--tc)}
+.skillup-host .choice[style*="--oc"]:hover,.skillup-host .door[style*="--oc"]:hover{border-color:var(--teal)}
+.skillup-host .choice[style*="--oc"][aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}
 .skillup-host .legend .lg-c{--c:var(--m2)}.skillup-host .legend .lg-b{--c:var(--k-use)}.skillup-host .legend .lg-r{--c:var(--flag)}
-.skillup-host .weeks i{background:color-mix(in srgb,var(--m2) 60%,transparent)}.skillup-host .weeks i.d2{background:var(--k-use)}.skillup-host .weeks i.rv{background:var(--flag)}
-/* Case panel during a case study: domain edge, real-use sky label */
-.skillup-host details.case{background:var(--surface)}
-.skillup-host details.case[style*="--dc"]{border-left:4px solid var(--dc);background:linear-gradient(100deg,color-mix(in srgb,var(--dc) 10%,rgba(30,41,59,.8)),rgba(15,23,42,.6) 60%)}
-.skillup-host details.case .ic{background:color-mix(in srgb,var(--k-use) 16%,transparent)}.skillup-host details.case .ic svg{stroke:var(--k-use)}.skillup-host details.case .who{color:var(--k-use)}
-/* Domain pages and lesson headers carry their domain colour */
-.skillup-host .read[style*="--dc"]>.lhead .eyebrow{color:var(--dc)}
-.skillup-host .read.dpg[style*="--dc"] .sec{border-left:3px solid var(--dc);padding-left:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--dc) 7%,transparent),transparent 45%);border-radius:0 12px 12px 0}
-.skillup-host .read.dpg[style*="--dc"] .sec>h3{color:var(--dc)}
-/* Official objective (key-idea lilac) and Quick check (✎, indigo ramp) */
-.skillup-host .objective{border-left:3px solid var(--k-key);background:linear-gradient(90deg,rgba(169,155,255,.08),rgba(15,23,42,.5) 60%)}
-.skillup-host .objective span{color:var(--k-key)}
-.skillup-host .sec.qc>h3{color:#c9c0ff}.skillup-host .sec.qc>h3::before{content:"✎ "}
-.skillup-host .check{border-color:rgba(124,108,240,.55);background:linear-gradient(160deg,rgba(91,75,214,.14),rgba(15,23,42,.6) 60%)}
-
-/* First-run tour on the site's navy: the glass --surface is translucent, so the card gets a solid panel */
-.skillup-host .su-tour-card{background:#141d31;border-color:rgba(148,163,184,.22)}
-.skillup-host .su-tour-btn.go:hover{background:#6d5ce6}
+.skillup-host .weeks i{background:var(--m2)}.skillup-host .weeks i.d2{background:var(--k-use)}.skillup-host .weeks i.rv{background:var(--flag)}
+.skillup-host details.case .ic{background:var(--raised)}.skillup-host details.case .ic svg{stroke:var(--k-use)}.skillup-host details.case .who{color:var(--k-use)}
+/* Review pile and studied days */
+.skillup-host .pile .pn{color:var(--flag);background:var(--surface)}
+.skillup-host .task[data-a="review"]:not(.done) .bx{border-color:var(--flag);color:var(--flag)}
+.skillup-host .days>span.on{background:var(--indigo);color:#fff}
+.skillup-host .tabbar .badge{background:var(--flag);color:light-dark(#fff,#11152f)}
+.skillup-host .sres mark{background:var(--teal-soft)}
+.skillup-host .su-tour-card{background:var(--paper);border-radius:22px}

@@ -54,7 +54,7 @@ const catalog = JSON.parse(rd('content/skillup/catalog.json'));
 // Learner-facing short name when the content has no shortTitle (keeps navigation scannable).
 function shorten(t) {
   let s = t.replace(/\s*\(.*?\)\s*/g, ' ')
-    .replace(/^(Describe|Identify|Implement|Create|Build|Design|Configure|Manage|Explain|Understand|Use|Apply|Plan|Evaluate|Choose|Select|Deploy|Develop|Integrate|Monitor|Prepare|Define|Recognize|Determine|Analyze|Perform)\s+(considerations for|features of|scenarios for|appropriate|an appropriate|common|how|the|a|an)?\s*/i, '')
+    .replace(/^(Describe|Identify|Implement|Create|Build|Design|Configure|Manage|Explain|Understand|Use|Apply|Plan|Evaluate|Choose|Select|Deploy|Develop|Integrate(?!.*\s(?:into|within)\s)|Monitor|Prepare|Define|Recognize|Determine|Analyze|Perform)\s+(?!(?:and|or)\s)(?:(?:considerations for|features of|scenarios for|appropriate|an appropriate|common|how|the|a|an)\s+)?/i, '')
     .split(/,\s*including|\s+including|\s+by using|\s+using|\s+in an AI solution|;|:\s/i)[0].trim();
   s = s.charAt(0).toUpperCase() + s.slice(1);
   return s.length > 42 ? s.slice(0, 40).replace(/\s+\S*$/, '') + '…' : s;
@@ -157,7 +157,7 @@ function buildEntry(entry) {
   const ts2 = tryJSON(idx.taskStatementsFile || `${base}/task-statements.json`);
   const meta = {
     examId: id, kind, mode, code: idx.examCode || idx.shortTitle || id.toUpperCase(), title: idx.title, short: idx.shortTitle, provider: idx.provider || '', level: idx.contentLevel || '',
-    description: idx.description || '', version: idx.contentVersion || '', updated: idx.contentUpdatedAt || '', asOf, duration: idx.duration || '', pass: idx.passScore || '',
+    description: idx.description || '', version: idx.contentVersion || '', ...(idx.syllabus ? { syllabus: String(idx.syllabus) } : {}), updated: idx.contentUpdatedAt || '', asOf, duration: idx.duration || '', pass: idx.passScore || '',
     passThreshold: idx.passThreshold || 70, questions: Object.keys(qs).length, studyGuide: ts2?.sourceUrl || (idx.resources || [])[0]?.url || '',
     changelog: (idx.changelog || []).slice(-4).reverse(), palette: idx.palette || null
   };
@@ -196,7 +196,7 @@ for (const e of entries) {
     writeFileSync(join(OUT, 'exams', `${e.id}.js`), line);
     src = `${ASSET_BASE}exams/${e.id}.js?v=${createHash('sha256').update(line).digest('hex').slice(0, 12)}`;
   }
-  list.push({ id: e.id, code: m.code, title: m.title, provider: m.provider, level: m.level, kind: m.kind, mode: m.mode, version: m.version, updated: m.updated, description: m.description,
+  list.push({ id: e.id, code: m.code, title: m.title, provider: m.provider, level: m.level, kind: m.kind, mode: m.mode, version: m.version, ...(m.syllabus ? { syllabus: m.syllabus } : {}), updated: m.updated, description: m.description,
     topics: Object.keys(data.topics).length, questions: m.questions, cases: data.cases.length, exams: data.practiceExams.length, diagrams: images.size, ...(src ? { src } : {}) });
   console.log(`  ${e.id.padEnd(17)} ${m.mode.padEnd(8)} v${m.version.padEnd(7)} ${String(Object.keys(data.topics).length).padStart(3)} topics ${String(m.questions).padStart(4)} q ${String(data.cases.length).padStart(2)} cases ${data.practiceExams.length} exams ${String(images.size).padStart(3)} img`);
 }
@@ -212,7 +212,17 @@ const ccVars = [
   ...Object.entries(CC.providers).map(([k, v]) => [`pv-${k.toLowerCase().replace(/[^a-z0-9]+/g, '')}`, v]),
 ];
 for (const [k, v] of ccVars) if (!/^#[0-9A-Fa-f]{6}$/.test(v)) throw new Error(`colour-code.json: ${k} is not a #RRGGBB colour`);
-const tokensCss = `/* generated from colour-code.json v${CC.version} */\n.skillup-host{${ccVars.map(([k, v]) => `--${k}:${v.toLowerCase()}`).join(';')}}\n`;
+// The page is light or dark with the visitor's setting. The hues are chosen for dark; on light, each one is
+// darkened in its own hue until it reads as text (4.5 to 1 on the light panel colour #f3f5fa).
+const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const luminance = (rgb) => rgb.map((c) => c / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+function onLight(hex) {
+  let rgb = channels(hex);
+  while ((luminance(channels('#f3f5fa')) + 0.05) / (luminance(rgb) + 0.05) < 4.5) rgb = rgb.map((c) => Math.floor(c * 0.97));
+  return '#' + rgb.map((c) => c.toString(16).padStart(2, '0')).join('');
+}
+const tokensCss = `/* generated from colour-code.json v${CC.version} */\n.skillup-host{${ccVars.map(([k, v]) => `--${k}:light-dark(${onLight(v)},${v.toLowerCase()})`).join(';')}}\n`;
 const app = readFileSync(join(HERE, 'app.js'), 'utf-8');
 const catalogJs = `var SKILLUP={exams:{},catalog:${jsSafe(JSON.stringify({ built: new Date().toISOString().slice(0, 10), exams: list }))}};`;
 

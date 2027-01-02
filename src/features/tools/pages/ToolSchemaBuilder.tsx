@@ -199,24 +199,12 @@ export default function ToolSchemaBuilder() {
 
   // ─── Render ───────────────────────────────────────────────────────────────
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
-      {/* Header */}
-      <div>
-        <p className="page-eyebrow">AI Tools</p>
-        <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-          <FileJson size={22} className="text-violet-400" aria-hidden="true" />
-          Tool Schema <span className="heading-gradient">Builder</span>
-        </h1>
-        <p className="text-slate-400 text-sm mt-1 max-w-xl">
-          Generate valid MCP tool definitions visually. Live JSON preview with TypeScript interface export.
-        </p>
-      </div>
-
+    <div className="space-y-6">
       {/* Quick-start examples */}
-      <div className="glass-card glass-edge rounded-xl p-4">
+      <div className="ab-panel rounded-xl p-4">
         <div className="flex items-center gap-2 mb-3">
           <LayoutTemplate size={14} className="text-slate-400" aria-hidden="true" />
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Quick-start examples</span>
+          <span className="text-xs font-semibold text-slate-400">Quick-start examples</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {EXAMPLES.map(ex => (
@@ -237,11 +225,11 @@ export default function ToolSchemaBuilder() {
         {/* ── Left: Form ───────────────────────────────────────────── */}
         <div className="lg:col-span-3 space-y-4">
           {/* Tool identity */}
-          <div className="glass-card glass-edge rounded-xl p-5 space-y-4">
-            <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Tool identity</h2>
+          <div className="ab-panel rounded-xl p-5 space-y-4">
+            <h2 className="text-xs font-semibold text-slate-400">Tool identity</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label htmlFor="tool-name" className="text-xs font-semibold text-violet-400 uppercase tracking-wide">
+                <label htmlFor="tool-name" className="text-xs font-semibold text-violet-400">
                   Tool name <span aria-hidden="true">*</span>
                 </label>
                 <input
@@ -254,10 +242,10 @@ export default function ToolSchemaBuilder() {
                   aria-required="true"
                   aria-describedby="tool-name-hint"
                 />
-                <p id="tool-name-hint" className="text-[10px] text-slate-600">snake_case, letters/numbers/underscores only</p>
+                <p id="tool-name-hint" className="text-xs text-slate-600">snake_case, letters/numbers/underscores only</p>
               </div>
               <div className="space-y-1">
-                <label htmlFor="tool-desc" className="text-xs font-semibold text-blue-400 uppercase tracking-wide">
+                <label htmlFor="tool-desc" className="text-xs font-semibold text-blue-400">
                   Description
                 </label>
                 <input
@@ -273,10 +261,10 @@ export default function ToolSchemaBuilder() {
           </div>
 
           {/* Parameters */}
-          <div className="glass-card glass-edge rounded-xl p-5 space-y-3">
+          <div className="ab-panel rounded-xl p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wide">
-                Parameters <span className="text-slate-600 font-normal">({params.length})</span>
+              <h2 className="text-xs font-semibold text-slate-400">
+                Parameters <span className="text-slate-600">({params.length})</span>
               </h2>
               <button
                 type="button"
@@ -300,21 +288,21 @@ export default function ToolSchemaBuilder() {
                 >
                   {/* Name */}
                   <div className="space-y-0.5">
-                    <label htmlFor={`param-name-${p.id}`} className="text-[10px] text-slate-500 uppercase tracking-wide">Name</label>
+                    <label htmlFor={`param-name-${p.id}`} className="text-xs text-slate-500">Name</label>
                     <input
                       id={`param-name-${p.id}`}
                       type="text"
                       value={p.name}
                       onChange={e => updateParam(p.id, { name: e.target.value })}
                       placeholder="param_name"
-                      className="w-full bg-slate-900/60 border border-slate-700/40 rounded px-2 py-1.5 text-xs text-slate-300 font-mono placeholder:text-slate-700 focus:outline-none focus:border-violet-500/50 transition-colors"
+                      className="w-full bg-slate-900/60 border border-slate-700/40 rounded px-2 py-1.5 text-xs text-slate-300 font-mono placeholder:text-slate-600 focus:outline-none focus:border-violet-500/50 transition-colors"
                       aria-label={`Parameter ${idx + 1} name`}
                     />
                   </div>
 
                   {/* Type */}
                   <div className="space-y-0.5">
-                    <label htmlFor={`param-type-${p.id}`} className="text-[10px] text-slate-500 uppercase tracking-wide">Type</label>
+                    <label htmlFor={`param-type-${p.id}`} className="block text-xs text-slate-500">Type</label>
                     <select
                       id={`param-type-${p.id}`}
                       value={p.type}
@@ -330,21 +318,21 @@ export default function ToolSchemaBuilder() {
 
                   {/* Description */}
                   <div className="space-y-0.5 sm:col-span-1">
-                    <label htmlFor={`param-desc-${p.id}`} className="text-[10px] text-slate-500 uppercase tracking-wide">Description</label>
+                    <label htmlFor={`param-desc-${p.id}`} className="text-xs text-slate-500">Description</label>
                     <input
                       id={`param-desc-${p.id}`}
                       type="text"
                       value={p.description}
                       onChange={e => updateParam(p.id, { description: e.target.value })}
                       placeholder="What this parameter does…"
-                      className="w-full bg-slate-900/60 border border-slate-700/40 rounded px-2 py-1.5 text-xs text-slate-300 placeholder:text-slate-700 focus:outline-none focus:border-violet-500/50 transition-colors"
+                      className="w-full bg-slate-900/60 border border-slate-700/40 rounded px-2 py-1.5 text-xs text-slate-300 placeholder:text-slate-600 focus:outline-none focus:border-violet-500/50 transition-colors"
                       aria-label={`Parameter ${idx + 1} description`}
                     />
                   </div>
 
                   {/* Required toggle */}
                   <div className="space-y-0.5 flex flex-col items-center">
-                    <span className="text-[10px] text-slate-500 uppercase tracking-wide">Req.</span>
+                    <span className="text-xs text-slate-500">Req.</span>
                     <button
                       type="button"
                       role="switch"
@@ -367,7 +355,7 @@ export default function ToolSchemaBuilder() {
 
                   {/* Remove */}
                   <div className="space-y-0.5 flex flex-col items-center">
-                    <span className="text-[10px] text-slate-500 uppercase tracking-wide sr-only">Remove</span>
+                    <span className="text-xs text-slate-500 sr-only">Remove</span>
                     <button
                       type="button"
                       onClick={() => removeParam(p.id)}
@@ -385,7 +373,7 @@ export default function ToolSchemaBuilder() {
           {/* Validation errors */}
           {errors.length > 0 && (
             <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 space-y-1" role="alert">
-              <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wide mb-2">
+              <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold mb-2">
                 <AlertCircle size={13} aria-hidden="true" /> Validation errors
               </div>
               <ul className="list-disc list-inside space-y-0.5">
@@ -400,8 +388,8 @@ export default function ToolSchemaBuilder() {
         {/* ── Right: Preview ──────────────────────────────────────── */}
         <div className="lg:col-span-2 space-y-3">
           {/* Tab bar */}
-          <div className="glass-card glass-edge rounded-xl overflow-hidden">
-            <div className="flex items-center border-b border-slate-800">
+          <div className="ab-panel rounded-xl overflow-hidden">
+            <div className="flex items-center border-b border-slate-700">
               <button
                 type="button"
                 onClick={() => setPreviewTab('json')}
@@ -454,7 +442,7 @@ export default function ToolSchemaBuilder() {
 
             {/* Code block */}
             <pre
-              className="p-4 text-[11px] leading-relaxed font-mono text-slate-300 overflow-x-auto max-h-[520px] overflow-y-auto whitespace-pre"
+              className="p-4 text-xs leading-relaxed font-mono text-slate-300 overflow-x-auto max-h-[520px] overflow-y-auto whitespace-pre"
               aria-label={previewTab === 'json' ? 'MCP tool JSON schema preview' : 'TypeScript interface preview'}
             >
               <code>{previewTab === 'json' ? schemaJson : tsInterface}</code>
@@ -463,7 +451,7 @@ export default function ToolSchemaBuilder() {
 
           {/* Valid badge */}
           {isValid && params.some(p => p.name.trim()) && (
-            <p className="text-[10px] text-emerald-500 flex items-center gap-1.5 px-1">
+            <p className="text-xs text-emerald-500 flex items-center gap-1.5 px-1">
               <Check size={10} aria-hidden="true" /> Schema is valid
             </p>
           )}

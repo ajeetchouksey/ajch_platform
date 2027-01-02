@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
 import {
   AgentRun, Chooser, Closing, Family, Faq, FlowLinks, Hero, Page, PriceList, Quiz, QuoteTile, Rows, Section, Strip, Tile, Tiles,
   type ChooserOption,
 } from '@aaryaai/brand/ui';
 import { trackEvent } from '@/lib/analytics';
-import { loadExamRegistry } from '@/lib/content-loader';
-import { readSkillUpResume } from '@/lib/skillup-resume';
+import { useResume } from '@/lib/useResume';
 import { FLOWS, LABS, SAMPLE_QUESTION } from './content';
 import { MostVisited } from './MostVisited';
 import { LandingFooter, LandingHeader } from './shell';
@@ -14,25 +12,9 @@ const NEEDS: ChooserOption[] = [
   { id: 'usecases', vertical: 'usecases', label: 'See a design I can copy', kicker: 'Use case, 10 steps', title: 'An insurance claims agent, step by step', text: 'It gathers the evidence and stops where a person has to decide.', flow: FLOWS.claims, action: { label: 'Open the design', href: '/usecases/insurance-claims-triage' } },
   { id: 'articles', vertical: 'articles', label: 'Set up Foundry right first time', kicker: 'Article, 8 minutes', title: 'Microsoft Foundry has two boundaries. Most teams only use one.', text: 'What each boundary protects, and when to split them.', art: 'microsoft-foundry-two-boundary-model', action: { label: 'Read it now', href: '/blog/microsoft-foundry-two-boundary-model' } },
   { id: 'labs', vertical: 'labs', label: 'Get my pilot approved', kicker: 'Lab, 1 h 25 min', title: 'Build the approval gate for an AI pilot', text: 'Write the people list, the checklist and the rules for going live.', art: 'labs', action: { label: 'Start the lab', href: LABS[0].href } },
-  { id: 'exams', vertical: 'exams', label: 'Pass an AI exam', kicker: 'Practice, with a sign-in', title: 'Practise for exams from Microsoft, GitHub and Anthropic', text: 'Short lessons, practice questions and a plan for your week.', art: 'exams', action: { label: 'Choose your exam', href: '/start/exams' } },
+  { id: 'exams', vertical: 'exams', label: 'Pass an AI exam', kicker: 'Practice, no account needed', title: 'Practise for exams from Microsoft, GitHub and Anthropic', text: 'Short lessons, practice questions and a plan for your week.', art: 'exams', action: { label: 'Choose your exam', href: '/start/exams' } },
   { id: 'roleprep', vertical: 'roleprep', label: 'Prepare for an AI interview', kicker: 'Role Prep', title: 'One question, answered at three levels', text: 'See what a strong answer sounds like for Tech, Tech Lead and Leadership.', art: 'articles', action: { label: 'Try a question', href: 'https://roleprep.aaryaai.dev' } },
 ];
-
-/** The exam this browser is part-way through, if any. */
-function useResume() {
-  const [resume, setResume] = useState<{ id: string; name: string } | null>(null);
-  useEffect(() => {
-    const found = readSkillUpResume();
-    if (!found) return;
-    loadExamRegistry()
-      .then((r) => {
-        const exam = r.exams.find((e) => e.id === found.id);
-        if (exam) setResume({ id: found.id, name: exam.shortTitle || exam.title });
-      })
-      .catch(() => {});
-  }, []);
-  return resume;
-}
 
 export function HomeLanding() {
   const resume = useResume();
@@ -42,7 +24,7 @@ export function HomeLanding() {
       <main id="main" tabIndex={-1}>
         <Hero title="Get your AI agent past the demo" lead="Designs, labs and practice questions from real Azure AI work, shared in the open so we can learn and improve them together."
           actions={[{ label: 'Choose where to start', href: '#start' }, { label: 'Look inside first', href: '#inside' }]}
-          note="Articles, designs and labs open without an account. Corrections are welcome.">
+          note="Everything opens without an account. Corrections are welcome.">
           <AgentRun title="Claims agent" label="Simulated, made-up claim"
             steps={['Read the accident report', 'Checked the policy covers it', 'Looked for signs of fraud', 'Prepared a recommendation']}
             decision={{
@@ -82,7 +64,7 @@ export function HomeLanding() {
           <Faq items={[
             { q: 'Why share this?', a: 'These are working notes from building AI on Azure, shared so nobody has to start from a blank page. Corrections and additions make them better.' },
             { q: 'Do the labs cost anything?', a: 'Three run in your own Azure account, and Azure bills you for what you use: under 50 cents each if you delete the resources afterwards. The fourth needs no Azure.' },
-            { q: 'Do I need an account?', a: 'Only for the practice exams, so your progress is kept. Everything else opens straight away.' },
+            { q: 'Do I need an account?', a: 'No. Articles, designs, labs, exams and tools all open straight away. Your exam progress is saved in the browser you use, so it does not follow you to another device.' },
             { q: 'Who writes this?', a: 'Ajeet Chouksey, a cloud and DevOps architect in Frankfurt.' },
             { q: 'What if something is out of date?', a: 'Articles show the date they were written. Three labs use Microsoft services that retire in spring 2027, and each one says so above.' },
           ]} />

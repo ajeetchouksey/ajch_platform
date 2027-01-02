@@ -4,7 +4,7 @@ import {
   FileText, Plus, Trash2, Copy, Check, Download, AlertCircle,
   ChevronDown, ChevronRight, Info, BookOpen, Sparkles,
   Hash, LayoutTemplate, Lightbulb, HelpCircle,
-  Brain, Database, CornerDownRight, Tag,
+  Brain, Database, Tag,
 } from 'lucide-react';
 import { countTokens } from '@/lib/tokenizer';
 import rawTemplates from '@/data/prompt-templates.json';
@@ -27,7 +27,6 @@ interface PromptTemplate {
   outputFormat: string;
   tone: string;
   chainOfThought?: boolean;
-  prefill?: string;
   examples: Example[];
 }
 
@@ -70,7 +69,6 @@ function assemblePrompt(
   outputFormat: string,
   tone: string,
   chainOfThought: boolean,
-  prefill: string,
   examples: ExampleItem[],
 ): string {
   const parts: string[] = [];
@@ -116,13 +114,7 @@ function assemblePrompt(
     parts.push(`<examples>\n${exBlocks}\n</examples>`);
   }
 
-  let result = parts.join('\n\n');
-
-  if (prefill.trim()) {
-    result += `\n\n${'─'.repeat(56)}\nPREFILL — start your first assistant turn with this text:\n${prefill.trim()}`;
-  }
-
-  return result;
+  return parts.join('\n\n');
 }
 
 // ─── TokenBadge ───────────────────────────────────────────────────────────────
@@ -134,7 +126,7 @@ function TokenBadge({ text }: { text: string }) {
     count > 500  ? 'text-blue-400 border-blue-500/30 bg-blue-500/10' :
                    'text-emerald-400 border-emerald-500/30 bg-emerald-500/10';
   return (
-    <span className={`inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full border ${color}`}>
+    <span className={`inline-flex items-center gap-1 text-xs font-mono px-2 py-0.5 rounded-full border ${color}`}>
       <Hash size={9} />
       {count.toLocaleString()} tokens
     </span>
@@ -147,7 +139,7 @@ function DocSection() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="glass-card glass-edge rounded-xl overflow-hidden">
+    <div className="ab-panel rounded-xl overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen(o => !o)}
@@ -158,7 +150,7 @@ function DocSection() {
         <div className="flex items-center gap-2">
           <BookOpen size={15} className="text-violet-400" aria-hidden="true" />
           <span className="text-sm font-medium text-slate-300">About this tool</span>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400">
+          <span className="text-xs px-2 py-0.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400">
             Why · What · How
           </span>
         </div>
@@ -169,13 +161,13 @@ function DocSection() {
       </button>
 
       {open && (
-        <div id="doc-section-body" className="px-5 pb-5 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-800/60">
+        <div id="doc-section-body" className="px-5 pb-5 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-700/60">
 
           {/* Why */}
           <div className="pt-4 space-y-2">
             <div className="flex items-center gap-2 text-amber-400">
               <Lightbulb size={14} />
-              <span className="text-xs font-semibold uppercase tracking-wide">Why it matters</span>
+              <span className="text-xs font-semibold">Why it matters</span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
               The system prompt is the single highest-leverage artefact in any LLM deployment.
@@ -193,7 +185,7 @@ function DocSection() {
           <div className="pt-4 space-y-2">
             <div className="flex items-center gap-2 text-blue-400">
               <Info size={14} />
-              <span className="text-xs font-semibold uppercase tracking-wide">What it does</span>
+              <span className="text-xs font-semibold">What it does</span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
               A guided form that assembles a production-ready system prompt from structured inputs:
@@ -222,7 +214,7 @@ function DocSection() {
           <div className="pt-4 space-y-2">
             <div className="flex items-center gap-2 text-emerald-400">
               <HelpCircle size={14} />
-              <span className="text-xs font-semibold uppercase tracking-wide">How to use it</span>
+              <span className="text-xs font-semibold">How to use it</span>
             </div>
             <ol className="text-xs text-slate-400 space-y-2 leading-relaxed list-none">
               {[
@@ -232,7 +224,7 @@ function DocSection() {
                 ['Export', 'Copy to clipboard or download as .txt. Paste directly into your Claude / GPT system prompt field.'],
               ].map(([step, desc], i) => (
                 <li key={step} className="flex items-start gap-2">
-                  <span className="shrink-0 w-4 h-4 rounded-full bg-slate-800 border border-slate-700 text-[9px] flex items-center justify-center text-slate-500 mt-0.5">
+                  <span className="shrink-0 w-4 h-4 rounded-full bg-slate-800 border border-slate-700 text-xs flex items-center justify-center text-slate-500 mt-0.5">
                     {i + 1}
                   </span>
                   <span><span className="text-slate-300 font-medium">{step}</span> — {desc}</span>
@@ -263,9 +255,9 @@ function ExampleRow({
   const outputId = `ex-asst-${example.id}`;
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900/40 p-3 space-y-2">
+    <div className="rounded-lg border border-slate-700 bg-slate-900/40 p-3 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] text-slate-500 font-mono">Example {index + 1}</span>
+        <span className="text-xs text-slate-500 font-mono">Example {index + 1}</span>
         <button
           type="button"
           onClick={onDelete}
@@ -276,7 +268,7 @@ function ExampleRow({
         </button>
       </div>
       <div className="space-y-1.5">
-        <label htmlFor={inputId} className="text-[10px] text-blue-400 uppercase tracking-wide font-semibold">User</label>
+        <label htmlFor={inputId} className="text-xs text-blue-400 font-semibold">User</label>
         <textarea
           id={inputId}
           rows={2}
@@ -288,7 +280,7 @@ function ExampleRow({
         />
       </div>
       <div className="space-y-1.5">
-        <label htmlFor={outputId} className="text-[10px] text-emerald-400 uppercase tracking-wide font-semibold">Assistant</label>
+        <label htmlFor={outputId} className="text-xs text-emerald-400 font-semibold">Assistant</label>
         <textarea
           id={outputId}
           rows={3}
@@ -314,14 +306,13 @@ export default function SystemPromptBuilder() {
   const [outputFormat, setOutputFormat] = useState('');
   const [tone, setTone] = useState('professional');
   const [chainOfThought, setChainOfThought] = useState(false);
-  const [prefill, setPrefill] = useState('');
   const [examples, setExamples] = useState<ExampleItem[]>([]);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
   const [previewOpen, setPreviewOpen] = useState(true);
 
   const assembled = useMemo(
-    () => assemblePrompt(role, persona, context, constraints, outputFormat, tone, chainOfThought, prefill, examples),
-    [role, persona, context, constraints, outputFormat, tone, chainOfThought, prefill, examples],
+    () => assemblePrompt(role, persona, context, constraints, outputFormat, tone, chainOfThought, examples),
+    [role, persona, context, constraints, outputFormat, tone, chainOfThought, examples],
   );
 
   // ── Template loader ────────────────────────────────────────────────────────
@@ -340,7 +331,6 @@ export default function SystemPromptBuilder() {
     setOutputFormat(t.outputFormat);
     setTone(t.tone);
     setChainOfThought(t.chainOfThought ?? false);
-    setPrefill(t.prefill ?? '');
     setExamples(t.examples.map(e => ({ id: genId(), ...e })));
   }, []);
 
@@ -399,7 +389,6 @@ export default function SystemPromptBuilder() {
       outputFormat,
       tone,
       chainOfThought,
-      prefill,
       examples: examples.map(({ input, output }) => ({ input, output })),
       assembled,
     };
@@ -412,39 +401,21 @@ export default function SystemPromptBuilder() {
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 100);
-  }, [role, persona, context, constraints, outputFormat, tone, chainOfThought, prefill, examples, assembled]);
+  }, [role, persona, context, constraints, outputFormat, tone, chainOfThought, examples, assembled]);
 
   return (
-    <div className="space-y-6 max-w-6xl mx-auto">
+    <div className="space-y-6">
 
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p className="page-eyebrow">AI Tools</p>
-          <h1 className="text-2xl font-bold tracking-tight">
-            System Prompt <span className="heading-gradient">Builder</span>
-          </h1>
-          <p className="text-slate-400 text-sm mt-1 max-w-xl">
-            Assemble production-ready system prompts from guided fields. Live preview, token count, and export.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[10px] px-2 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold uppercase tracking-wide">
-            Live
-          </span>
-          <span className="text-[10px] px-2 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-500 uppercase tracking-wide">
-            Client-only · No API key
-          </span>
-        </div>
-      </div>
+
 
       {/* Doc section */}
       <DocSection />
 
       {/* Template picker */}
-      <div className="glass-card glass-edge rounded-xl p-4">
+      <div className="ab-panel rounded-xl p-4">
         <div className="flex items-center gap-2 mb-3">
           <LayoutTemplate size={14} className="text-violet-400" aria-hidden="true" />
-          <span className="text-xs font-semibold text-slate-300 uppercase tracking-wide" id="template-group-label">Templates</span>
+          <span className="text-xs font-semibold text-slate-300" id="template-group-label">Templates</span>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-labelledby="template-group-label">
           {TEMPLATES.map(t => (
@@ -460,7 +431,7 @@ export default function SystemPromptBuilder() {
               }`}
             >
               <span className="text-xs font-medium">{t.label}</span>
-              <span className="text-[10px] text-slate-500 mt-0.5">{t.description}</span>
+              <span className="text-xs text-slate-500 mt-0.5">{t.description}</span>
             </button>
           ))}
         </div>
@@ -473,12 +444,12 @@ export default function SystemPromptBuilder() {
         <div className="lg:col-span-3 space-y-4">
 
           {/* Role */}
-          <div className="glass-card glass-edge rounded-xl p-4 space-y-2">
-            <label htmlFor="role-input" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400 uppercase tracking-wide">
+          <div className="ab-panel rounded-xl p-4 space-y-2">
+            <label htmlFor="role-input" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400">
               <Sparkles size={12} aria-hidden="true" />
               Role
             </label>
-            <p id="role-hint" className="text-[11px] text-slate-500">What the model IS. Short noun phrase. e.g. "Senior TypeScript Engineer"</p>
+            <p id="role-hint" className="text-xs text-slate-500">What the model IS. Short noun phrase. e.g. "Senior TypeScript Engineer"</p>
             <input
               id="role-input"
               type="text"
@@ -492,12 +463,12 @@ export default function SystemPromptBuilder() {
           </div>
 
           {/* Persona */}
-          <div className="glass-card glass-edge rounded-xl p-4 space-y-2">
-            <label htmlFor="persona-input" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400 uppercase tracking-wide">
+          <div className="ab-panel rounded-xl p-4 space-y-2">
+            <label htmlFor="persona-input" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400">
               <FileText size={12} aria-hidden="true" />
               Persona
             </label>
-            <p id="persona-hint" className="text-[11px] text-slate-500">Background, expertise, and behavioural style. 1–3 sentences.</p>
+            <p id="persona-hint" className="text-xs text-slate-500">Background, expertise, and behavioural style. 1–3 sentences.</p>
             <textarea
               id="persona-input"
               rows={3}
@@ -511,15 +482,15 @@ export default function SystemPromptBuilder() {
           </div>
 
           {/* Context */}
-          <div className="glass-card glass-edge rounded-xl p-4 space-y-2">
-            <label htmlFor="context-input" className="flex items-center gap-2 text-xs font-semibold text-violet-400 uppercase tracking-wide">
+          <div className="ab-panel rounded-xl p-4 space-y-2">
+            <label htmlFor="context-input" className="flex items-center gap-2 text-xs font-semibold text-violet-400">
               <Database size={12} aria-hidden="true" />
               Context
-              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold normal-case tracking-normal">
+              <span className="text-xs px-1.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold">
                 Claude best practice
               </span>
             </label>
-            <p id="context-hint" className="text-[11px] text-slate-500">
+            <p id="context-hint" className="text-xs text-slate-500">
               Background knowledge, documents, or situational info the model needs <em>before</em> it acts.
               Use <code className="text-violet-400 bg-slate-800 px-1 rounded">{'{{PLACEHOLDER}}'}</code> for dynamic runtime values.
             </p>
@@ -536,17 +507,17 @@ export default function SystemPromptBuilder() {
           </div>
 
           {/* Constraints */}
-          <div className="glass-card glass-edge rounded-xl p-4 space-y-3">
+          <div className="ab-panel rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span id="constraints-label" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400 uppercase tracking-wide">
+              <span id="constraints-label" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400">
                 <FileText size={12} aria-hidden="true" />
                 Constraints
               </span>
-              <span className="text-[10px] text-slate-600" aria-live="polite">
+              <span className="text-xs text-slate-600" aria-live="polite">
                 {constraints.filter(c => c.value.trim()).length} active
               </span>
             </div>
-            <p id="constraints-hint" className="text-[11px] text-slate-500">Hard rules the model must never break. One per line.</p>
+            <p id="constraints-hint" className="text-xs text-slate-500">Hard rules the model must never break. One per line.</p>
             <div className="space-y-2" role="list" aria-labelledby="constraints-label" aria-describedby="constraints-hint">
               {constraints.map((c, i) => (
                 <div key={c.id} role="listitem" className="flex gap-2">
@@ -582,12 +553,12 @@ export default function SystemPromptBuilder() {
 
           {/* Output Format + Tone */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="sm:col-span-2 glass-card glass-edge rounded-xl p-4 space-y-2">
-              <label htmlFor="output-format-input" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400 uppercase tracking-wide">
+            <div className="sm:col-span-2 ab-panel rounded-xl p-4 space-y-2">
+              <label htmlFor="output-format-input" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400">
                 <FileText size={12} aria-hidden="true" />
                 Output Format
               </label>
-              <p id="output-format-hint" className="text-[11px] text-slate-500">Describe the shape of every response. e.g. "Code block followed by explanation"</p>
+              <p id="output-format-hint" className="text-xs text-slate-500">Describe the shape of every response. e.g. "Code block followed by explanation"</p>
               <textarea
                 id="output-format-input"
                 rows={3}
@@ -600,12 +571,12 @@ export default function SystemPromptBuilder() {
               />
             </div>
 
-            <div className="glass-card glass-edge rounded-xl p-4 space-y-2">
-              <label htmlFor="tone-select" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400 uppercase tracking-wide">
+            <div className="ab-panel rounded-xl p-4 space-y-2">
+              <label htmlFor="tone-select" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400">
                 <FileText size={12} aria-hidden="true" />
                 Tone
               </label>
-              <p id="tone-hint" className="text-[11px] text-slate-500">Register and communication style</p>
+              <p id="tone-hint" className="text-xs text-slate-500">Register and communication style</p>
               <select
                 id="tone-select"
                 value={tone}
@@ -621,16 +592,14 @@ export default function SystemPromptBuilder() {
             </div>
           </div>
 
-          {/* Chain of Thought + Prefill row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
+          <div>
             {/* Chain of Thought */}
-            <div className="glass-card glass-edge rounded-xl p-4 space-y-3">
+            <div className="ab-panel rounded-xl p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-2 text-xs font-semibold text-violet-400 uppercase tracking-wide">
+                <span className="flex items-center gap-2 text-xs font-semibold text-violet-400">
                   <Brain size={12} aria-hidden="true" />
                   Chain of Thought
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold normal-case tracking-normal">
+                  <span className="text-xs px-1.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold">
                     Claude best practice
                   </span>
                 </span>
@@ -649,50 +618,25 @@ export default function SystemPromptBuilder() {
                   }`} aria-hidden="true" />
                 </button>
               </div>
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 Adds a <code className="text-violet-400 bg-slate-800 px-1 rounded">&lt;thinking_mode&gt;</code> block instructing
                 Claude to reason step by step before answering. Improves accuracy on complex tasks.
               </p>
             </div>
-
-            {/* Prefill */}
-            <div className="glass-card glass-edge rounded-xl p-4 space-y-2">
-              <label htmlFor="prefill-input" className="flex items-center gap-2 text-xs font-semibold text-violet-400 uppercase tracking-wide">
-                <CornerDownRight size={12} aria-hidden="true" />
-                Prefill
-                <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 font-semibold normal-case tracking-normal">
-                  Claude best practice
-                </span>
-              </label>
-              <p id="prefill-hint" className="text-[11px] text-slate-500">
-                Text to begin the first assistant turn. Forces output format.
-                e.g. <code className="text-violet-400 bg-slate-800 px-1 rounded">{`{`}</code> for JSON, <code className="text-violet-400 bg-slate-800 px-1 rounded">&lt;thinking&gt;</code> for CoT.
-              </p>
-              <input
-                id="prefill-input"
-                type="text"
-                value={prefill}
-                onChange={e => setPrefill(e.target.value)}
-                placeholder='e.g. { or <thinking> or Here is the analysis:'
-                aria-describedby="prefill-hint"
-                className="w-full bg-slate-800/60 border border-slate-700/50 rounded-lg px-3 py-2.5 text-sm text-slate-300
-                  placeholder-slate-600 focus:outline-none focus:border-violet-500/50 transition-colors font-mono"
-              />
-            </div>
           </div>
 
           {/* Few-shot Examples */}
-          <div className="glass-card glass-edge rounded-xl p-4 space-y-3">
+          <div className="ab-panel rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <span id="examples-label" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400 uppercase tracking-wide">
+              <span id="examples-label" className="flex items-center gap-1.5 text-xs font-semibold text-violet-400">
                 <FileText size={12} aria-hidden="true" />
                 Few-shot Examples
               </span>
-              <span className="text-[10px] text-slate-600" aria-live="polite">
+              <span className="text-xs text-slate-600" aria-live="polite">
                 {examples.length} example{examples.length !== 1 ? 's' : ''}
               </span>
             </div>
-            <p id="examples-hint" className="text-[11px] text-slate-500">
+            <p id="examples-hint" className="text-xs text-slate-500">
               Show the model exactly what a good response looks like. 1–3 examples is usually optimal.
             </p>
             {examples.map((ex, i) => (
@@ -720,8 +664,8 @@ export default function SystemPromptBuilder() {
           <div className="sticky top-20 space-y-3">
 
             {/* Preview header */}
-            <div className="glass-card glass-edge rounded-xl overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800/60">
+            <div className="ab-panel rounded-xl overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-700/60">
                 <button
                   type="button"
                   onClick={() => setPreviewOpen(o => !o)}
@@ -746,7 +690,7 @@ export default function SystemPromptBuilder() {
                     </pre>
                   ) : (
                     <div className="flex flex-col items-center justify-center py-8 text-center">
-                      <FileText size={28} className="text-slate-700 mb-3" />
+                      <FileText size={28} className="text-slate-600 mb-3" />
                       <p className="text-xs text-slate-600">Fill in any field to see your prompt assembled here</p>
                     </div>
                   )}
@@ -755,8 +699,8 @@ export default function SystemPromptBuilder() {
             </div>
 
             {/* Export actions */}
-            <div className="glass-card glass-edge rounded-xl p-4 space-y-3">
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Export</p>
+            <div className="ab-panel rounded-xl p-4 space-y-3">
+              <p className="text-xs font-semibold text-slate-400">Export</p>
               <div className="flex flex-col gap-2">
                 <button
                   type="button"
@@ -764,7 +708,7 @@ export default function SystemPromptBuilder() {
                   disabled={!assembled}
                   className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-sm font-medium
                     bg-violet-600 hover:bg-violet-500 disabled:bg-slate-800 disabled:text-slate-600
-                    text-white transition-all duration-150 disabled:cursor-not-allowed"
+                    text-slate-200 transition-all duration-150 disabled:cursor-not-allowed"
                 >
                   {copyState === 'copied' && <Check size={14} className="text-emerald-400" aria-hidden="true" />}
                   {copyState === 'error'  && <AlertCircle size={14} className="text-red-400" aria-hidden="true" />}
@@ -797,19 +741,19 @@ export default function SystemPromptBuilder() {
                 </div>
               </div>
               {assembled && (
-                <p className="text-[10px] text-slate-600 text-center">
+                <p className="text-xs text-slate-600 text-center">
                   Paste directly into the system prompt field in Claude.ai, the API, or your IDE plugin.
                 </p>
               )}
             </div>
 
             {/* Best Practices */}
-            <div className="rounded-xl overflow-hidden bg-violet-950/20 border border-violet-800/20">
+            <div className="rounded-xl overflow-hidden bg-slate-900">
               <div className="px-4 py-3 flex items-center gap-2">
                 <Tag size={12} className="text-violet-400" aria-hidden="true" />
-                <span className="text-[11px] font-semibold text-violet-300 uppercase tracking-wide">Claude best practices</span>
+                <span className="text-xs font-semibold text-violet-300">Claude best practices</span>
               </div>
-              <div className="divide-y divide-violet-800/20">
+              <div className="divide-y divide-slate-700">
                 {([
                   [
                     '🏷️ XML tags',
@@ -824,8 +768,8 @@ export default function SystemPromptBuilder() {
                     'Enable Chain of Thought for multi-step reasoning. Claude\'s accuracy on complex tasks increases significantly when forced to think before answering.',
                   ],
                   [
-                    '↵ Prefill',
-                    'Prefilling the assistant turn (e.g. \'{\' for JSON, \'<thinking>\' for CoT) is the most reliable way to enforce output format — more so than instructions alone.',
+                    '↵ Output format',
+                    'Say exactly what the answer should look like. When code reads the answer, use structured outputs in the API. Claude 4.6 and later return an error if you start the answer for them (prefill).',
                   ],
                   [
                     '📏 Token budget',
@@ -833,8 +777,8 @@ export default function SystemPromptBuilder() {
                   ],
                 ] as [string, string][]).map(([title, body]) => (
                   <div key={title} className="px-4 py-2.5 space-y-0.5">
-                    <p className="text-[10px] font-semibold text-slate-300">{title}</p>
-                    <p className="text-[10px] text-slate-500 leading-relaxed">{body}</p>
+                    <p className="text-xs font-semibold text-slate-300">{title}</p>
+                    <p className="text-xs text-slate-500 leading-relaxed">{body}</p>
                   </div>
                 ))}
               </div>
@@ -845,8 +789,8 @@ export default function SystemPromptBuilder() {
       </div>
 
       {/* Related tools */}
-      <div className="border-t border-slate-800/60 pt-6">
-        <p className="text-xs text-slate-600 uppercase tracking-wide font-semibold mb-3">Related tools</p>
+      <div className="border-t border-slate-700/60 pt-6">
+        <p className="text-xs text-slate-600 font-semibold mb-3">Related tools</p>
         <div className="flex flex-wrap gap-3">
           <Link
             to="/tools/token-counter"

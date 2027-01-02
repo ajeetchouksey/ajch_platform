@@ -1,27 +1,26 @@
 /**
  * Build-time RSS 2.0 feed generator (GAP-6 increment 2).
- * Reads:  blog/index.json — from the CDN-promoted vertical repo if
- *         content-manifest.json has a `blog` entry, else the local
- *         public/content/blog/index.json (pre-migration fallback).
+ * Reads:  blog/index.json, see scripts/lib/content-sources.mjs
  * Writes: public/rss.xml
  * Also copies content-manifest.json into public/ — see copyManifestToPublic().
  * Usage:  node scripts/generate-rss.mjs
  */
-import { readFileSync, writeFileSync, existsSync, copyFileSync } from 'fs';
+import { writeFileSync, existsSync, copyFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { loadBlogIndex } from './lib/content-sources.mjs';
+import brand from '../src/data/brand.json' with { type: 'json' };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 
 const BASE_URL = 'https://aaryaai.dev';
 const CONTENT_MANIFEST_PATH = join(ROOT, 'content-manifest.json');
-const LOCAL_MANIFEST_PATH = join(ROOT, 'public', 'content', 'blog', 'index.json');
 const OUTPUT_PATH = join(ROOT, 'public', 'rss.xml');
 
 // content-manifest.json lives at the repo root (source of truth for the
-// promote-content PR flow, CODEOWNERS, and this build's own manifest reads
-// below) — but Vite only publishes public/ to the live site, so the browser's
+// promote-content PR flow, CODEOWNERS, and this build's own manifest
+// reads) — but Vite only publishes public/ to the live site, so the browser's
 // runtime fetch('/content-manifest.json') in src/lib/content-manifest.ts was
 // silently 404ing in production the whole time this file has existed. That
 // was masked as long as un-migrated verticals' local public/content/{x}/
@@ -53,36 +52,7 @@ function toRfc822(isoDate) {
   return new Date(isoDate + 'T00:00:00Z').toUTCString();
 }
 
-// --- Resolve & read blog manifest ---------------------------------------------
-// Mirrors src/lib/content-manifest.ts's resolution rule (manifest repo+sha wins,
-// else local path) — reimplemented here since that module is browser-oriented
-// (import.meta.env/window) and this script runs in a plain Node build step.
-async function loadBlogManifest() {
-  if (existsSync(CONTENT_MANIFEST_PATH)) {
-    const manifest = JSON.parse(readFileSync(CONTENT_MANIFEST_PATH, 'utf-8'));
-    const blog = manifest.blog;
-    if (blog?.repo && blog?.sha) {
-      const baseUrl = (blog.baseUrl ?? 'https://cdn.jsdelivr.net/gh').replace(/\/$/, '');
-      const url = `${baseUrl}/${blog.repo}@${blog.sha}/content/blog/index.json`;
-      const res = await fetch(url);
-      if (!res.ok) {
-        console.error(`[rss] ERROR: could not fetch ${url} — HTTP ${res.status}`);
-        process.exit(1);
-      }
-      return res.json();
-    }
-  }
-
-  try {
-    return JSON.parse(readFileSync(LOCAL_MANIFEST_PATH, 'utf-8'));
-  } catch (err) {
-    console.error(`[rss] ERROR: could not read ${LOCAL_MANIFEST_PATH}`);
-    console.error(err.message);
-    process.exit(1);
-  }
-}
-
-const manifest = await loadBlogManifest();
+const manifest = await loadBlogIndex();
 
 // Security: validate slug before embedding in URLs — slugs must be URL-safe
 // and contain no XML-special characters.
@@ -121,7 +91,7 @@ const items = posts
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Aarya — My AI Learning Hub</title>
+    <title>${xmlEscape(brand.fullName)}</title>
     <link>${BASE_URL}</link>
     <description>AI learning resources, exam prep, and engineering insights</description>
     <language>en-gb</language>

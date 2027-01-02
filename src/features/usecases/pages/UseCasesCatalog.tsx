@@ -1,260 +1,97 @@
-import { useEffect, useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Building2 } from 'lucide-react';
-import { loadAllUseCases, loadWrittenUseCaseIds, type AnyUseCase } from '@/lib/content-loader';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Flow, Rows, Section } from '@aaryaai/brand/ui';
+import { loadAllUseCases, loadUseCaseById, loadWrittenUseCaseIds, type AnyUseCase } from '@/lib/content-loader';
 import { useMeta } from '@/lib/useMeta';
-import { GlassCard, Badge } from '@/components/ui';
-import {
-  VERTICAL_LABEL,
-  VERTICAL_ACCENT,
-  PATTERN_LABEL,
-  PATTERN_BADGE,
-  ALL_PATTERNS,
-  ALL_VERTICALS,
-} from '../usecases-constants';
+import { PageMessage, SiteShell } from '@/features/site/SiteShell';
+import { flowOf, PATTERN_LABEL, PERSON_DECIDES, VERTICAL_LABEL } from '../usecases-constants';
 
-// ─── Component ───────────────────────────────────────────────────────────────
+const problemOf = (u: AnyUseCase) => ('problem' in u ? u.problem : '');
+
+async function loadCases() {
+  const [all, writtenIds] = await Promise.all([loadAllUseCases(), loadWrittenUseCaseIds()]);
+  // A few written cases are only a title in the summary file; their own file has the text.
+  const written = await Promise.all(all.filter((u) => writtenIds.has(u.id)).map(async (u) => (problemOf(u) ? u : await loadUseCaseById(u.id).catch(() => null) ?? u)));
+  return { written, planned: all.filter((u) => !writtenIds.has(u.id)) };
+}
+
+function Row({ useCase: u }: { useCase: AnyUseCase }) {
+  const decides = PERSON_DECIDES[u.id];
+  return (
+    <li className="ab-row" data-vertical="usecases">
+      <div className="aa-light ab-thumb ab-flow"><Flow steps={flowOf(u)} /></div>
+      <div>
+        <p className="ab-label">{VERTICAL_LABEL[u.vertical] ?? u.vertical}</p>
+        <h3><Link to={`/usecases/${u.id}`}>{u.title}</Link></h3>
+        {problemOf(u) && <p className="ab-clamp">{problemOf(u)}</p>}
+        {decides && <p className="ab-person">A person decides at step {decides.join(' and ')}</p>}
+      </div>
+    </li>
+  );
+}
+
+function Filter({ label, value, options, onChange }: { label: string; value: string; options: [string, string][]; onChange: (v: string) => void }) {
+  return (
+    <label>{label}
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">All</option>
+        {options.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+      </select>
+    </label>
+  );
+}
+
+const byName = (a: [string, string], b: [string, string]) => a[1].localeCompare(b[1]);
 
 export default function UseCasesCatalog() {
+  const [cases, setCases] = useState<Awaited<ReturnType<typeof loadCases>> | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const industry = params.get('industry') ?? '';
+  const pattern = params.get('pattern') ?? '';
+
   useMeta({
-    title: 'AI Use Cases · Aarya',
-    description:
-      'Worked enterprise AI agent use cases: the problem, the architecture, the workflow and where it fails. Filter by industry or agentic pattern.',
+    title: 'Enterprise AI use cases',
+    description: 'Worked designs for AI agents in real companies: the problem, the architecture, each step, who decides, and where it fails.',
   });
 
-  const [useCases, setUseCases] = useState<AnyUseCase[]>([]);
-  const [writtenIds, setWrittenIds] = useState<Set<string>>(new Set());
-  const [error, setError] = useState<string | null>(null);
+  useEffect(() => { loadCases().then(setCases).catch(() => setFailed(true)); }, []);
 
-  const [activeVertical, setActiveVertical] = useState<string | null>(null);
-  const [activePattern, setActivePattern] = useState<string | null>(null);
+  if (!cases) return <SiteShell section="/usecases"><PageMessage>{failed ? 'The use cases didn’t load. Check your connection and reload the page.' : 'Loading the use cases…'}</PageMessage></SiteShell>;
 
-  useEffect(() => {
-    Promise.all([loadAllUseCases(), loadWrittenUseCaseIds()])
-      .then(([cases, written]) => {
-        setUseCases(cases);
-        setWrittenIds(written);
-      })
-      .catch(() => setError('Could not load use cases.'));
-  }, []);
-
-  const filtered = useMemo(() => {
-    return useCases.filter((u) => {
-      if (activeVertical && u.vertical !== activeVertical) return false;
-      if (activePattern && !u.patterns.includes(activePattern)) return false;
-      return true;
-    });
-  }, [useCases, activeVertical, activePattern]);
-
-  const written = filtered.filter((u) => writtenIds.has(u.id));
-  const planned = filtered.filter((u) => !writtenIds.has(u.id));
-  const writtenTotal = useCases.filter((u) => writtenIds.has(u.id)).length;
-
-  function toggle<T>(current: T | null, val: T, set: (v: T | null) => void) {
-    set(current === val ? null : val);
-  }
+  const set = (key: string, value: string) => setParams((p) => { if (value) p.set(key, value); else p.delete(key); return p; }, { replace: true, preventScrollReset: true });
+  const shown = cases.written.filter((u) => (!industry || u.vertical === industry) && (!pattern || u.patterns.includes(pattern)));
+  const industries = [...new Set(cases.written.map((u) => u.vertical))].map((v): [string, string] => [v, VERTICAL_LABEL[v] ?? v]).sort(byName);
+  const patterns = Object.entries(PATTERN_LABEL).filter(([p]) => cases.written.some((u) => u.patterns.includes(p))).sort(byName);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-
-      {/* ── Page header ───────────────────────────────────────────────────── */}
-      <div className="mb-8">
-        {/* Icon + eyebrow */}
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: 'rgba(56,189,248,0.12)', border: '1px solid rgba(56,189,248,0.28)' }}>
-            <Building2 size={18} style={{ color: '#38bdf8' }} />
-          </div>
-          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-slate-500">
-            Enterprise · AI Use Cases
-          </p>
-        </div>
-
-        {/* Title with gradient accent */}
-        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-[1.06] mb-3">
-          Enterprise{' '}
-          <span style={{ background: 'linear-gradient(100deg, #38bdf8 0%, #a78bfa 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-            AI Use Cases
-          </span>.
-        </h1>
-
-        <p className="text-sm text-slate-400 leading-relaxed mb-5 max-w-xl">
-          Each one covers the problem, the architecture, the workflow and where it fails. Topics start from Stack AI's use-case guide.
-        </p>
-
-        {/* Stats row */}
-        <div className="flex flex-wrap items-center text-xs">
-          {[
-            { value: `${writtenTotal}`, label: 'written',        color: '#38bdf8' },
-            { value: `${useCases.length - writtenTotal}`, label: 'planned', color: '#94a3b8' },
-            { value: `${ALL_VERTICALS.length}`,            label: 'verticals',        color: '#a78bfa' },
-            { value: `${ALL_PATTERNS.length}`,             label: 'agentic patterns', color: '#34d399' },
-          ].map(({ value, label, color }, i) => (
-            <div key={label} className="flex items-center">
-              {i > 0 && <span className="mx-3.5" style={{ color: 'rgba(71,85,105,0.40)' }}>|</span>}
-              <span className="font-black" style={{ color }}>{value}</span>
-              <span className="text-slate-600 ml-1.5">{label}</span>
-            </div>
-          ))}
+    <SiteShell section="/usecases">
+      <div className="aa-wrap ab-head">
+        <h1>Start from a design, not a blank page</h1>
+        <div>
+          <p className="aa-lead">Each one shows the problem, every step, who decides, and where it fails.</p>
+          <form onSubmit={(e) => e.preventDefault()} className="ab-filters">
+            <Filter label="Industry" value={industry} options={industries} onChange={(v) => set('industry', v)} />
+            <Filter label="How it works" value={pattern} options={patterns} onChange={(v) => set('pattern', v)} />
+          </form>
         </div>
       </div>
-
-      {/* ── Vertical filter ───────────────────────────────────────────────── */}
-      <div className="mb-3">
-        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-600 mb-2">By Vertical</p>
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            onClick={() => setActiveVertical(null)}
-            className="px-3 py-1 rounded-full text-[10px] font-bold border transition-all duration-150"
-            style={{
-              background: activeVertical === null ? 'rgba(56,189,248,0.14)' : 'rgba(15,23,42,0.60)',
-              color: activeVertical === null ? '#38bdf8' : '#64748b',
-              borderColor: activeVertical === null ? 'rgba(56,189,248,0.40)' : 'rgba(71,85,105,0.22)',
-            }}
-          >
-            All
-          </button>
-          {ALL_VERTICALS.map((v) => (
-            <button
-              key={v}
-              onClick={() => toggle(activeVertical, v, setActiveVertical)}
-              className="px-3 py-1 rounded-full text-[10px] font-bold border transition-all duration-150"
-              style={{
-                background: activeVertical === v ? 'rgba(56,189,248,0.14)' : 'rgba(15,23,42,0.60)',
-                color: activeVertical === v ? '#38bdf8' : '#64748b',
-                borderColor: activeVertical === v ? 'rgba(56,189,248,0.40)' : 'rgba(71,85,105,0.22)',
-              }}
-            >
-              {VERTICAL_LABEL[v]}
-            </button>
-          ))}
-        </div>
+      <div className="aa-wrap ab-list">
+        <p className="ab-count" role="status">{shown.length === 0 ? 'No design matches both choices yet.' : `${shown.length} ${shown.length === 1 ? 'design' : 'designs'}`}</p>
+        <ul>{shown.map((u) => <Row key={u.id} useCase={u} />)}</ul>
       </div>
-
-      {/* ── Pattern filter ────────────────────────────────────────────────── */}
-      <div className="mb-8">
-        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-600 mb-2">By Pattern</p>
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            onClick={() => setActivePattern(null)}
-            className="px-3 py-1 rounded-full text-[10px] font-bold border transition-all duration-150"
-            style={{
-              background: activePattern === null ? 'rgba(167,139,250,0.14)' : 'rgba(15,23,42,0.60)',
-              color: activePattern === null ? '#a78bfa' : '#64748b',
-              borderColor: activePattern === null ? 'rgba(167,139,250,0.40)' : 'rgba(71,85,105,0.22)',
-            }}
-          >
-            All
-          </button>
-          {ALL_PATTERNS.map((p) => (
-            <button
-              key={p}
-              onClick={() => toggle(activePattern, p, setActivePattern)}
-              className="px-3 py-1 rounded-full text-[10px] font-bold border transition-all duration-150"
-              style={{
-                background: activePattern === p ? 'rgba(167,139,250,0.14)' : 'rgba(15,23,42,0.60)',
-                color: activePattern === p ? '#a78bfa' : '#64748b',
-                borderColor: activePattern === p ? 'rgba(167,139,250,0.40)' : 'rgba(71,85,105,0.22)',
-              }}
-            >
-              {PATTERN_LABEL[p]}
-            </button>
-          ))}
+      {cases.planned.length > 0 && (
+        <div className="aa-wrap ab-topic ab-planned">
+          <div><h2>Planned</h2><p>Not written yet. These are the topics on the list.</p></div>
+          <ul className="ab-old">{cases.planned.map((u) => <li key={u.id}>{u.title}<span>{VERTICAL_LABEL[u.vertical] ?? u.vertical}</span></li>)}</ul>
         </div>
-      </div>
-
-      {error && <p className="text-sm text-rose-300 mb-6">{error}</p>}
-
-      {/* Results count */}
-      {(activeVertical || activePattern) && (
-        <p className="text-xs text-slate-500 mb-4">
-          Showing {written.length} written and {planned.length} planned
-        </p>
       )}
-
-      {/* Card grid */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {written.map((uc) => {
-          const accent = VERTICAL_ACCENT[uc.vertical] ?? 'slate';
-          const problem = 'problem' in uc ? (uc as { problem: string }).problem : '';
-          return (
-            <Link key={uc.id} to={`/usecases/${uc.id}`} className="block group">
-              <GlassCard
-                accent={accent}
-                className="p-5 h-full flex flex-col transition-transform duration-300 group-hover:-translate-y-1"
-                border="border-slate-700/40"
-              >
-                {/* Vertical + pattern badges */}
-                <div className="flex flex-wrap items-center gap-1.5 mb-3">
-                  <Badge
-                    label={VERTICAL_LABEL[uc.vertical] ?? uc.vertical}
-                    variant={accent}
-                    size="xs"
-                    uppercase
-                  />
-                  {uc.patterns.slice(0, 1).map((p) => (
-                    <Badge
-                      key={p}
-                      label={PATTERN_LABEL[p] ?? p}
-                      variant={PATTERN_BADGE[p] ?? 'slate'}
-                      size="xs"
-                    />
-                  ))}
-                </div>
-
-                {/* Title */}
-                <h3 className="text-sm font-black text-slate-100 leading-snug mb-2">
-                  {uc.title}
-                </h3>
-
-                {/* Problem teaser */}
-                {problem && (
-                  <p className="text-xs text-slate-400 leading-relaxed line-clamp-2 flex-1">
-                    {problem}
-                  </p>
-                )}
-
-                <div className="mt-4 flex items-center gap-1 text-[11px] font-semibold transition-colors"
-                  style={{ color: '#64748b' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#38bdf8')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#64748b')}
-                >
-                  <span>View details</span>
-                  <ArrowRight size={11} />
-                </div>
-              </GlassCard>
-            </Link>
-          );
-        })}
-      </div>
-
-      {filtered.length === 0 && !error && (
-        <p className="text-sm text-slate-500 mt-8">No use cases match the selected filters.</p>
-      )}
-
-      {/* Planned — listed honestly as titles, not dressed up as finished pages */}
-      {planned.length > 0 && (
-        <section className="mt-12">
-          <h2 className="text-base font-bold text-slate-200 mb-1">Planned</h2>
-          <p className="text-sm text-slate-400 mb-4">Not written yet. These are the topics on the list.</p>
-          <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-            {planned.map((uc) => (
-              <li key={uc.id} className="text-sm text-slate-400">
-                {uc.title}
-                <span className="text-slate-500"> · {VERTICAL_LABEL[uc.vertical] ?? uc.vertical}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* Source attribution */}
-      <p className="mt-12 text-xs text-slate-600 text-center">
-        Based on{' '}
-        <span className="text-slate-500">
-          Stack AI — AI Agents: 100+ Use Cases Transforming Enterprises
-        </span>
-      </p>
-    </div>
+      <Section title="Built one of these?" split>
+        <Rows items={[
+          { title: 'Correct a design, or add yours', text: 'Open an issue on the use cases repository on GitHub.', href: 'https://github.com/ajeetchouksey/ajch_ai_usecases/issues' },
+        ]} />
+        <p className="ab-source">Topics started from Stack AI’s guide “AI Agents: 100+ Use Cases Transforming Enterprises”.</p>
+      </Section>
+    </SiteShell>
   );
 }

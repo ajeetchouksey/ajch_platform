@@ -1,47 +1,21 @@
 {
   "name": "Ajeet Kumar Chouksey",
   "title": "AI-Driven Cloud & DevOps Architect",
-  "tagline": "Transforming software delivery through intelligent automation",
-  "avatar": "https://avatars.githubusercontent.com/u/107052100?v=4",
+  "avatar": "https://avatars.githubusercontent.com/u/107052100?v=4&s=480",
   "location": "Frankfurt, Germany",
-  "bio": "Cloud Solution Architect and DevOps Engineer with 18+ years of experience specializing in building next-generation, AI-powered DevOps workflows. Creator of intelligent automation frameworks that combine Infrastructure as Code with autonomous AI agents to accelerate software delivery while ensuring security, compliance, and cost optimization.",
+  "bio": "Ajeet Chouksey is a cloud solution architect and DevOps engineer with more than 18 years of experience. Ajeet combines infrastructure as code with AI agents, so that teams deliver software faster and keep security, compliance and cost under control.",
   "links": [
     {
       "label": "GitHub",
-      "url": "https://github.com/ajeetchouksey",
-      "icon": "github"
+      "url": "https://github.com/ajeetchouksey"
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/ajeet-chouksey-bb365138/",
-      "icon": "linkedin"
+      "url": "https://www.linkedin.com/in/ajeet-chouksey-bb365138/"
     },
     {
       "label": "Blog",
-      "url": "https://theaiops.blog/",
-      "icon": "globe"
-    }
-  ],
-  "stats": [
-    {
-      "label": "Years Experience",
-      "value": "18+",
-      "icon": "calendar"
-    },
-    {
-      "label": "GitHub Contributions (year)",
-      "value": "2,044",
-      "icon": "git-commit"
-    },
-    {
-      "label": "Public Repos",
-      "value": "33",
-      "icon": "folder-git"
-    },
-    {
-      "label": "Certifications",
-      "value": "5+",
-      "icon": "award"
+      "url": "https://theaiops.blog/"
     }
   ],
   "certifications": [
@@ -61,21 +35,21 @@
       "year": "2023"
     },
     {
-      "title": "Azure Fundamentals (multiple)",
+      "title": "Azure Fundamentals certifications",
       "issuer": "Microsoft",
       "year": "2021"
     }
   ],
   "techStack": [
     {
-      "category": "Cloud Platforms",
+      "category": "Cloud platforms",
       "items": [
         "Azure",
         "AWS"
       ]
     },
     {
-      "category": "DevOps & Infrastructure",
+      "category": "DevOps and infrastructure",
       "items": [
         "Terraform",
         "Kubernetes",
@@ -85,7 +59,7 @@
       ]
     },
     {
-      "category": "AI & Programming",
+      "category": "AI and programming",
       "items": [
         "Python",
         "TypeScript",
@@ -95,26 +69,41 @@
       ]
     },
     {
-      "category": "Security & Monitoring",
+      "category": "Security and monitoring",
       "items": [
         "SonarQube",
         "Azure Monitor",
         "Azure Policy",
-        "CIS Compliance"
+        "CIS benchmarks"
       ]
     }
   ],
   "focusAreas": [
-    "Agentic DevOps — AI agents that automate code reviews, cost optimization, and infrastructure management",
-    "Azure Architecture — Secure, scalable cloud solutions following CIS compliance and best practices",
-    "Infrastructure as Code — Modular, reusable Terraform modules and Bicep templates",
-    "DevSecOps — Security-first approaches with automated policy enforcement",
-    "Cost Optimization — AI-driven analysis and automated remediation for cloud cost management"
+    {
+      "title": "AI agents in software delivery",
+      "text": "Agents that review code, watch costs and help to run infrastructure."
+    },
+    {
+      "title": "Azure architecture",
+      "text": "Secure designs that can grow, built to the CIS benchmarks."
+    },
+    {
+      "title": "Infrastructure as code",
+      "text": "Reusable Terraform modules and Bicep templates."
+    },
+    {
+      "title": "Security in delivery",
+      "text": "Policies that are checked automatically at every step."
+    },
+    {
+      "title": "Cloud cost",
+      "text": "Finding waste with AI, and fixing it automatically."
+    }
   ],
   "featuredProjects": [
     {
       "name": "Agentic DevOps Playground",
-      "description": "Next-gen DevOps automation combining IaC with intelligent AI agents — code review, cost optimization, and infrastructure management.",
+      "description": "Infrastructure as code together with AI agents that review code, watch costs and manage infrastructure.",
       "url": "https://github.com/ajeetchouksey/ajch_agenticdevops",
       "tech": [
         "Python",
@@ -124,15 +113,14 @@
       ]
     },
     {
-      "name": "Aarya — My AI Learning Hub",
-      "description": "A learning hub for people building with AI: articles, agent designs, guided labs, exam practice and interview practice.",
+      "name": "AaryaAI",
+      "description": "This site: articles, agent designs, guided labs, exam practice and interview practice for people building with AI.",
       "url": "https://github.com/ajeetchouksey/ajch_platform",
       "tech": [
-        "React 19",
+        "React",
         "TypeScript",
         "Vite",
-        "Tailwind CSS",
-        "Multi-Agent AI"
+        "Claude Code agents"
       ]
     }
   ]

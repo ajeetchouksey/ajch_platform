@@ -1,25 +1,6 @@
 import { useState, useMemo } from 'react';
-import { DollarSign, TrendingDown, ExternalLink } from 'lucide-react';
-import rawPricing from '@/data/model-pricing.json';
-
-// ─── Types ────────────────────────────────────────────────────────────────────
-
-interface ModelPricing {
-  id: string;
-  label: string;
-  provider: string;
-  contextWindow: number;
-  inputPer1M: number;
-  outputPer1M: number;
-}
-
-interface PricingFile {
-  lastUpdated: string;
-  sources: Record<string, string>;
-  models: ModelPricing[];
-}
-
-const PRICING = rawPricing as PricingFile;
+import { TrendingDown, ExternalLink } from 'lucide-react';
+import { MODELS, PRICES_CHECKED, PRICE_SOURCES, priceFor, requestCost } from '@/lib/model-pricing';
 
 const PROVIDER_BADGE: Record<string, string> = {
   Anthropic: 'text-orange-400 bg-orange-500/10 border-orange-500/20',
@@ -38,7 +19,7 @@ function fmtUSD(n: number): string {
 }
 
 function fmtCtx(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1_000_000) return `${Math.floor(n / 100_000) / 10}M`;
   return `${Math.round(n / 1000)}K`;
 }
 
@@ -53,7 +34,7 @@ function NumInput({
   const sMax = sliderMax ?? Math.min(max, 100_000);
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className={`text-xs font-semibold uppercase tracking-wide ${color}`}>
+      <label htmlFor={id} className={`text-xs font-semibold   ${color}`}>
         {label}
       </label>
       <input
@@ -87,12 +68,11 @@ export default function ModelCostCalc() {
   const [requests, setRequests]         = useState(1_000);
 
   const rows = useMemo(() => {
-    return PRICING.models
+    return MODELS
       .map(m => {
-        const costPerRequest =
-          (inputTokens  * m.inputPer1M  + outputTokens * m.outputPer1M) / 1_000_000;
-        const monthlyCost = costPerRequest * requests;
-        return { ...m, costPerRequest, monthlyCost };
+        const price = priceFor(m, inputTokens);
+        const costPerRequest = requestCost(m, inputTokens, outputTokens);
+        return { ...m, ...price, isLong: price !== m, costPerRequest, monthlyCost: costPerRequest * requests };
       })
       .sort((a, b) => a.costPerRequest - b.costPerRequest);
   }, [inputTokens, outputTokens, requests]);
@@ -100,35 +80,18 @@ export default function ModelCostCalc() {
   const cheapestCost = rows[0]?.costPerRequest ?? 0;
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p className="page-eyebrow">AI Tools</p>
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-            <DollarSign size={22} className="text-violet-400" aria-hidden="true" />
-            Model Cost <span className="heading-gradient">Calculator</span>
-          </h1>
-          <p className="text-slate-400 text-sm mt-1 max-w-xl">
-            Compare token pricing across Claude, GPT, and Gemini in real time. 100% client-side — no API key required.
-          </p>
-        </div>
-        <span className="text-[10px] px-2 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-500 uppercase tracking-wide shrink-0">
-          Updated {PRICING.lastUpdated}
-        </span>
-      </div>
-
+    <div className="space-y-6">
       {/* Inputs */}
-      <div className="glass-card glass-edge rounded-xl p-5">
-        <h2 className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-4">Request parameters</h2>
+      <div className="ab-panel rounded-xl p-5">
+        <h2 className="text-xs font-semibold text-slate-400 mb-4">Request parameters</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <NumInput
             id="input-tokens" label="Input tokens" color="text-violet-400"
-            value={inputTokens} onChange={setInputTokens} max={2_000_000} sliderMax={100_000}
+            value={inputTokens} onChange={setInputTokens} max={1_000_000} sliderMax={400_000}
           />
           <NumInput
             id="output-tokens" label="Output tokens" color="text-blue-400"
-            value={outputTokens} onChange={setOutputTokens} max={200_000} sliderMax={50_000}
+            value={outputTokens} onChange={setOutputTokens} max={128_000} sliderMax={50_000}
           />
           <NumInput
             id="requests-month" label="Requests / month" color="text-emerald-400"
@@ -137,12 +100,14 @@ export default function ModelCostCalc() {
         </div>
       </div>
 
+      <p className="ab-date">List prices from {PRICES_CHECKED}. Prices and models change, so check the provider’s page before you decide.</p>
+
       {/* Comparison table */}
-      <div className="glass-card glass-edge rounded-xl overflow-hidden">
+      <div className="ab-panel rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm" aria-label="Model cost comparison table">
+          <table className="w-full min-w-[820px] text-sm" aria-label="Model cost comparison table">
             <thead>
-              <tr className="border-b border-slate-800 text-[10px] uppercase tracking-wide text-slate-500">
+              <tr className="border-b border-slate-700 text-xs text-slate-500">
                 <th scope="col" className="text-left px-4 py-3 font-semibold">Model</th>
                 <th scope="col" className="text-right px-4 py-3 font-semibold">Input / 1M</th>
                 <th scope="col" className="text-right px-4 py-3 font-semibold">Output / 1M</th>
@@ -152,7 +117,7 @@ export default function ModelCostCalc() {
                 <th scope="col" className="px-4 py-3 font-semibold sr-only">Pricing link</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-700/60">
               {rows.map(m => {
                 const isCheapest = m.costPerRequest === cheapestCost && cheapestCost > 0;
                 const ratio = cheapestCost > 0 && m.costPerRequest > cheapestCost
@@ -169,9 +134,10 @@ export default function ModelCostCalc() {
                           <TrendingDown size={12} className="text-emerald-400 shrink-0" aria-label="Cheapest option" />
                         )}
                         <span className="text-slate-200 font-medium text-xs">{m.label}</span>
-                        <span className={`text-[9px] px-1.5 py-0.5 rounded-full border ${PROVIDER_BADGE[m.provider] ?? 'text-slate-400 bg-slate-800 border-slate-700'}`}>
+                        <span className={`text-xs px-1.5 py-0.5 rounded-full border ${PROVIDER_BADGE[m.provider] ?? 'text-slate-400 bg-slate-800 border-slate-700'}`}>
                           {m.provider}
                         </span>
+                        {m.isLong && <span className="text-slate-500 text-xs">long-prompt price</span>}
                       </div>
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-xs text-slate-400">{fmtUSD(m.inputPer1M)}</td>
@@ -181,14 +147,14 @@ export default function ModelCostCalc() {
                         {fmtUSD(m.costPerRequest)}
                       </span>
                       {ratio !== null && (
-                        <span className="text-slate-600 text-[9px] ml-1">×{ratio.toFixed(1)}</span>
+                        <span className="text-slate-600 text-xs ml-1">×{ratio.toFixed(1)}</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-xs text-slate-300">{fmtUSD(m.monthlyCost)}</td>
                     <td className="px-4 py-3 text-slate-500 text-xs">{fmtCtx(m.contextWindow)}</td>
                     <td className="px-4 py-3">
                       <a
-                        href={PRICING.sources[m.provider] ?? '#'}
+                        href={PRICE_SOURCES[m.provider] ?? '#'}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${m.label} official pricing page`}
@@ -203,11 +169,11 @@ export default function ModelCostCalc() {
             </tbody>
           </table>
         </div>
-        <div className="px-4 py-3 border-t border-slate-800/60 text-[10px] text-slate-600 flex flex-wrap gap-x-2 gap-y-1">
-          <span>Published list prices as of {PRICING.lastUpdated}. Batch, cached-token, and free-tier discounts not included.</span>
+        <div className="px-4 py-3 border-t border-slate-700/60 text-xs text-slate-600 flex flex-wrap gap-x-2 gap-y-1">
+          <span>Discounts for batches, cached tokens and free tiers are not included. Some models charge more for the whole request when the prompt is long, and the table then shows that price. Models also count tokens differently: Claude 4.7 and later count about 30% more for the same text than earlier Claude models.</span>
           <span>
             Sources:{' '}
-            {Object.entries(PRICING.sources).map(([name, url], i) => (
+            {Object.entries(PRICE_SOURCES).map(([name, url], i) => (
               <span key={name}>
                 {i > 0 && ' · '}
                 <a href={url} target="_blank" rel="noopener noreferrer" className="underline hover:text-violet-400 transition-colors">

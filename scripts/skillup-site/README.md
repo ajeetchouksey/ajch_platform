@@ -32,7 +32,7 @@ node scripts/skillup-site/build.mjs --content ../ajch_skillup --out dist/skillup
 SkillUp runs at `/skillup` inside the site layout (header, navigation, footer, AaryaAI theme):
 
 - `.github/workflows/deploy-cloudflare-pages.yml` checks out `ajch_skillup` at the commit pinned in `content-manifest.json` and runs `build.mjs --embed --asset-base /skillup-assets/` into `dist/skillup-assets/`. Promoting content (`promote-content.yml`) therefore also updates SkillUp.
-- `--embed` writes `skillup-data.js`, `skillup-app.js` and `skillup.css`. With `--asset-base`, `skillup-data.js` holds only the catalog (about 5 KB), and each exam's data goes to `exams/<id>.js` (about 200–730 KB each). Each catalog entry's `src` carries a content hash (`?v=…`), so a changed exam is never served from cache. The runtime fetches an exam's file the first time the learner opens it, or as soon as they point at or focus its card. It shows a shimmer while the file loads, and if the download fails it returns to the catalog with a message. The CSS is `styles.css` scoped to `.skillup-host` plus `aaryaai-theme.css` (the site's dark tokens), so nothing leaks into the rest of the site.
+- `--embed` writes `skillup-data.js`, `skillup-app.js` and `skillup.css`. With `--asset-base`, `skillup-data.js` holds only the catalog (about 5 KB), and each exam's data goes to `exams/<id>.js` (about 200–730 KB each). Each catalog entry's `src` carries a content hash (`?v=…`), so a changed exam is never served from cache. The runtime fetches an exam's file the first time the learner opens it, or as soon as they point at or focus its card. It shows a shimmer while the file loads, and if the download fails it returns to the catalog with a message. The CSS is `styles.css` scoped to `.skillup-host` plus `aaryaai-theme.css` (the site's colours, light and dark), so nothing leaks into the rest of the site.
 - `src/features/skillup/SkillUpHost.tsx` loads those files once and calls `SkillUpApp.start(host, { embedded, scroller, exam, onRoute })`. The URL follows the open exam (`/skillup/ai901`).
 - For local development, run `npm run skillup:dev` (writes `public/skillup-assets/`, which is git-ignored), then `npm run dev`.
 
@@ -55,6 +55,10 @@ Surfaces that take a colour get it through one variable (`--oc`, `--acc` or `--d
 ## Live feel
 
 The exam home shows **Today's session**: up to three tasks (read the next topic, test it, then review the pile, or refresh one flagged topic when nothing is due) fixed for the day and stored with the learner's progress. A task is ticked only when the learner actually does it, and each tick confirms with a toast. Readiness rings fill from the last value the learner saw and count up; result rings count up from zero. Answers pop or shake, and lists arrive in sequence. All motion is off under `prefers-reduced-motion`. Nothing shows invented activity (no "N learners online"). While the assets load, `SkillUpHost.tsx` shows a placeholder shaped like the catalog.
+
+## When an exam's syllabus is renumbered
+
+Lesson progress is saved by lesson number ("2.4"). If a rebuild gives those numbers to different lessons, set or change `"syllabus"` in that exam's `index.json` (for example the exam guide version, `"1.1"`). A learner's saved lesson progress for that exam then starts again, with a one-line message; their plan and question review pile stay. Don't change it for edits that keep the numbering.
 
 ## Review pile and streak
 

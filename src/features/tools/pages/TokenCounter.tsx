@@ -1,15 +1,13 @@
 import { useState, useCallback, useRef } from 'react';
-import { Hash, Info, BookOpen, ChevronDown, Eye } from 'lucide-react';
+import { Info, BookOpen, ChevronDown, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   countTokens,
   estimateInputCost,
   getBudgetLevel,
   formatNumber,
-  MODELS,
-  DEFAULT_MODEL_ID,
-  type ModelConfig,
 } from '@/lib/tokenizer';
+import { DEFAULT_MODEL_ID, MODELS, priceFor, type Model } from '@/lib/model-pricing';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -32,14 +30,14 @@ const SECTIONS: Section[] = [
   {
     id: 'user',
     label: 'User Message',
-    placeholder: 'What is the maximum context window for Claude 3.5 Sonnet?',
+    placeholder: 'What is the maximum context window for Claude Sonnet 5.6?',
     color: 'text-blue-400',
     borderColor: 'border-blue-500/30 focus:border-blue-400/60',
   },
   {
     id: 'assistant',
     label: 'Assistant Reply',
-    placeholder: 'Claude 3.5 Sonnet supports up to 200,000 tokens...',
+    placeholder: 'Claude Sonnet 5.6 accepts up to 1,000,000 tokens…',
     color: 'text-emerald-400',
     borderColor: 'border-emerald-500/30 focus:border-emerald-400/60',
   },
@@ -47,7 +45,7 @@ const SECTIONS: Section[] = [
 
 // ─── Budget bar ───────────────────────────────────────────────────────────────
 
-function BudgetBar({ tokens, model }: { tokens: number; model: ModelConfig }) {
+function BudgetBar({ tokens, model }: { tokens: number; model: Model }) {
   const pct = Math.min((tokens / model.contextWindow) * 100, 100);
   const level = getBudgetLevel(tokens, model.contextWindow);
 
@@ -63,11 +61,11 @@ function BudgetBar({ tokens, model }: { tokens: number; model: ModelConfig }) {
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between text-[11px]">
+      <div className="flex items-center justify-between text-xs">
         <span className="text-slate-500">Context budget</span>
-        <span className={`font-mono font-bold ${textColor}`}>
+        <span className={`font-mono font-semibold ${textColor}`}>
           {formatNumber(tokens)} / {formatNumber(model.contextWindow)} tokens
-          <span className="text-slate-500 font-normal ml-1">({pct.toFixed(1)}%)</span>
+          <span className="text-slate-500 ml-1">({pct.toFixed(1)}%)</span>
         </span>
       </div>
       <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
@@ -77,7 +75,7 @@ function BudgetBar({ tokens, model }: { tokens: number; model: ModelConfig }) {
         />
       </div>
       {level !== 'ok' && (
-        <p className={`text-[10px] ${textColor}`}>
+        <p className={`text-xs ${textColor}`}>
           {level === 'danger'
             ? '⚠ Over 90% — approaching context limit. Consider truncation.'
             : '⚠ Over 75% — monitor context usage.'}
@@ -91,7 +89,7 @@ function BudgetBar({ tokens, model }: { tokens: number; model: ModelConfig }) {
 
 function TokenBadge({ count, color }: { count: number; color: string }) {
   return (
-    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full
+    <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-full
       bg-slate-800 border border-slate-700/60 ${color}`}>
       {formatNumber(count)} tok
     </span>
@@ -109,9 +107,9 @@ interface SectionAreaProps {
 
 function SectionArea({ section, value, tokenCount, onChange }: SectionAreaProps) {
   return (
-    <div className="glass-card card-accent-top rounded-xl p-4 space-y-2">
+    <div className="ab-panel card-accent-top rounded-xl p-4 space-y-2">
       <div className="flex items-center justify-between">
-        <label className={`text-xs font-semibold uppercase tracking-widest ${section.color}`}>
+        <label className={`text-xs font-semibold   ${section.color}`}>
           {section.label}
         </label>
         <TokenBadge count={tokenCount} color={section.color} />
@@ -158,31 +156,10 @@ export default function TokenCounter() {
   }, []);
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
-
-      {/* Header */}
-      <div className="space-y-1">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/25
-            flex items-center justify-center shrink-0">
-            <Hash size={18} className="text-violet-400" />
-          </div>
-          <div>
-            <p className="page-eyebrow">Developer Tools</p>
-            <h1 className="text-xl font-bold tracking-tight">
-              Token <span className="heading-gradient">Counter</span>
-            </h1>
-          </div>
-        </div>
-        <p className="text-sm text-slate-400 pl-11.5">
-          Live token counting across Claude and GPT model families.
-          Fully client-side — no API key needed.
-        </p>
-      </div>
-
+    <div className="space-y-6">
       {/* Model selector */}
-      <div className="glass-card rounded-xl p-4 space-y-3">
-        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Model</p>
+      <div className="ab-panel rounded-xl p-4 space-y-3">
+        <p className="text-xs font-semibold text-slate-500">Model</p>
         <div className="flex flex-wrap gap-2">
           {MODELS.map(m => (
             <button
@@ -203,15 +180,15 @@ export default function TokenCounter() {
         <BudgetBar tokens={totalTokens} model={selectedModel} />
 
         {/* Cost estimate */}
-        <div className="flex items-center gap-1.5 pt-1 border-t border-slate-800/60">
+        <div className="flex items-center gap-1.5 pt-1 border-t border-slate-700/60">
           <Info size={11} className="text-slate-600 shrink-0" />
-          <span className="text-[10px] text-slate-500">
+          <span className="text-xs text-slate-500">
             Estimated input cost:&nbsp;
             <span className="text-slate-300 font-mono font-semibold">
               {estimateInputCost(totalTokens, selectedModel)}
             </span>
             &nbsp;at {selectedModel.label} list price
-            (${selectedModel.inputPricePer1M.toFixed(2)}/M tokens)
+            (${priceFor(selectedModel, totalTokens).inputPer1M.toFixed(2)}/M tokens)
           </span>
         </div>
       </div>
@@ -230,20 +207,20 @@ export default function TokenCounter() {
       </div>
 
       {/* Total summary */}
-      <div className="glass-card rounded-xl p-4">
+      <div className="ab-panel rounded-xl p-4">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="space-y-0.5">
-            <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Total</p>
-            <p className="text-2xl font-bold font-mono text-white">
+            <p className="text-xs font-semibold text-slate-500">Total</p>
+            <p className="text-2xl font-semibold font-mono text-slate-200">
               {formatNumber(totalTokens)}
-              <span className="text-sm text-slate-500 font-normal ml-1.5">tokens</span>
+              <span className="text-sm text-slate-500 ml-1.5">tokens</span>
             </p>
           </div>
           <div className="flex gap-4 text-xs text-slate-500">
             {SECTIONS.map(s => (
               <div key={s.id} className="text-center">
-                <div className={`text-sm font-mono font-bold ${s.color}`}>{formatNumber(counts[s.id])}</div>
-                <div className="text-[10px]">{s.label.split(' ')[0]}</div>
+                <div className={`text-sm font-mono font-semibold ${s.color}`}>{formatNumber(counts[s.id])}</div>
+                <div className="text-xs">{s.label.split(' ')[0]}</div>
               </div>
             ))}
           </div>
@@ -252,16 +229,16 @@ export default function TokenCounter() {
 
       {/* Educational note */}
       <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-slate-900/40
-        border border-slate-800/50 text-[11px] text-slate-500">
+        border border-slate-700/50 text-xs text-slate-500">
         <Info size={13} className="shrink-0 mt-0.5 text-slate-600" />
         <p>
           <span className="text-slate-400 font-medium">CCA-F Domain 5 — Context Management:</span>
-          {' '}Counts use a cl100k_base approximation (±5% for English prose).
-          Claude's tokenizer is proprietary; GPT-4o averages ~4 chars/token.
+          {' '}Counts are an estimate, at about four characters per token.
+          Claude 4.7 and later count about 30% more tokens than earlier Claude models for the same text, so leave room.
           For exact counts use{' '}
-          <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer"
+          <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" target="_blank" rel="noopener noreferrer"
             className="text-violet-400 hover:text-violet-300 underline underline-offset-2">
-            Anthropic Console
+            Claude’s token counting
           </a>{' '}or the{' '}
           <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener noreferrer"
             className="text-violet-400 hover:text-violet-300 underline underline-offset-2">
@@ -301,23 +278,23 @@ const DOCS: { q: string; a: string; exam?: string }[] = [
   },
   {
     q: 'What is a context window?',
-    a: "The context window is the maximum number of tokens a model can process in a single request — including the system prompt, conversation history, and the current message. Claude 3.5 Sonnet: 200K tokens. GPT-4o: 128K tokens. Once the limit is reached, the model cannot \"see\" earlier parts of the conversation.",
-    exam: "Exam trap: Claude's 200K context window is for INPUT tokens. The output limit (max new tokens generated) is separate — typically 8K–8,192 for most models.",
+    a: "The context window is the maximum number of tokens a model can process in a single request — including the system prompt, conversation history, and the current message. Claude Sonnet 5.6 takes 1M tokens and Claude Haiku 4.5 takes 200K. What you leave out of a request, the model cannot \"see\".",
+    exam: "Exam trap: the output limit is separate from the context window. Claude Sonnet 5.6 takes 1M tokens, but writes at most 128K in one answer.",
   },
   {
     q: 'How does truncation work when the context is full?',
-    a: 'When a conversation exceeds the context window, the oldest messages are truncated (dropped) first, while the system prompt is usually preserved. This means a very long chat history can cause the model to "forget" earlier context. Strategies to manage this: summarization, sliding window, retrieval-augmented generation (RAG).',
+    a: 'The API doesn’t drop anything for you: a prompt longer than the window returns an error. Chat apps often drop or summarise the oldest messages themselves, which is why a long chat can "forget" its beginning. In your own application, choose how: summarise, keep only the latest turns, or fetch what’s needed (RAG).',
     exam: 'CCA-F Domain 5 question: "What happens when a Claude API request exceeds the context window?" Answer: The request returns an error — Claude does NOT silently truncate on your behalf at the API level. You must manage context size in your application.',
   },
   {
     q: 'How is API cost calculated?',
-    a: 'Cost = (input tokens × input price) + (output tokens × output price). Prices are per million tokens. Example: 10,000 input tokens on Claude 3.5 Sonnet ($3/M) = $0.03. Output tokens cost 5× more than input tokens on most models, so minimizing output length reduces cost significantly.',
-    exam: 'Formula to memorize: cost = (tokens / 1,000,000) × price_per_M. With Claude 3.5 Sonnet at $3/M input, 1K tokens ≈ $0.003.',
+    a: 'Cost = (input tokens × input price) + (output tokens × output price). Prices are per million tokens. Example: 10,000 input tokens on Claude Sonnet 5.6 ($2/M) = $0.02. Output tokens cost about 5× more than input tokens on most models, so minimizing output length reduces cost significantly.',
+    exam: 'Formula to memorize: cost = (tokens / 1,000,000) × price_per_M. With Claude Sonnet 5.6 at $2/M input, 1K tokens = $0.002.',
   },
   {
     q: 'Why do different models give different token counts for the same text?',
-    a: 'Each model family uses a different tokenizer vocabulary. GPT models use cl100k_base (~100K vocab). Claude uses a proprietary tokenizer. The same English sentence can tokenize to slightly different counts — typically within 5–10% of each other for English prose, but the difference widens for code, special characters, and non-English text.',
-    exam: 'When comparing model costs, always use the target model\'s actual tokenizer. Using GPT token counts to estimate Claude costs introduces ~5% pricing error.',
+    a: 'Each model family has its own tokenizer, and it can change between versions: Claude 4.7 and later count about 30% more tokens for the same text than earlier Claude models. Code, special characters and languages other than English can differ more.',
+    exam: 'When comparing model costs, always use the target model\'s actual tokenizer. GPT token counts are not a safe way to estimate Claude costs.',
   },
 ];
 
@@ -326,7 +303,7 @@ function TokenizationDocs() {
   const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
-    <div className="glass-card rounded-xl border border-slate-800/50 overflow-hidden">
+    <div className="ab-panel rounded-xl border border-slate-700/50 overflow-hidden">
       <button
         onClick={() => setOpen(v => !v)}
         aria-expanded={open}
@@ -336,13 +313,13 @@ function TokenizationDocs() {
         <div className="flex items-center gap-2.5">
           <BookOpen size={15} className="text-violet-400" />
           <span className="text-sm font-semibold text-slate-300">Tokenization 101</span>
-          <span className="text-[10px] text-slate-500 font-normal">— CCA-F Domain 5 study guide</span>
+          <span className="text-xs text-slate-500">— CCA-F Domain 5 study guide</span>
         </div>
         <ChevronDown size={14} className={`text-slate-500 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <div className="border-t border-slate-800/60 divide-y divide-slate-800/40">
+        <div className="border-t border-slate-700/60 divide-y divide-slate-700/40">
           {DOCS.map((doc, i) => (
             <div key={i}>
               <button
@@ -357,13 +334,13 @@ function TokenizationDocs() {
               </button>
               {expanded === i && (
                 <div className="px-5 pb-4 space-y-2.5">
-                  <p className="text-[12px] text-slate-400 leading-relaxed">{doc.a}</p>
+                  <p className="text-xs text-slate-400 leading-relaxed">{doc.a}</p>
                   {doc.exam && (
                     <div className="flex items-start gap-2 px-3 py-2.5 rounded-lg
                       bg-violet-500/5 border border-violet-500/20">
-                      <span className="text-[9px] font-bold text-violet-400 uppercase tracking-widest
+                      <span className="text-xs font-semibold text-violet-400
                         shrink-0 mt-0.5">Exam Tip</span>
-                      <p className="text-[11px] text-violet-300/80 leading-relaxed">{doc.exam}</p>
+                      <p className="text-xs text-violet-300/80 leading-relaxed">{doc.exam}</p>
                     </div>
                   )}
                 </div>

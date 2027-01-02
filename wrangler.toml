@@ -85,6 +85,5 @@ database_id = "2f397d9b-4d45-4c1d-aa1e-3c474f58dd32"
 # This provisions the api.aaryaai.dev custom domain (see [[routes]] above)
 # automatically — no manual DNS/dashboard step needed. Set it in Vite:
 #   VITE_SUBSCRIBE_WORKER_URL=https://api.aaryaai.dev
-#   VITE_GH_OAUTH_PROXY=https://api.aaryaai.dev
 #
 # Set VITE_STATS_GIST_ID=<REPLACE_WITH_PUBLIC_STATS_GIST_ID> in Vite env as well.

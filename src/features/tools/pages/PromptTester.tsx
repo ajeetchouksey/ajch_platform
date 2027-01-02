@@ -1,71 +1,37 @@
 import { useState, useMemo } from 'react';
-import { Terminal, Copy, Check, ChevronDown } from 'lucide-react';
+import { Copy, Check, ChevronDown } from 'lucide-react';
+import { DEFAULT_MODEL_ID, MODELS } from '@/lib/model-pricing';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type ApiFormat = 'claude' | 'openai';
 
-interface Message {
-  role: 'user' | 'assistant';
-  content: string;
-}
-
-const MODELS = {
-  claude: [
-    { id: 'claude-opus-4-5',         label: 'Claude Opus 4.5'       },
-    { id: 'claude-sonnet-4-5',       label: 'Claude Sonnet 4.5'     },
-    { id: 'claude-haiku-3-5',        label: 'Claude Haiku 3.5'      },
-    { id: 'claude-3-opus-20240229',  label: 'Claude 3 Opus'         },
-    { id: 'claude-3-5-sonnet-20241022', label: 'Claude 3.5 Sonnet'  },
-  ],
-  openai: [
-    { id: 'gpt-4o',                  label: 'GPT-4o'                },
-    { id: 'gpt-4o-mini',             label: 'GPT-4o mini'           },
-    { id: 'gpt-4-turbo',             label: 'GPT-4 Turbo'           },
-    { id: 'o1',                      label: 'o1'                    },
-    { id: 'o3-mini',                 label: 'o3-mini'               },
-  ],
+const OPTIONS = {
+  claude: MODELS.filter(m => m.provider === 'Anthropic'),
+  openai: MODELS.filter(m => m.provider === 'OpenAI'),
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function buildClaudePayload(
-  systemPrompt: string,
-  messages: Message[],
-  model: string,
-  maxTokens: number,
-  temperature: number,
-) {
-  const payload: Record<string, unknown> = {
+// Current Claude models don't accept a temperature or a started answer, and some OpenAI models only accept the default temperature, so neither is offered.
+function buildClaudePayload(systemPrompt: string, userMessage: string, model: string, maxTokens: number) {
+  return JSON.stringify({
     model,
     max_tokens: maxTokens,
-    messages: messages.filter(m => m.content.trim()).map(m => ({
-      role: m.role,
-      content: m.content,
-    })),
-  };
-  if (systemPrompt.trim()) payload.system = systemPrompt;
-  if (temperature !== 1) payload.temperature = temperature;
-  return JSON.stringify(payload, null, 2);
+    ...(systemPrompt.trim() && { system: systemPrompt }),
+    messages: [{ role: 'user', content: userMessage }],
+  }, null, 2);
 }
 
-function buildOpenAIPayload(
-  systemPrompt: string,
-  messages: Message[],
-  model: string,
-  maxTokens: number,
-  temperature: number,
-) {
-  const openaiMessages: { role: string; content: string }[] = [];
-  if (systemPrompt.trim()) openaiMessages.push({ role: 'system', content: systemPrompt });
-  messages.filter(m => m.content.trim()).forEach(m => openaiMessages.push(m));
-  const payload: Record<string, unknown> = {
+function buildOpenAIPayload(systemPrompt: string, userMessage: string, model: string, maxTokens: number) {
+  return JSON.stringify({
     model,
-    messages: openaiMessages,
-    max_tokens: maxTokens,
-  };
-  if (temperature !== 1) payload.temperature = temperature;
-  return JSON.stringify(payload, null, 2);
+    max_completion_tokens: maxTokens,
+    messages: [
+      ...(systemPrompt.trim() ? [{ role: 'developer', content: systemPrompt }] : []),
+      { role: 'user', content: userMessage },
+    ],
+  }, null, 2);
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -81,7 +47,7 @@ function CopyBtn({ text, label }: { text: string; label?: string }) {
     <button
       onClick={copy}
       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all
-        bg-slate-700/60 hover:bg-slate-700 border border-slate-600/40 text-slate-300 hover:text-white"
+        bg-slate-700/60 hover:bg-slate-700 border border-slate-600/40 text-slate-300 hover:text-slate-200"
     >
       {copied
         ? <><Check size={12} className="text-emerald-400" /> Copied</>
@@ -100,7 +66,7 @@ function SelectField({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{label}</label>
+      <label className="text-xs font-semibold text-slate-500">{label}</label>
       <div className="relative">
         <select
           value={value}
@@ -125,28 +91,19 @@ export default function PromptTester() {
     'You are a helpful assistant. Think step by step before answering.',
   );
   const [userMessage, setUserMessage]   = useState('What are the key differences between RAG and fine-tuning?');
-  const [assistantMsg, setAssistantMsg] = useState('');
   const [format, setFormat]             = useState<ApiFormat>('claude');
-  const [claudeModel, setClaudeModel]   = useState(MODELS.claude[1].id);
-  const [openaiModel, setOpenaiModel]   = useState(MODELS.openai[0].id);
-  const [maxTokens, setMaxTokens]       = useState(1024);
-  const [temperature, setTemperature]   = useState(1.0);
-
-  const messages: Message[] = useMemo(() => {
-    const list: Message[] = [];
-    if (userMessage.trim())    list.push({ role: 'user',      content: userMessage });
-    if (assistantMsg.trim())   list.push({ role: 'assistant', content: assistantMsg });
-    return list;
-  }, [userMessage, assistantMsg]);
+  const [claudeModel, setClaudeModel]   = useState(DEFAULT_MODEL_ID);
+  const [openaiModel, setOpenaiModel]   = useState(OPTIONS.openai[0].id);
+  const [maxTokens, setMaxTokens]       = useState(4096);
 
   const claudeJson = useMemo(
-    () => buildClaudePayload(systemPrompt, messages, claudeModel, maxTokens, temperature),
-    [systemPrompt, messages, claudeModel, maxTokens, temperature],
+    () => buildClaudePayload(systemPrompt, userMessage, claudeModel, maxTokens),
+    [systemPrompt, userMessage, claudeModel, maxTokens],
   );
 
   const openaiJson = useMemo(
-    () => buildOpenAIPayload(systemPrompt, messages, openaiModel, maxTokens, temperature),
-    [systemPrompt, messages, openaiModel, maxTokens, temperature],
+    () => buildOpenAIPayload(systemPrompt, userMessage, openaiModel, maxTokens),
+    [systemPrompt, userMessage, openaiModel, maxTokens],
   );
 
   const curlCmd = useMemo(() => {
@@ -167,25 +124,11 @@ export default function PromptTester() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex items-start gap-4">
-        <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'rgba(139,92,246,0.15)', border: '1px solid rgba(139,92,246,0.30)' }}>
-          <Terminal size={20} style={{ color: '#a78bfa' }} />
-        </div>
-        <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">Prompt Tester</h1>
-          <p className="text-sm text-slate-400 mt-0.5">
-            Compose your prompt and instantly get a ready-to-run API payload for Claude or OpenAI — copy, curl, or use with your own key.
-          </p>
-        </div>
-      </div>
-
       <div className="grid lg:grid-cols-[1fr_1fr] gap-6 items-start">
         {/* Left — prompt inputs */}
         <div className="space-y-4">
           <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
+            <label className="text-xs font-semibold text-slate-500 mb-2 block">
               System Prompt
             </label>
             <textarea
@@ -199,7 +142,7 @@ export default function PromptTester() {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
+            <label className="text-xs font-semibold text-slate-500 mb-2 block">
               User Message
             </label>
             <textarea
@@ -212,38 +155,24 @@ export default function PromptTester() {
             />
           </div>
 
-          <div>
-            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block">
-              Assistant Prefill <span className="normal-case font-normal text-slate-600">(optional)</span>
-            </label>
-            <textarea
-              value={assistantMsg}
-              onChange={e => setAssistantMsg(e.target.value)}
-              rows={2}
-              placeholder="Start of assistant response (e.g. <thinking>)"
-              className="w-full rounded-xl bg-slate-800/60 border border-slate-700/50 px-4 py-3 text-sm text-slate-300
-                focus:outline-none focus:border-violet-500/50 transition-colors resize-none font-mono"
-            />
-          </div>
-
           {/* Settings */}
           <div className="rounded-2xl p-4 space-y-4"
-            style={{ background: 'rgba(15,23,42,0.95)', border: '1px solid rgba(71,85,105,0.25)' }}>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Parameters</p>
+            style={{ background: 'var(--aa-soft)', border: '1px solid var(--aa-line)' }}>
+            <p className="text-xs font-semibold text-slate-400">Parameters</p>
 
             {/* Format toggle */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">API Format</label>
+              <label className="text-xs font-semibold text-slate-500">API Format</label>
               <div className="flex gap-2">
                 {(['claude', 'openai'] as ApiFormat[]).map(f => (
                   <button
                     key={f}
                     onClick={() => setFormat(f)}
-                    className="flex-1 py-2 rounded-xl text-xs font-bold transition-all"
+                    className="flex-1 py-2 rounded-xl text-xs font-semibold transition-all"
                     style={
                       format === f
-                        ? { background: 'rgba(139,92,246,0.20)', border: '1px solid rgba(139,92,246,0.40)', color: '#c4b5fd' }
-                        : { background: 'rgba(30,41,59,0.5)',    border: '1px solid rgba(71,85,105,0.25)', color: '#64748b' }
+                        ? { background: 'var(--t-on)', border: '1px solid var(--t-main)', color: 'var(--t-main-ink)' }
+                        : { background: 'var(--aa-paper)', border: '1px solid var(--aa-control)', color: 'var(--aa-ink-2)' }
                     }
                   >
                     {f === 'claude' ? 'Anthropic' : 'OpenAI'}
@@ -253,18 +182,18 @@ export default function PromptTester() {
             </div>
 
             {format === 'claude'
-              ? <SelectField label="Model" value={claudeModel} onChange={setClaudeModel} options={MODELS.claude} />
-              : <SelectField label="Model" value={openaiModel} onChange={setOpenaiModel} options={MODELS.openai} />
+              ? <SelectField label="Model" value={claudeModel} onChange={setClaudeModel} options={OPTIONS.claude} />
+              : <SelectField label="Model" value={openaiModel} onChange={setOpenaiModel} options={OPTIONS.openai} />
             }
 
             {/* Max tokens */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs text-slate-400">Max tokens</label>
-                <span className="text-xs font-mono font-bold text-violet-300">{maxTokens.toLocaleString()}</span>
+                <span className="text-xs font-mono font-semibold text-violet-300">{maxTokens.toLocaleString()}</span>
               </div>
               <input
-                type="range" min={64} max={8192} step={64}
+                type="range" min={64} max={16384} step={64}
                 value={maxTokens}
                 onChange={e => setMaxTokens(parseInt(e.target.value))}
                 className="w-full accent-violet-500"
@@ -272,23 +201,10 @@ export default function PromptTester() {
               />
             </div>
 
-            {/* Temperature */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-xs text-slate-400">Temperature</label>
-                <span className="text-xs font-mono font-bold text-violet-300">{temperature.toFixed(2)}</span>
-              </div>
-              <input
-                type="range" min={0} max={1} step={0.05}
-                value={temperature}
-                onChange={e => setTemperature(parseFloat(e.target.value))}
-                className="w-full accent-violet-500"
-                aria-label="Temperature"
-              />
-              <div className="flex justify-between text-[9px] text-slate-600">
-                <span>0 — deterministic</span><span>1 — creative</span>
-              </div>
-            </div>
+            <p className="text-xs text-slate-500">
+              The limit includes the tokens a model spends on thinking. There’s no temperature or started answer here:
+              current Claude models don’t accept either. Describe the tone and format in the system prompt instead.
+            </p>
           </div>
         </div>
 
@@ -296,45 +212,45 @@ export default function PromptTester() {
         <div className="space-y-4">
           {/* JSON payload */}
           <div className="rounded-2xl overflow-hidden"
-            style={{ border: '1px solid rgba(71,85,105,0.30)' }}>
+            style={{ border: '1px solid var(--aa-line)' }}>
             <div className="flex items-center justify-between px-4 py-2.5"
-              style={{ background: 'rgba(15,23,42,0.98)', borderBottom: '1px solid rgba(71,85,105,0.20)' }}>
+              style={{ background: 'var(--aa-soft)', borderBottom: '1px solid var(--aa-line)' }}>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="text-xs font-mono font-bold text-slate-400">
+                <span className="text-xs font-mono font-semibold text-slate-400">
                   {format === 'claude' ? 'anthropic messages api' : 'openai chat completions api'}
                 </span>
               </div>
               <CopyBtn text={activeJson} label="Copy JSON" />
             </div>
             <pre className="p-4 text-xs font-mono text-slate-300 overflow-x-auto max-h-[400px] overflow-y-auto leading-relaxed"
-              style={{ background: 'rgba(8,14,28,0.95)' }}>
+              style={{ background: 'var(--aa-soft)' }}>
               {activeJson}
             </pre>
           </div>
 
           {/* cURL command */}
           <div className="rounded-2xl overflow-hidden"
-            style={{ border: '1px solid rgba(71,85,105,0.30)' }}>
+            style={{ border: '1px solid var(--aa-line)' }}>
             <div className="flex items-center justify-between px-4 py-2.5"
-              style={{ background: 'rgba(15,23,42,0.98)', borderBottom: '1px solid rgba(71,85,105,0.20)' }}>
+              style={{ background: 'var(--aa-soft)', borderBottom: '1px solid var(--aa-line)' }}>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-violet-500" />
-                <span className="text-xs font-mono font-bold text-slate-400">curl</span>
+                <span className="text-xs font-mono font-semibold text-slate-400">curl</span>
               </div>
               <CopyBtn text={curlCmd} label="Copy cURL" />
             </div>
             <pre className="p-4 text-xs font-mono text-slate-400 overflow-x-auto leading-relaxed whitespace-pre-wrap"
-              style={{ background: 'rgba(8,14,28,0.95)' }}>
+              style={{ background: 'var(--aa-soft)' }}>
               {curlCmd}
             </pre>
           </div>
 
           {/* Note */}
           <div className="rounded-xl px-4 py-3"
-            style={{ background: 'rgba(245,158,11,0.06)', border: '1px solid rgba(245,158,11,0.18)' }}>
-            <p className="text-[10px] text-amber-400/80 leading-relaxed">
-              <span className="font-bold">BYOK</span> — Run these calls from your terminal with your own API key in
+            style={{ background: 'var(--aa-soft)' }}>
+            <p className="text-xs text-amber-400/80 leading-relaxed">
+              <span className="font-semibold">BYOK</span> — Run these calls from your terminal with your own API key in
               <code className="mx-1 font-mono text-amber-300">$ANTHROPIC_API_KEY</code> or
               <code className="mx-1 font-mono text-amber-300">$OPENAI_API_KEY</code>.
               No requests are made from this browser.

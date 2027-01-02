@@ -14,6 +14,8 @@
  * Zero network requests. Zero WASM. Works on GitHub Pages.
  */
 
+import { requestCost, type Model } from '@/lib/model-pricing';
+
 // ─── Public API ──────────────────────────────────────────────────────────────
 
 export function countTokens(text: string): number {
@@ -25,69 +27,11 @@ export function countTokens(text: string): number {
   return Math.max(byChars, byWords);
 }
 
-// ─── Model configuration ─────────────────────────────────────────────────────
-
-export interface ModelConfig {
-  id: string;
-  label: string;
-  family: 'claude' | 'gpt';
-  contextWindow: number;
-  /** USD per million input tokens (published list price) */
-  inputPricePer1M: number;
-  /** USD per million output tokens (published list price) */
-  outputPricePer1M: number;
-}
-
-export const MODELS: ModelConfig[] = [
-  {
-    id: 'claude-3-5-sonnet',
-    label: 'Claude 3.5 Sonnet',
-    family: 'claude',
-    contextWindow: 200_000,
-    inputPricePer1M: 3.00,
-    outputPricePer1M: 15.00,
-  },
-  {
-    id: 'claude-3-opus',
-    label: 'Claude 3 Opus',
-    family: 'claude',
-    contextWindow: 200_000,
-    inputPricePer1M: 15.00,
-    outputPricePer1M: 75.00,
-  },
-  {
-    id: 'claude-3-haiku',
-    label: 'Claude 3 Haiku',
-    family: 'claude',
-    contextWindow: 200_000,
-    inputPricePer1M: 0.25,
-    outputPricePer1M: 1.25,
-  },
-  {
-    id: 'gpt-4o',
-    label: 'GPT-4o',
-    family: 'gpt',
-    contextWindow: 128_000,
-    inputPricePer1M: 5.00,
-    outputPricePer1M: 15.00,
-  },
-  {
-    id: 'gpt-3-5-turbo',
-    label: 'GPT-3.5 Turbo',
-    family: 'gpt',
-    contextWindow: 16_385,
-    inputPricePer1M: 0.50,
-    outputPricePer1M: 1.50,
-  },
-];
-
-export const DEFAULT_MODEL_ID = 'claude-3-5-sonnet';
-
 // ─── Cost helpers ─────────────────────────────────────────────────────────────
 
 /** Returns formatted cost string for a given token count and model */
-export function estimateInputCost(tokens: number, model: ModelConfig): string {
-  const cost = (tokens / 1_000_000) * model.inputPricePer1M;
+export function estimateInputCost(tokens: number, model: Model): string {
+  const cost = requestCost(model, tokens, 0);
   if (cost < 0.000001) return '$0.00';
   if (cost < 0.01) return `$${cost.toFixed(6)}`;
   return `$${cost.toFixed(4)}`;
