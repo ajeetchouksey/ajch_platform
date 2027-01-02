@@ -20,9 +20,7 @@ const SkillUpHost = lazy(() => import('@/features/skillup/SkillUpHost'));
 const Docs = lazy(() => import('@/features/docs/pages/Docs'));
 const DocText = lazy(() => import('@/features/docs/pages/DocText'));
 const Maintainer = lazy(() => import('@/features/profile/pages/Maintainer'));
-const MaintainerDashboard = lazy(() => import('@/features/analytics/pages/MaintainerDashboard'));
 const Profile = lazy(() => import('@/features/profile/pages/Profile'));
-const AuthCallback = lazy(() => import('@/pages/AuthCallback'));
 const RolePrepRedirect = lazy(() => import('@/features/roleprep/pages/RolePrepRedirect'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
@@ -52,13 +50,13 @@ export default function AppRoutes() {
       <Route path="/contribute" element={<Contribute />} />
       <Route path="/subscribe" element={<Subscribe />} />
       <Route path="/maintainer" element={<Maintainer />} />
-      <Route path="/maintainer/dashboard" element={<MaintainerDashboard />} />
       <Route path="/profile" element={<Profile />} />
-      <Route path="/auth/callback" element={<AuthCallback />} />
 
       {/* Earlier addresses */}
       <Route path="/start/*" element={<Navigate to="/" replace />} />
       <Route path="/exams/*" element={<ExamRedirect />} />
+      <Route path="/auth/callback" element={<Navigate to="/profile" replace />} />
+      <Route path="/maintainer/dashboard" element={<Navigate to="/maintainer" replace />} />
       <Route path="/maintainer/team" element={<Navigate to="/team" replace />} />
       <Route path="/roleprep/*" element={<RolePrepRedirect />} />
       <Route path="*" element={<NotFound />} />
