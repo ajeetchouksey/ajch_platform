@@ -1,0 +1,52 @@
+/* The nine tools are written with Tailwind classes from the earlier dark look. Inside .ab-tool those colours and sizes
+   are the shared AaryaAI ones, in light and dark, so a tool needs no colours of its own. */
+.ab-tool {
+  --t-main: light-dark(var(--aa-main), var(--aa-bright));
+  --t-main-ink: light-dark(var(--aa-text), var(--aa-bright));
+  --t-on: light-dark(var(--aa-tint), var(--aa-night));
+  --color-slate-50: var(--aa-ink); --color-slate-100: var(--aa-ink); --color-slate-200: var(--aa-ink); --color-slate-300: var(--aa-ink);
+  --color-slate-400: var(--aa-ink-2); --color-slate-500: var(--aa-ink-2);
+  --color-slate-600: light-dark(#5d647c, #9aa1b9);
+  --color-slate-700: var(--aa-line); --color-slate-800: var(--aa-paper); --color-slate-900: var(--aa-soft); --color-slate-950: var(--aa-soft);
+  --color-violet-200: var(--t-main-ink); --color-violet-300: var(--t-main-ink); --color-violet-400: var(--t-main-ink);
+  --color-violet-500: var(--aa-main); --color-violet-600: var(--aa-main);
+  --color-blue-300: var(--t-main-ink); --color-blue-400: var(--t-main-ink); --color-blue-500: var(--aa-main);
+  --color-emerald-300: var(--aa-good); --color-emerald-400: var(--aa-good); --color-emerald-500: light-dark(#178a73, #5fd6b8);
+  --color-sky-400: var(--aa-ink); --color-sky-500: light-dark(#3b4159, #c6cbdd);
+  --color-red-400: var(--aa-bad); --color-red-500: var(--aa-bad);
+  /* No amber or orange: gold is kept for "a person decides" and "a date matters". */
+  --color-amber-300: var(--aa-ink); --color-amber-400: var(--aa-ink-2); --color-amber-500: var(--aa-control);
+  --color-orange-400: var(--aa-ink-2); --color-orange-500: var(--aa-control);
+  --text-xs: 15px; --text-xs--line-height: 1.5; --text-sm: 16px; --text-sm--line-height: 1.55;
+  --radius-md: 8px; --radius-lg: 12px; --radius-xl: 14px; --radius-2xl: 20px;
+  --font-mono: var(--aa-mono);
+  padding-bottom: clamp(56px, 7vw, 104px);
+}
+/* The shared page styles sit outside Tailwind's layers and would win over its classes. Here the classes win. */
+.aa-page .ab-tool :is(h1, h2, h3, p, ul, ol, dl, dd, blockquote, a, button) {
+  margin: revert-layer; padding: revert-layer; font: revert-layer; color: revert-layer; letter-spacing: normal;
+  list-style: revert-layer; text-decoration: revert-layer;
+}
+.aa-page .ab-tool [class*="min-w-"] { min-width: revert-layer; }
+.aa-page .ab-tool-head { padding-bottom: clamp(24px, 3vw, 40px); }
+.aa-page .ab-tool-head h1 { font-size: clamp(34px, 4.6vw, 60px); }
+.aa-page .ab-tool :is(h2, h3) { font-family: inherit; font-weight: 600; }
+.ab-tool .overflow-x-auto { position: relative; }
+.ab-tool :is(input:not([type="checkbox"], [type="radio"], [type="range"], [class*="pl-"]), select) { padding-inline: 12px; }
+.aa-page .ab-tool .ab-date { margin-top: 24px; padding: 10px 16px; font-size: 16px; color: var(--aa-on-light); }
+.ab-tool .ab-panel { background: var(--aa-soft); border: 0; border-radius: 20px; }
+.aa-page .ab-tool :is(.bg-violet-600:not(:disabled), .bg-violet-600:not(:disabled) *) { color: #fff; }
+.aa-page .ab-tool button.bg-violet-600:not(:disabled):hover { background: var(--aa-text); }
+.aa-page .ab-tool button:disabled { cursor: not-allowed; }
+.aa-page .ab-tool :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+  min-height: 44px; border: 1px solid var(--aa-control); border-radius: 12px; background: var(--aa-paper); color: var(--aa-ink); font-size: 16px;
+}
+.ab-tool input[type="range"] { accent-color: var(--aa-main); min-height: 32px; }
+.aa-page .ab-tool :is(input, textarea)::placeholder { color: light-dark(#5d647c, #9aa1b9); opacity: 1; }
+.ab-tool button:not([role="switch"]) { min-height: 36px; min-width: 36px; }
+.ab-tool :is(pre, code) { font-size: 15px; }
+.ab-chunk { background: light-dark(var(--aa-tint), var(--aa-night)); border: 1px solid light-dark(var(--aa-mid), var(--aa-deep)); }
+.ab-tool dialog { width: min(760px, 94vw); max-width: none; max-height: 88dvh; margin: auto; padding: 0; border: 0; border-radius: 22px; background: var(--aa-paper); color: var(--aa-ink); }
+.ab-tool dialog[open] { display: flex; flex-direction: column; }
+.ab-tool dialog::backdrop { background: #0c0f1ccc; }
+@media (pointer: coarse) { .ab-tool button:not([role="switch"]) { min-height: 44px; min-width: 44px; } }

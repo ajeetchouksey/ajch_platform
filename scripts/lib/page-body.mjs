@@ -43,7 +43,7 @@ const pageCss = (articles) => `#${STATIC_PAGE_ID}{color-scheme:light dark;backgr
 export function addPageBody(html, body, { look } = {}) {
   if (!html.includes(ROOT)) throw new Error('addPageBody: no empty #root in dist/index.html');
   const markup = renderToStaticMarkup(h('div', { id: STATIC_PAGE_ID },
-    h('nav', { 'aria-label': 'Sections' }, [['/', 'AaryaAI'], ['/blog', 'Articles'], ['/usecases', 'Use cases'], ['/hol-labs', 'Labs'], ['/skillup', 'Exams']]
+    h('nav', { 'aria-label': 'Sections' }, [['/', 'AaryaAI'], ['/blog', 'Articles'], ['/usecases', 'Use cases'], ['/hol-labs', 'Labs'], ['/skillup', 'Exams'], ['/tools', 'Tools']]
       .map(([href, label]) => h('a', { key: href, href }, label))),
     h('main', null, body)));
   return html.replace(ROOT, () => `${ROOT}\n    <style>${CSS}${look ? pageCss(look === 'articles') : ''}</style>\n    ${markup}`);

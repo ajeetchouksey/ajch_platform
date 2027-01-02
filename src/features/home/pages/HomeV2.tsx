@@ -1003,7 +1003,7 @@ export default function HomeV2() {
 
             <div className="mt-8 flex justify-center">
               {import.meta.env.VITE_CONVERTKIT_FORM_ID
-                ? <SubscribeForm compact />
+                ? <SubscribeForm />
                 : (
                   <Link to="/subscribe"
                     className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-500 px-4 py-2 rounded-lg transition-colors duration-200 whitespace-nowrap">

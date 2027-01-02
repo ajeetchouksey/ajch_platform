@@ -449,7 +449,7 @@ export async function loadRelationshipsFor(docId: string): Promise<RelationshipE
 
 // ── Taxonomy labels ─────────────────────────────────────────────────────────
 // taxonomy.json is precomputed at build time (scripts/seed-taxonomy.mjs) —
-// the frontend only ever needs id -> label lookups (e.g. ComputedRelatedList
+// the frontend only ever needs id -> label lookups (e.g. the related list
 // humanizing a sharedTaxonomyIds fallback), never the alias/mention-
 // resolution machinery that produced it, which stays build-time-only.
 

@@ -3,18 +3,6 @@ import { lazy } from 'react';
 // ── Home ──────────────────────────────────────────────────────────────────────
 const HomeV2 = lazy(() => import('@/features/home/pages/HomeV2'));
 
-// ── AI Tools ──────────────────────────────────────────────────────────────────
-const Tools =  lazy(()=> import('@/features/tools/pages/Tools'));
-const TokenCounter =  lazy(()=> import('@/features/tools/pages/TokenCounter'));
-const ContextVisualizer =  lazy(()=> import('@/features/tools/pages/ContextVisualizer'));
-const McpScaffold =  lazy(()=> import('@/features/tools/pages/McpScaffold'));
-const SystemPromptBuilder = lazy(() => import('@/features/tools/pages/SystemPromptBuilder'));
-const ModelCostCalc = lazy(() => import('@/features/tools/pages/ModelCostCalc'));
-const ToolSchemaBuilder = lazy(() => import('@/features/tools/pages/ToolSchemaBuilder'));
-const RagChunkVisualizer = lazy(() => import('@/features/tools/pages/RagChunkVisualizer'));
-const PromptTester = lazy(() => import('@/features/tools/pages/PromptTester'));
-const PromptLibrary = lazy(() => import('@/features/tools/pages/PromptLibrary'));
-
 // ── Role Prep ────────────────────────────────────────────────────────────
 const RolePrepRedirect = lazy(() => import('@/features/roleprep/pages/RolePrepRedirect'));
 
@@ -27,9 +15,6 @@ const MaintainerDashboard = lazy(() => import('@/features/analytics/pages/Mainta
 
 // ── Profile / Team ────────────────────────────────────────────────────────────
 const Profile = lazy(() => import('@/features/profile/pages/Profile'));
-const TeamV2 = lazy(() => import('@/features/profile/pages/TeamV2'));
-const Contribute = lazy(() => import('@/features/community/pages/Contribute'));
-const Subscribe = lazy(() => import('@/pages/Subscribe'));
 const AuthCallback = lazy(() => import('@/pages/AuthCallback'));
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -60,18 +45,6 @@ export default function AppRoutes() {
 
       {/* Articles, use cases, labs and exams have their own frame, see src/App.tsx */}
 
-      {/* AI Tools */}
-      <Route path="/tools" element={<Tools />} />
-      <Route path="/tools/token-counter" element={<TokenCounter />} />
-      <Route path="/tools/context-visualizer" element={<ContextVisualizer />} />
-      <Route path="/tools/mcp-scaffold" element={<McpScaffold />} />
-      <Route path="/tools/system-prompt-builder" element={<SystemPromptBuilder />} />
-      <Route path="/tools/model-cost-calc" element={<ModelCostCalc />} />
-      <Route path="/tools/tool-schema-builder" element={<ToolSchemaBuilder />} />
-      <Route path="/tools/rag-chunk-visualizer" element={<RagChunkVisualizer />} />
-      <Route path="/tools/prompt-tester" element={<PromptTester />} />
-      <Route path="/tools/prompt-library" element={<PromptLibrary />} />
-
       {/* Role Prep */}
       <Route path="/roleprep/*" element={<RolePrepRedirect />} />
 
@@ -81,13 +54,10 @@ export default function AppRoutes() {
       {/* Analytics / Maintainer */}
       <Route path="/maintainer" element={<Maintainer />} />
       <Route path="/maintainer/dashboard" element={<MaintainerDashboard />} />
-      <Route path="/maintainer/team" element={<TeamV2 />} />
+      <Route path="/maintainer/team" element={<Navigate to="/team" replace />} />
 
       {/* Profile / Team */}
       <Route path="/profile" element={<Profile />} />
-      <Route path="/team" element={<TeamV2 />} />
-      <Route path="/contribute" element={<Contribute />} />
-      <Route path="/subscribe" element={<Subscribe />} />
       <Route path="/auth/callback" element={<AuthCallback />} />
     </Routes>
   );

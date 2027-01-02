@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "prepare": "husky || true",
+    "check:brand": "node scripts/check-brand.mjs",
     "validate-content": "node scripts/validate-content.mjs",
     "health": "node scripts/content-health-report.mjs",
     "test": "vitest",
@@ -23,6 +24,9 @@
   "lint-staged": {
     "*.{ts,tsx}": [
       "eslint --fix --max-warnings=0"
+    ],
+    "{src/**/*.{ts,tsx,css,json},index.html,scripts/lib/page-*.mjs}": [
+      "node scripts/check-brand.mjs"
     ],
     "public/content/**/*.json": [
       "node scripts/validate-content.mjs"
