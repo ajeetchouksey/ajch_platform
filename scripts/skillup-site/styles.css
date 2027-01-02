@@ -444,3 +444,42 @@ details.case summary b{display:block;font-family:var(--h);font-size:18px;font-we
 .su-tour-link:hover{color:var(--ink)}
 .su-tour-btn:focus-visible,.su-tour-link:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.su-tour-shade,.su-tour-card,.su-tour-dots i{transition:none}.su-tour-shade.su-glow::after{animation:none}}
+/* fixed practice exams */
+.pxl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.pxnote{padding:16px 18px;border-radius:var(--r);background:var(--raised);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.xlink{color:var(--teal);text-underline-offset:3px}
+.pxbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pxclock{display:inline-flex;align-items:center;gap:12px;font-family:var(--h);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.pxclock .low{color:var(--rose)}
+.pxs-s{color:var(--ink)}
+.pxpaused{padding:40px 24px;border-radius:18px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.pxrun{display:grid;gap:34px}
+.pxnav .btn{flex:1;padding:0 12px}
+.pxnav .btn[aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
+.pxside{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:22px}
+.pxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.pxgrid button{position:relative;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--mute);font-weight:600;font-size:15px;cursor:pointer;font-variant-numeric:tabular-nums}
+.pxgrid button:hover{border-color:var(--teal)}
+.pxgrid .a{background:var(--teal-soft);color:var(--ink);border-color:var(--teal-soft)}
+.pxgrid .cur{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.pxgrid .m::after{content:"★";position:absolute;top:0;right:4px;font-size:11px;color:var(--teal)}
+@media (min-width:900px){.wrap.pxw{max-width:1080px}.pxrun{grid-template-columns:minmax(0,1fr) 276px;gap:48px;align-items:start}.pxside{border-top:none;border-left:1px solid var(--line);padding:0 0 0 28px;position:sticky;top:24px}}
+.pxhead{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.pxhead .stack{flex:1;min-width:230px}
+.pxdom{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:100%}
+.pxdom>div{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.pxdom .mbar{display:block;max-width:none;margin-top:auto}.pxdom .mbar i{background:var(--dc,var(--teal))}
+.pxq{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.pxq summary{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;align-items:start}
+.pxq summary::-webkit-details-marker{display:none}
+.pxq summary b{display:block;line-height:1.4}
+.pxsit{display:block;font-size:15px;line-height:1.5;margin:2px 0 4px}.pxq:not([open]) .pxsit{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute)}
+.pxlinks .plink{padding-left:0;margin-left:0}
+.pxq .si{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--rose-soft);color:var(--rose)}
+.pxq.ok .si{background:var(--green-soft);color:var(--green)}
+.pxb{padding:0 16px 18px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.pxo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pxo li{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px;line-height:1.5}
+.pxo li b{font-weight:600}.pxo li p{color:var(--mute);margin-top:4px}
+.pxo .right{border-color:var(--green);background:var(--green-soft)}.pxo .wrong{border-color:var(--rose);background:var(--rose-soft)}
+.pxo .tag{display:block;font-size:13px;font-weight:600;color:var(--green)}.pxo .wrong .tag{color:var(--rose)}
+.pxlinks{display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:15px}

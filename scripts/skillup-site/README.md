@@ -32,7 +32,7 @@ node scripts/skillup-site/build.mjs --content ../ajch_skillup --out dist/skillup
 SkillUp runs at `/skillup` inside the site layout (header, navigation, footer, AaryaAI theme):
 
 - `.github/workflows/deploy-cloudflare-pages.yml` checks out `ajch_skillup` at the commit pinned in `content-manifest.json` and runs `build.mjs --embed --asset-base /skillup-assets/` into `dist/skillup-assets/`. Promoting content (`promote-content.yml`) therefore also updates SkillUp.
-- `--embed` writes `skillup-data.js`, `skillup-app.js` and `skillup.css`. With `--asset-base`, `skillup-data.js` holds only the catalog (about 5 KB), and each exam's data goes to `exams/<id>.js` (about 200–730 KB each). Each catalog entry's `src` carries a content hash (`?v=…`), so a changed exam is never served from cache. The runtime fetches an exam's file the first time the learner opens it, or as soon as they point at or focus its card. It shows a shimmer while the file loads, and if the download fails it returns to the catalog with a message. The CSS is `styles.css` scoped to `.skillup-host` plus `aaryaai-theme.css` (the site's dark tokens), so nothing leaks into the rest of the site.
+- `--embed` writes `skillup-data.js`, `skillup-app.js` and `skillup.css`. With `--asset-base`, `skillup-data.js` holds only the catalog (about 5 KB), and each exam's data goes to `exams/<id>.js` (about 200–730 KB each). Each catalog entry's `src` carries a content hash (`?v=…`), so a changed exam is never served from cache. The runtime fetches an exam's file the first time the learner opens it, or as soon as they point at or focus its card. It shows a shimmer while the file loads, and if the download fails it returns to the catalog with a message. The CSS is `styles.css` scoped to `.skillup-host` plus `aaryaai-theme.css` (the site's colours, light and dark), so nothing leaks into the rest of the site.
 - `src/features/skillup/SkillUpHost.tsx` loads those files once and calls `SkillUpApp.start(host, { embedded, scroller, exam, onRoute })`. The URL follows the open exam (`/skillup/ai901`).
 - For local development, run `npm run skillup:dev` (writes `public/skillup-assets/`, which is git-ignored), then `npm run dev`.
 
@@ -62,9 +62,17 @@ Lesson progress is saved by lesson number ("2.4"). If a rebuild gives those numb
 
 ## Review pile and streak
 
-Every question the learner misses or guesses goes into that exam's **review pile** (`rq` in its stored state), due the next day. A confident right answer moves it on to 4 days, then 10, then out of the pile; a miss or a guess starts it again tomorrow. Practice exams add their wrong answers. A review session takes up to 10 due questions, and result pages state what really comes back and when. The pile uses the Flagged state (★, lilac).
+Every question the learner misses or guesses goes into that exam's **review pile** (`rq` in its stored state), due the next day. A confident right answer moves it on to 4 days, then 10, then out of the pile; a miss or a guess starts it again tomorrow. Practice exams, fixed ones included, add their wrong answers. A review session takes up to 10 due questions, and result pages state what really comes back and when. The pile uses the Flagged state (★, lilac).
 
 Any study (opening a lesson, answering a question) marks the day in `skillup:days`, which all exams share. The exam home shows the current week, with studied days filled on the mastery ramp and today pulsing until the learner studies, plus the streak length. After three or more days away, a "Welcome back" note promises a lighter day; nothing piles up and nothing is shown as lost. Dates are local calendar days, so the day turns over at the learner's midnight.
+
+## Fixed practice exams
+
+An exam with `practiceExams` in its `index.json` shows those exams on the Practice screen instead of the random draw from the lesson bank. Their questions stay out of `qs`, so lesson tests, the skill check and search never show them in advance. The learner can pause the clock, move through a number grid and mark questions; answers appear only after they finish. An attempt is stored in `px` in the exam's state, so a reload or leaving the page resumes it, paused. Results show the score per domain, a filter (wrong, marked, all), a note for every option, the source, and links to report a problem or suggest a question.
+
+Each question carries `taskId`, `optionNotes` (one per option), `source` (`title`, `url`, `checked`) and `reviewedBy`. `reviewedBy` stays `null` until a person has checked the question, and the page says so. `suggestedBy` credits whoever proposed it. The score is never compared with the provider's scaled pass mark.
+
+Exams without `practiceExams` keep the random draw, also without answers until the end.
 
 ## Content modes
 
@@ -85,6 +93,7 @@ Each catalog entry is rendered in the best mode its content supports. Upgrading 
 | `{id}/task-statements.json` | Domains, official tasks, `shortTitle` (learner-facing name; generated from the title if missing), `questionIds` per task, `sourceUrl` |
 | `{id}/notes/*.md` | Lessons (task-keyed standard, see `.claude/agents/docs-engineer.md`) or classic domain notes |
 | `{id}/questions/*.json` | Question bank |
+| `{id}/questions/*-exam{N}.json`, listed in `index.json` → `practiceExams` (`id`, `title`, `file`, `minutes`) | Fixed practice exams, see below |
 | `{id}/scenarios/*.json` | Case studies; `taskIds` link decisions back to topics |
 | `{id}/images/*.svg` | Diagrams referenced from notes |
 

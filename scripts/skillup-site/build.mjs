@@ -149,6 +149,11 @@ function buildEntry(entry) {
   }
   const cases = (idx.scenarioFiles || []).map(f => tryJSON(f)).filter(Boolean).map(s => ({ id: s.id, title: s.title, desc: s.description, mins: s.estimatedMinutes, bg: s.scenario?.background, chars: s.scenario?.characters || [], taskIds: s.taskIds || [],
     qs: (s.questions || []).map(q => ({ id: q.id, s: '', q: q.stem || q.question, o: (q.options || []).map(o => String(o).replace(/^[A-D]:\s*/, '')), c: q.correct, e: q.explanation || '', d: s.difficulty })) }));
+  // Fixed practice exams keep their questions apart from the lesson bank (qs), so lesson tests, the skill
+  // check and search never show them in advance.
+  const practiceExams = (idx.practiceExams || []).map(x => ({ id: x.id, title: x.title, minutes: x.minutes, qs: (tryJSON(x.file) || []).map(q => ({
+    id: q.id, s: q.scenario || '', q: q.question, o: q.options, c: q.correct, e: q.explanation || '', on: q.optionNotes || [], d: q.difficulty || 'medium', dom: q.domain, t: q.taskId || '',
+    src: q.source ? { t: q.source.title, u: q.source.url, on: q.source.checked } : null, by: q.reviewedBy || '', from: q.suggestedBy || '' })) })).filter(x => x.qs.length);
   const ts2 = tryJSON(idx.taskStatementsFile || `${base}/task-statements.json`);
   const meta = {
     examId: id, kind, mode, code: idx.examCode || idx.shortTitle || id.toUpperCase(), title: idx.title, short: idx.shortTitle, provider: idx.provider || '', level: idx.contentLevel || '',
@@ -156,7 +161,7 @@ function buildEntry(entry) {
     passThreshold: idx.passThreshold || 70, questions: Object.keys(qs).length, studyGuide: ts2?.sourceUrl || (idx.resources || [])[0]?.url || '',
     changelog: (idx.changelog || []).slice(-4).reverse(), palette: idx.palette || null
   };
-  return { data: { meta, domains, topics, domainPages, qs, cases }, images };
+  return { data: { meta, domains, topics, domainPages, qs, cases, practiceExams }, images };
 }
 
 // JSON is valid JS; escape "<" (no "</script>" breakout) and the two line separators JS strings reject in old engines.
@@ -192,8 +197,8 @@ for (const e of entries) {
     src = `${ASSET_BASE}exams/${e.id}.js?v=${createHash('sha256').update(line).digest('hex').slice(0, 12)}`;
   }
   list.push({ id: e.id, code: m.code, title: m.title, provider: m.provider, level: m.level, kind: m.kind, mode: m.mode, version: m.version, ...(m.syllabus ? { syllabus: m.syllabus } : {}), updated: m.updated, description: m.description,
-    topics: Object.keys(data.topics).length, questions: m.questions, cases: data.cases.length, diagrams: images.size, ...(src ? { src } : {}) });
-  console.log(`  ${e.id.padEnd(17)} ${m.mode.padEnd(8)} v${m.version.padEnd(7)} ${String(Object.keys(data.topics).length).padStart(3)} topics ${String(m.questions).padStart(4)} q ${String(data.cases.length).padStart(2)} cases ${String(images.size).padStart(3)} img`);
+    topics: Object.keys(data.topics).length, questions: m.questions, cases: data.cases.length, exams: data.practiceExams.length, diagrams: images.size, ...(src ? { src } : {}) });
+  console.log(`  ${e.id.padEnd(17)} ${m.mode.padEnd(8)} v${m.version.padEnd(7)} ${String(Object.keys(data.topics).length).padStart(3)} topics ${String(m.questions).padStart(4)} q ${String(data.cases.length).padStart(2)} cases ${data.practiceExams.length} exams ${String(images.size).padStart(3)} img`);
 }
 const style = readFileSync(join(HERE, 'styles.css'), 'utf-8');
 // Colour code → custom properties. colour-code.json is the one place a SkillUp hue is defined.
