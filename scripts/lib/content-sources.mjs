@@ -1,15 +1,18 @@
 /**
  * content-sources.mjs
  *
- * Shared build-time content loaders for scripts/generate-og-shells.mjs and
- * scripts/generate-sitemap.mjs. Manifest-aware: reads from the CDN-promoted
- * vertical repo when content-manifest.json has an entry for it, else falls
- * back to the local public/content/{vertical} mirror. Mirrors
- * src/lib/content-manifest.ts's resolution rule (reimplemented here — that
- * module is browser-oriented).
+ * Shared build-time content loaders for the scripts that write pages, the
+ * sitemap and the content figures. A promoted vertical is read from a checkout
+ * of its own repo at the commit pinned in content-manifest.json; any other from
+ * public/content/{vertical}. The app reads the same commit in the browser
+ * (src/lib/content-manifest.ts).
+ *
+ * A git checkout, not single downloads: git checks every file against the
+ * pinned commit, so nothing the build writes comes straight from the network.
  */
 
-import { readFileSync, existsSync, readdirSync } from 'fs';
+import { execFileSync } from 'child_process';
+import { readFileSync, existsSync, readdirSync, renameSync, rmSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -17,132 +20,93 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..', '..');
 const contentDir = join(root, 'public', 'content');
 const manifestPath = join(root, 'content-manifest.json');
+const checkouts = join(root, '.content');
 
-function loadManifest() {
-  if (!existsSync(manifestPath)) return null;
-  return JSON.parse(readFileSync(manifestPath, 'utf-8'));
-}
+const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf-8')) : {};
 
-// content-manifest.json is CODEOWNERS-gated, but it's still file data that ends up
-// driving an outbound fetch URL — validate its shape before trusting it, rather than
-// interpolating repo/sha/baseUrl directly (CodeQL js/file-access-to-http).
 const GITHUB_REPO_PATTERN = /^[\w.-]+\/[\w.-]+$/;
 const SHA_PATTERN = /^[0-9a-f]{7,40}$/i;
-const ALLOWED_BASE_URLS = new Set(['https://cdn.jsdelivr.net/gh']);
+const CDN = 'https://cdn.jsdelivr.net/gh';
 
-function resolveCdnBase(entry, vertical) {
-  if (!entry?.repo || !GITHUB_REPO_PATTERN.test(entry.repo)) {
-    throw new Error(`content-manifest.json: invalid repo for "${vertical}": ${JSON.stringify(entry?.repo)}`);
-  }
-  if (!entry?.sha || !SHA_PATTERN.test(entry.sha)) {
-    throw new Error(`content-manifest.json: invalid sha for "${vertical}": ${JSON.stringify(entry?.sha)}`);
-  }
-  const baseUrl = (entry.baseUrl ?? 'https://cdn.jsdelivr.net/gh').replace(/\/$/, '');
-  if (!ALLOWED_BASE_URLS.has(baseUrl)) {
-    throw new Error(`content-manifest.json: baseUrl not in allowlist for "${vertical}": ${JSON.stringify(baseUrl)}`);
-  }
-  return baseUrl;
+/** The manifest entry of a promoted vertical, or undefined. Throws if the entry isn't a plain repo and commit. */
+export function promoted(vertical, entries = manifest) {
+  const entry = entries[vertical];
+  if (!entry?.repo || !entry?.sha) return undefined;
+  if (!GITHUB_REPO_PATTERN.test(entry.repo)) throw new Error(`content-manifest.json: invalid repo for "${vertical}": ${JSON.stringify(entry.repo)}`);
+  if (!SHA_PATTERN.test(entry.sha)) throw new Error(`content-manifest.json: invalid sha for "${vertical}": ${JSON.stringify(entry.sha)}`);
+  return entry;
 }
 
-async function fetchFromCdn(entry, contentPath, label, vertical) {
-  const baseUrl = resolveCdnBase(entry, vertical);
-  const url = `${baseUrl}/${entry.repo}@${entry.sha}/${contentPath}`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    console.error(`✗ ${label}: could not fetch ${url} — HTTP ${res.status}`);
-    process.exit(1);
+const folders = new Map();
+
+/** Folder that holds a vertical's `content/` directory. Checks the pinned commit out the first time it's needed. */
+function folderOf(vertical) {
+  if (folders.has(vertical)) return folders.get(vertical);
+  const entry = promoted(vertical);
+  let dir = join(root, 'public');
+  if (entry) {
+    dir = join(checkouts, `${vertical}-${entry.sha}`);
+    const git = (...args) => execFileSync('git', args, { stdio: ['ignore', 'pipe', 'inherit'] });
+    if (!existsSync(dir)) {
+      const part = `${dir}.part`; // renamed once complete, so an interrupted checkout is never used
+      rmSync(part, { recursive: true, force: true });
+      git('clone', '--quiet', '--filter=blob:none', '--no-checkout', `https://github.com/${entry.repo}.git`, part);
+      git('-C', part, 'checkout', '--quiet', '--detach', entry.sha);
+      renameSync(part, dir);
+    }
   }
-  return res.json();
+  folders.set(vertical, dir);
+  return dir;
 }
 
-// blog/index.json — CDN when promoted, else local.
+/** One file of a vertical, or null if it isn't there. `path` starts with "content/". */
+function readText(vertical, path) {
+  if (!/^content\/[\w./-]+$/.test(path) || path.includes('..')) throw new Error(`content-sources: unsafe path ${JSON.stringify(path)}`);
+  const file = join(folderOf(vertical), path);
+  return existsSync(file) ? readFileSync(file, 'utf-8') : null;
+}
+
+function readJson(vertical, path) {
+  const text = readText(vertical, path);
+  return text === null ? null : JSON.parse(text);
+}
+
+/** For files no page may ship without. A promoted vertical must have them; a fresh local checkout may not. */
+function readNeededJson(vertical, path) {
+  const data = readJson(vertical, path);
+  if (data === null && promoted(vertical)) throw new Error(`content-sources: ${vertical} has no ${path} at ${promoted(vertical).sha}`);
+  return data;
+}
+
 export async function loadBlogIndex() {
-  const manifest = loadManifest();
-  const blog = manifest?.blog;
-  if (blog?.repo && blog?.sha) {
-    return fetchFromCdn(blog, 'content/blog/index.json', 'loadBlogIndex', 'blog');
-  }
-  return JSON.parse(readFileSync(join(contentDir, 'blog', 'index.json'), 'utf-8'));
+  return readNeededJson('blog', 'content/blog/index.json');
 }
 
 /** Address of a file the blog's markdown refers to ("/content/blog/images/x.png"), pinned like the rest of the vertical. */
 export function blogAssetUrl(path) {
-  const blog = loadManifest()?.blog;
-  if (!path?.startsWith('/content/blog/') || !blog?.repo || !blog?.sha) return path;
-  return `${resolveCdnBase(blog, 'blog')}/${blog.repo}@${blog.sha}${path}`;
+  const blog = promoted('blog');
+  return path?.startsWith('/content/blog/') && blog ? `${CDN}/${blog.repo}@${blog.sha}${path}` : path;
 }
 
-// One post's markdown. Throws after three tries: a page must not ship without its text.
+// One post's markdown. Throws when it's missing: a page must not ship without its text.
 export async function loadBlogPostText(slug) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(slug)) throw new Error(`loadBlogPostText: unsafe slug ${JSON.stringify(slug)}`);
-  const blog = loadManifest()?.blog;
-  const path = `content/blog/posts/${slug}.md`;
-  if (!blog?.repo || !blog?.sha) return readFileSync(join(root, 'public', path), 'utf-8');
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await fetchTextFromCdn(blog, path, 'blog');
-    } catch (err) {
-      if (attempt === 3) throw err;
-      await new Promise((r) => setTimeout(r, attempt * 1000));
-    }
-  }
+  const text = readText('blog', `content/blog/posts/${slug}.md`);
+  if (text === null) throw new Error(`loadBlogPostText: no article ${JSON.stringify(slug)}`);
+  return text;
 }
 
-// skillup/catalog.json — CDN when promoted, else local. May legitimately not
-// exist yet in a fresh local checkout (generated by ajch_skillup's own
-// scripts/generate-catalog.py once promoted, or scripts/build-content-
-// intelligence.mjs's local fallback before that), so the local branch stays
-// tolerant of a missing file; the CDN branch still fails loudly on fetch
-// failure, matching the stricter behavior for a
-// promoted vertical.
 export async function loadSkillupCatalog() {
-  const manifest = loadManifest();
-  const skillup = manifest?.skillup;
-  if (skillup?.repo && skillup?.sha) {
-    return fetchFromCdn(skillup, 'content/skillup/catalog.json', 'loadSkillupCatalog', 'skillup');
-  }
-  const localPath = join(contentDir, 'skillup', 'catalog.json');
-  if (!existsSync(localPath)) return null;
-  return JSON.parse(readFileSync(localPath, 'utf-8'));
+  return readNeededJson('skillup', 'content/skillup/catalog.json');
 }
 
-// One skillup question file (path already looks like "content/skillup/
-// {examId}/questions/{examId}-domain{N}.json", exactly as stored in each
-// exam's questionFiles[]) — CDN when skillup is promoted, else local.
+// One question file, by the path in the exam's questionFiles[].
 export async function loadSkillupQuestionFile(relativePath) {
-  const manifest = loadManifest();
-  const skillup = manifest?.skillup;
-  if (skillup?.repo && skillup?.sha) {
-    return fetchFromCdn(skillup, relativePath, 'loadSkillupQuestionFile', 'skillup');
-  }
-  const localPath = join(root, 'public', relativePath);
-  if (!existsSync(localPath)) return null;
-  return JSON.parse(readFileSync(localPath, 'utf-8'));
+  return readNeededJson('skillup', relativePath);
 }
 
-// One skillup lesson/domain note file, as plain markdown text (path already
-// looks like "content/skillup/{examId}/notes/{file}.md", exactly as stored
-// in a domain's/lesson's notesFile) — CDN when skillup is promoted, else
-// local. Unlike fetchFromCdn's other callers, a missing/renamed note here
-// is non-fatal: it means one file is skipped, not that
-// the whole content-intelligence build should abort.
-async function fetchTextFromCdn(entry, contentPath, vertical = 'skillup') {
-  const baseUrl = resolveCdnBase(entry, vertical);
-  const url = `${baseUrl}/${entry.repo}@${entry.sha}/${contentPath}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
-  return res.text();
-}
-
+// One note as markdown, by the path in a domain's or lesson's notesFile. Null if it was renamed or removed.
 export async function loadSkillupNoteFile(relativePath) {
-  const manifest = loadManifest();
-  const skillup = manifest?.skillup;
-  if (skillup?.repo && skillup?.sha) {
-    return fetchTextFromCdn(skillup, relativePath);
-  }
-  const localPath = join(root, 'public', relativePath);
-  if (!existsSync(localPath)) return null;
-  return readFileSync(localPath, 'utf-8');
+  return readText('skillup', relativePath);
 }
 
 // interviews/index.json — not yet a promoted vertical, always local.
@@ -186,116 +150,36 @@ export async function loadRolePrepSubtopics(origin = ROLEPREP_ORIGIN) {
   return subtopics;
 }
 
-// usecases/_source-intel.json — CDN when promoted, else local.
 export async function loadUsecasesSourceIntel() {
-  const manifest = loadManifest();
-  const usecases = manifest?.usecases;
-  if (usecases?.repo && usecases?.sha) {
-    return fetchFromCdn(usecases, 'content/usecases/_source-intel.json', 'loadUsecasesSourceIntel', 'usecases');
-  }
-  const localPath = join(contentDir, 'usecases', '_source-intel.json');
-  if (!existsSync(localPath)) return null;
-  return JSON.parse(readFileSync(localPath, 'utf-8'));
+  return readNeededJson('usecases', 'content/usecases/_source-intel.json');
 }
 
-// usecases/index.json (distinct from _source-intel.json above) — carries the
-// canonical patterns[] catalog ({id, label, count}), already taxonomy-shaped.
-// CDN when promoted, else local.
+// usecases/index.json carries the canonical patterns[] catalog ({id, label, count}), already taxonomy-shaped.
 export async function loadUsecasesIndex() {
-  const manifest = loadManifest();
-  const usecases = manifest?.usecases;
-  if (usecases?.repo && usecases?.sha) {
-    return fetchFromCdn(usecases, 'content/usecases/index.json', 'loadUsecasesIndex', 'usecases');
-  }
-  const localPath = join(contentDir, 'usecases', 'index.json');
-  if (!existsSync(localPath)) return null;
-  return JSON.parse(readFileSync(localPath, 'utf-8'));
+  return readNeededJson('usecases', 'content/usecases/index.json');
 }
 
-// Every content/usecases/cases/{id}.json file that exists in the promoted
-// repo, discovered via jsDelivr's data API (a real directory listing, not
-// GitHub's own API — no token needed, same trust boundary as the raw-file
-// CDN already used everywhere else in this file). Closes the permanent
-// sync-drift risk collectRelDocs() otherwise has: a case file this list
-// finds that _source-intel.json's summary arrays don't mention is exactly
-// the "invisible forever, not just until the next backfill run" gap
-// ajch_food_for_thoughts#40 was filed to close. Local (non-promoted) mode
-// just reads the directory directly — no network call needed.
+// Every case file there is. _source-intel.json's summaries can miss one, and it would then be invisible
+// (ajch_food_for_thoughts#40).
 export async function listUsecasesCaseFileIds() {
-  const manifest = loadManifest();
-  const usecases = manifest?.usecases;
-  if (usecases?.repo && usecases?.sha) {
-    resolveCdnBase(usecases, 'usecases'); // validates repo/sha shape before use, same as every other CDN call here
-    const url = `https://data.jsdelivr.com/v1/packages/gh/${usecases.repo}@${usecases.sha}?structure=flat`;
-    const res = await fetch(url);
-    if (!res.ok) {
-      console.error(`⚠ listUsecasesCaseFileIds: could not list ${url} — HTTP ${res.status}`);
-      return [];
-    }
-    const data = await res.json();
-    return (data.files ?? [])
-      .filter((f) => f.name.startsWith('/content/usecases/cases/') && f.name.endsWith('.json'))
-      .map((f) => f.name.slice('/content/usecases/cases/'.length, -'.json'.length));
-  }
-  const localDir = join(contentDir, 'usecases', 'cases');
-  if (!existsSync(localDir)) return [];
-  return readdirSync(localDir)
-    .filter((f) => f.endsWith('.json'))
-    .map((f) => f.slice(0, -'.json'.length));
+  const dir = join(folderOf('usecases'), 'content', 'usecases', 'cases');
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -'.json'.length)) : [];
 }
 
-// One individual content/usecases/cases/{id}.json file — CDN when promoted,
-// else local. Non-fatal on a missing/unreadable file (returns null) —
-// deliberately NOT fetchFromCdn, whose HTTP-error path is process.exit(1)
-// (uncatchable by a try/catch around the call). This is only ever called for
-// an id listUsecasesCaseFileIds() found but _source-intel.json didn't
-// summarize, an edge case that should degrade to "skip this one doc," not
-// abort the whole content-intelligence build.
+// One case, or null if it's missing or can't be read: the caller then skips that one.
 export async function loadUsecaseCaseFile(id) {
-  const manifest = loadManifest();
-  const usecases = manifest?.usecases;
   try {
-    if (usecases?.repo && usecases?.sha) {
-      const baseUrl = resolveCdnBase(usecases, 'usecases');
-      const url = `${baseUrl}/${usecases.repo}@${usecases.sha}/content/usecases/cases/${id}.json`;
-      const res = await fetch(url);
-      if (!res.ok) return null;
-      return await res.json();
-    }
-    const localPath = join(contentDir, 'usecases', 'cases', `${id}.json`);
-    if (!existsSync(localPath)) return null;
-    return JSON.parse(readFileSync(localPath, 'utf-8'));
+    return readJson('usecases', `content/usecases/cases/${id}.json`);
   } catch {
     return null;
   }
 }
 
-// hol-labs/index.json — CDN when promoted, else local. Manifest key is
-// "hol-labs" (matches content-manifest.json), not "holLabs" or "hollabs".
 export async function loadHolLabsIndex() {
-  const manifest = loadManifest();
-  const holLabs = manifest?.['hol-labs'];
-  if (holLabs?.repo && holLabs?.sha) {
-    return fetchFromCdn(holLabs, 'content/hol-labs/index.json', 'loadHolLabsIndex', 'hol-labs');
-  }
-  const localPath = join(contentDir, 'hol-labs', 'index.json');
-  if (!existsSync(localPath)) return null;
-  return JSON.parse(readFileSync(localPath, 'utf-8'));
+  return readNeededJson('hol-labs', 'content/hol-labs/index.json');
 }
 
-// hol-labs/labs/{id}.json — a single full lab file, CDN when promoted, else
-// local. Only the index.json summary is needed for most purposes (that's
-// the whole point of HolLabSummary) — this exists specifically for reading
-// the full relatedExams/relatedBlogPosts/relatedUseCases `why` text, which
-// isn't flattened into the summary. Fine to call once per lab at this
-// vertical's current size; revisit if it ever grows into the hundreds.
+// The full lab. index.json has only the summary.
 export async function loadHolLabFile(id) {
-  const manifest = loadManifest();
-  const holLabs = manifest?.['hol-labs'];
-  if (holLabs?.repo && holLabs?.sha) {
-    return fetchFromCdn(holLabs, `content/hol-labs/labs/${id}.json`, 'loadHolLabFile', 'hol-labs');
-  }
-  const localPath = join(contentDir, 'hol-labs', 'labs', `${id}.json`);
-  if (!existsSync(localPath)) return null;
-  return JSON.parse(readFileSync(localPath, 'utf-8'));
+  return readNeededJson('hol-labs', `content/hol-labs/labs/${id}.json`);
 }

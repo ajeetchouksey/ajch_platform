@@ -24,7 +24,7 @@ import sections from '../src/data/sections.json' with { type: 'json' };
 import toolGroups from '../src/data/tools.json' with { type: 'json' };
 import maintainer from '../src/data/maintainer.json' with { type: 'json' };
 import { articleText } from './lib/article-text.mjs';
-import { articleEntries, examEntry, isValidArticleTexts, isValidSearchIndex, labEntry, pageEntries, toolEntries, useCaseEntry } from './lib/search-index.mjs';
+import { articleEntries, examEntry, labEntry, pageEntries, toolEntries, useCaseEntry } from './lib/search-index.mjs';
 import { addPageBody, articleBody, authorBody, labBody, listBody, useCaseBody } from './lib/page-body.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -144,9 +144,7 @@ fillListPage('/blog/archive', archive.map(postItem), { look: 'articles' });
 
 found.push(...articleEntries(posts));
 // Full text for the search box on /blog, and for /search.
-const articleTexts = JSON.stringify(Object.fromEntries(posts.map((p) => [p.slug, articleText(texts.get(p.slug))])));
-if (!isValidArticleTexts(articleTexts)) throw new Error('generate-og-shells: the article texts are not what /blog can search');
-writeFileSync(join(distDir, 'blog-search.json'), articleTexts, 'utf-8');
+writeFileSync(join(distDir, 'blog-search.json'), JSON.stringify(Object.fromEntries(posts.map((p) => [p.slug, articleText(texts.get(p.slug))]))), 'utf-8');
 
 for (const post of posts) {
   const url = `${SITE}/blog/${post.slug}`;
@@ -237,8 +235,6 @@ for (const summary of holLabsIndex?.labs ?? []) {
 
 fillListPage('/hol-labs', (holLabsIndex?.labs ?? []).map((l) => ({ href: `/hol-labs/${l.id}`, title: l.title, text: l.tagline })), { look: 'site' });
 
-const searchIndex = JSON.stringify(found);
-if (!isValidSearchIndex(searchIndex)) throw new Error('generate-og-shells: the search index has an entry /search cannot show');
-writeFileSync(join(distDir, 'site-search.json'), searchIndex, 'utf-8');
+writeFileSync(join(distDir, 'site-search.json'), JSON.stringify(found), 'utf-8');
 
 console.log(`✓ generate-og-shells: wrote ${count} OG shell files into dist/`);

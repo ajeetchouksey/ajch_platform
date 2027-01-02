@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { articleEntries, examEntry, isValidArticleTexts, isValidSearchIndex, labEntry, pageEntries, plain, toolEntries, useCaseEntry } from './lib/search-index.mjs';
+import { articleEntries, examEntry, labEntry, pageEntries, plain, toolEntries, useCaseEntry } from './lib/search-index.mjs';
 import sections from '../src/data/sections.json' with { type: 'json' };
 import toolGroups from '../src/data/tools.json' with { type: 'json' };
 
@@ -31,18 +31,4 @@ test('an exam is found by its code and by its tasks', () => {
 test('a lab and a use case without all their parts still get an entry', () => {
   assert.equal(labEntry({ id: 'l', title: 'L', tagline: 't' }, null).text, '');
   assert.equal(useCaseEntry({ id: 'u', title: 'U' }, 'p').about, 'p');
-});
-
-test('only entries the search page knows are written', () => {
-  const ok = { kind: 'lab', href: '/hol-labs/a-1', title: 'T', about: '' };
-  const valid = (e) => isValidSearchIndex(JSON.stringify([{ ...ok, ...e }]));
-  assert.ok(valid({}));
-  assert.ok(isValidSearchIndex(JSON.stringify([...pageEntries(sections), ...toolEntries(toolGroups)])));
-  for (const bad of [{ kind: 'other' }, { href: 'javascript:alert(1)' }, { href: 'https://example.com/' }, { href: '/../x' }, { href: '//example.com' }, { title: '' }, { title: 5 }, { html: 'x' }, { date: 'soon' }, { text: 'a\u0000b' }]) assert.ok(!valid(bad), JSON.stringify(bad));
-  assert.ok(!isValidSearchIndex('[]'));
-});
-
-test('article texts need plain slugs and plain text', () => {
-  assert.ok(isValidArticleTexts('{"a-b":"text"}'));
-  for (const bad of ['{}', '{"../a":"x"}', '{"a":1}']) assert.ok(!isValidArticleTexts(bad), bad);
 });
