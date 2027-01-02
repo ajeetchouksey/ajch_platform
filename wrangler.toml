@@ -6,14 +6,8 @@ compatibility_date = "2026-06-05"
 workers_dev     = true
 
 # ── Custom domain ─────────────────────────────────────────────────────────────
-# api.aaryaai.dev instead of aarya-subscribe.<account>.workers.dev — the latter
-# leaks the Cloudflare account name and looks untrustworthy on a Google/GitHub
-# OAuth consent screen. Cloudflare auto-provisions the DNS record + TLS cert
-# for this on `wrangler deploy` since aaryaai.dev is already a zone on this
-# account. After deploying, update:
-#   - GitHub OAuth App callback URL (github.com/settings/developers)
-#   - Google OAuth Client redirect URI (console.cloud.google.com)
-#   → both to https://api.aaryaai.dev/oauth/... instead of the old workers.dev URL
+# api.aaryaai.dev instead of aarya-subscribe.<account>.workers.dev. Cloudflare
+# provisions the DNS record and TLS certificate on `wrangler deploy`.
 [[routes]]
 pattern = "api.aaryaai.dev"
 custom_domain = true
@@ -39,7 +33,7 @@ database_id = "2f397d9b-4d45-4c1d-aa1e-3c474f58dd32"
 #
 #   wrangler secret put GIST_TOKEN
 #     → paste the fine-grained PAT (aarya-subscribe-gist-pat, Gists R/W) — still
-#       used for the public aggregate-stats gist (aarya-stats.json); the private
+#       used for the "helpful" votes (signals.json in the public gist); the private
 #       subscriber-list gist is retired in favour of the D1 database above.
 #
 #   wrangler secret put PUBLIC_STATS_GIST_ID
@@ -54,30 +48,9 @@ database_id = "2f397d9b-4d45-4c1d-aa1e-3c474f58dd32"
 #   wrangler secret put GH_APP_INSTALLATION_ID
 #     → <REPLACE_WITH_GH_APP_INSTALLATION_ID>
 #
-#   wrangler secret put GH_CLIENT_ID
-#     → paste your GitHub OAuth App client_id (from github.com/settings/developers)
-#
-#   wrangler secret put GH_CLIENT_SECRET
-#     → paste your GitHub OAuth App client_secret (NEVER commit this value)
-#
-#   wrangler secret put GOOGLE_CLIENT_ID
-#     → paste your Google OAuth Client ID (Google Cloud Console → APIs & Services →
-#       Credentials → OAuth client ID → Web application). Scope it to
-#       `openid email profile` only, with redirect URI:
-#       https://api.aaryaai.dev/oauth/google/callback
-#
-#   wrangler secret put GOOGLE_CLIENT_SECRET
-#     → paste the matching Google OAuth client secret (NEVER commit this value)
-#
-#   wrangler secret put SESSION_SIGNING_KEY
-#     → random 32+ byte string, e.g. `openssl rand -hex 32`. Signs the session
-#       tokens minted for Google logins (see workers/subscribe.ts).
-#
-# Microsoft login is deferred (no Entra app registered yet) — when it's added,
-# it'll need MS_CLIENT_ID / MS_CLIENT_SECRET secrets in this same style, plus
-# an Entra App registration with supported account types = "Accounts in any
-# organizational directory and personal Microsoft accounts" and redirect URI
-# https://api.aaryaai.dev/oauth/microsoft/callback.
+# No longer used since sign-in was removed (January 2027). If they are still set,
+# remove each with `wrangler secret delete <NAME>`: GH_CLIENT_ID, GH_CLIENT_SECRET,
+# GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SIGNING_KEY.
 #
 # ── Deploy ────────────────────────────────────────────────────────────────────
 # After secrets are set:
